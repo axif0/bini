@@ -79,7 +79,7 @@ async function runTests() {
         phone: '01711223344',
         address: 'Mirpur 10, Dhaka',
         area: 'inside_dhaka',
-        lines: [{ productId: 'ps-006-black', size: 'L', qty: 1 }],
+        lines: [{ productId: 'bini-polo-olive-brown', size: 'L', qty: 1 }],
       }),
     });
     assert.equal(leadRes.status, 200);
@@ -94,8 +94,8 @@ async function runTests() {
         address: 'বাসা ১২, রোড ৫, মিরপুর-১০, ঢাকা',
         area: 'outside_dhaka',
         lines: [
-          { productId: 'ps-006-black', size: 'L', qty: 1 },
-          { productId: 'ps-006-navy', size: 'XL', qty: 1 },
+          { productId: 'bini-polo-olive-brown', size: 'L', qty: 1 },
+          { productId: 'bini-polo-off-white', size: 'XL', qty: 1 },
         ],
         orderBump: false,
         website: '',
@@ -117,7 +117,7 @@ async function runTests() {
         phone: '01899887766',
         address: 'Bot Address 123456',
         area: 'inside_dhaka',
-        lines: [{ productId: 'ps-006-black', size: 'M', qty: 1 }],
+        lines: [{ productId: 'bini-polo-olive-brown', size: 'M', qty: 1 }],
         website: 'http://spam.example.com',
       }),
     });
@@ -132,7 +132,7 @@ async function runTests() {
         phone: '01711223344',
         address: 'বাসা ১২, রোড ৫, মিরপুর-১০, ঢাকা',
         area: 'inside_dhaka',
-        lines: [{ productId: 'ps-006-black', size: 'L', qty: 1 }],
+        lines: [{ productId: 'bini-polo-olive-brown', size: 'L', qty: 1 }],
       }),
     });
     assert.equal(dupRes.status, 409);
@@ -143,7 +143,7 @@ async function runTests() {
     const upRes = await fetch(`${BASE}/api/orders/${ordData.orderNo}/items`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ productId: 'ps-001-grey', size: 'M' }),
+      body: JSON.stringify({ productId: 'bini-polo-white-melange', size: 'M' }),
     });
     assert.equal(upRes.status, 200);
     const upData = await upRes.json();
@@ -165,7 +165,7 @@ async function runTests() {
         contactName: 'Karim',
         phone: '01911223344',
         qtyRange: '100-300',
-        colors: 'Navy',
+        colors: 'Olive Brown',
       }),
     });
     assert.equal(bulkRes.status, 201);
@@ -206,7 +206,7 @@ async function runTests() {
         phone: '01711223344',
         address: 'Some valid address in Dhaka',
         area: 'inside_dhaka',
-        lines: [{ productId: 'ps-006-black', size: 'L', qty: 1 }],
+        lines: [{ productId: 'bini-polo-olive-brown', size: 'L', qty: 1 }],
       }),
     });
     assert.equal(blRes.status, 403);
@@ -223,7 +223,7 @@ async function runTests() {
           phone: `0161122334${i}`,
           address: 'Dhaka Bangladesh Road 5',
           area: 'inside_dhaka',
-          lines: [{ productId: 'ps-006-black', size: 'L', qty: 1 }],
+          lines: [{ productId: 'bini-polo-olive-brown', size: 'L', qty: 1 }],
         }),
       });
     }
@@ -235,7 +235,7 @@ async function runTests() {
         phone: '01611223349',
         address: 'Dhaka Bangladesh Road 5',
         area: 'inside_dhaka',
-        lines: [{ productId: 'ps-006-black', size: 'L', qty: 1 }],
+        lines: [{ productId: 'bini-polo-olive-brown', size: 'L', qty: 1 }],
       }),
     });
     assert.equal(rlRes.status, 429);

@@ -15,57 +15,13 @@ ON CONFLICT(slug) DO UPDATE SET name_bn = excluded.name_bn;
 `;
 
 const products = [
-  {
-    id: 'ps-006-black',
-    slug: 'bini-polo-black-white-tipping',
-    style_no: 'PS-006',
-    name_bn: 'বিনি পোলো — ব্ল্যাক (হোয়াইট টিপিং)',
-    color: 'Black',
-    fabric: '100% Cotton Pique (200-220 GSM)',
-    regular_price: 1250,
-    offer_price: 890,
-    category_id: 1,
-    subcategory_id: 3,
-    short_desc: '১০০% কটন পিকে, ২০০–২২০ GSM, ডাবল হোয়াইট টিপিং কলার ও কাফ।',
-    description: 'বিনি পোলো PS-006 ব্ল্যাক সংস্করণটি তৈরি হয়েছে ১০০% খাঁটি কটন পিকে (২০০–২২০ GSM) ফেব্রিক দিয়ে। কলার ও হাতার কাফে রয়েছে আকর্ষণীয় ডাবল হোয়াইট টিপিং। ৩-বাটন ক্লিন প্ল্যাকেট ও ১৬L অফ-হোয়াইট বাটন এটিকে অফিস, আড্ডা ও ক্যাজুয়াল সব পরিবেশের জন্য পারফেক্ট করে তোলে।',
-    sort_order: 1,
-    is_featured: 1,
-  },
-  {
-    id: 'ps-006-navy',
-    slug: 'bini-polo-navy-white-tipping',
-    style_no: 'PS-006',
-    name_bn: 'বিনি পোলো — নেভি (হোয়াইট টিপিং)',
-    color: 'Navy',
-    fabric: '100% Cotton Pique (200-220 GSM)',
-    regular_price: 1250,
-    offer_price: 890,
-    category_id: 1,
-    subcategory_id: 3,
-    short_desc: '১০০% কটন পিকে, নেভি ব্লু বডি ও হোয়াইট ডাবল টিপিং।',
-    description: 'প্রিমিয়াম নেভি ব্লু কালারে ১০০% কটন পিকে ফেব্রিক (২০০–২২০ GSM)। কালার-ফাস্ট ডাইং হওয়ায় বারবার ধোয়ার পরও রং নতুনের মতো উজ্জ্বল থাকে। ফ্ল্যাট-নিট রিব কলার ধোয়ার পরও বাঁকা হয় না।',
-    sort_order: 2,
-    is_featured: 1,
-  },
-  {
-    id: 'ps-001-grey',
-    slug: 'bini-polo-grey-mellange-red-navy-tipping',
-    style_no: 'PS-001',
-    name_bn: 'বিনি পোলো — গ্রে মেলাঞ্জ (রেড-নেভি টিপিং)',
-    color: 'Grey Mellange',
-    fabric: '60% Cotton / 40% Polyester CVC Pique (200-220 GSM)',
-    regular_price: 1150,
-    offer_price: 790,
-    category_id: 1,
-    subcategory_id: 3,
-    short_desc: '৬০/৪০ CVC পিকে, গ্রে মেলাঞ্জ বডি ও রেড-নেভি টিপিং।',
-    description: 'স্টাইলিশ গ্রে মেলাঞ্জ কালারের সাথে রেড ও নেভি ডাবল টিপিং কলার ও কাফ। ৬০% কটন ও ৪০% পলিয়েস্টার CVC পিকে ফেব্রিক হওয়ায় এটি কম ভাঁজ পড়ে এবং সারাদিন পরতে ভীষণ আরামদায়ক।',
-    sort_order: 3,
-    is_featured: 1,
-  },
+  { id: 'bini-polo-olive-brown', slug: 'bini-polo-olive-brown', style_no: 'Bini Polo', name_bn: 'বিনি পোলো — Olive Brown', color: 'Olive Brown', fabric: '100% Cotton Pique, 200 GSM', regular_price: 550, offer_price: 350, category_id: 1, subcategory_id: 3, short_desc: '১০০% কটন পিকে, ২০০ GSM, Olive Brown, সাইজ S/M/L/XL।', description: 'Bini Polo Olive Brown: 100% cotton pique, 200 GSM. Sizes S, M, L, XL. Price 350 BDT, 2 pcs 660 BDT free delivery, COD and bKash, 7-day exchange.', sort_order: 1, is_featured: 1, stock_qty: 350 },
+  { id: 'bini-polo-off-white', slug: 'bini-polo-off-white', style_no: 'Bini Polo', name_bn: 'বিনি পোলো — Off White', color: 'Off White', fabric: '100% Cotton Pique, 200 GSM', regular_price: 550, offer_price: 350, category_id: 1, subcategory_id: 3, short_desc: '১০০% কটন পিকে, ২০০ GSM, Off White, সাইজ S/M/L/XL।', description: 'Bini Polo Off White: 100% cotton pique, 200 GSM. Sizes S, M, L, XL. Price 350 BDT, 2 pcs 660 BDT free delivery, COD and bKash, 7-day exchange.', sort_order: 2, is_featured: 1, stock_qty: 300 },
+  { id: 'bini-polo-charcoal', slug: 'bini-polo-charcoal', style_no: 'Bini Polo', name_bn: 'বিনি পোলো — Charcoal', color: 'Charcoal', fabric: '100% Cotton Pique, 200 GSM', regular_price: 550, offer_price: 350, category_id: 1, subcategory_id: 3, short_desc: '১০০% কটন পিকে, ২০০ GSM, Charcoal, সাইজ S/M/L/XL।', description: 'Bini Polo Charcoal: 100% cotton pique, 200 GSM. Sizes S, M, L, XL. Price 350 BDT, 2 pcs 660 BDT free delivery, COD and bKash, 7-day exchange.', sort_order: 3, is_featured: 1, stock_qty: 270 },
+  { id: 'bini-polo-white-melange', slug: 'bini-polo-white-melange', style_no: 'Bini Polo', name_bn: 'বিনি পোলো — White Melange', color: 'White Melange', fabric: '100% Cotton Pique, 200 GSM', regular_price: 550, offer_price: 350, category_id: 1, subcategory_id: 3, short_desc: '১০০% কটন পিকে, ২০০ GSM, White Melange, সাইজ S/M/L/XL।', description: 'Bini Polo White Melange: 100% cotton pique, 200 GSM. Sizes S, M, L, XL. Price 350 BDT, 2 pcs 660 BDT free delivery, COD and bKash, 7-day exchange.', sort_order: 4, is_featured: 1, stock_qty: 600 }
 ];
 
-const sizesJson = JSON.stringify(['S', 'M', 'L', 'XL', 'XXL', '3XL']);
+const sizesJson = JSON.stringify(['S', 'M', 'L', 'XL']);
 const esc = (s) => s.replace(/'/g, "''");
 
 const productsSql = products
@@ -85,7 +41,7 @@ const productsSql = products
       '${esc(p.id)}', '${esc(p.slug)}', '${esc(p.style_no)}', '${esc(p.name_bn)}',
       '${esc(p.color)}', '${esc(p.fabric)}', ${p.regular_price}, ${p.offer_price},
       '${esc(sizesJson)}', '${esc(imgs)}', ${p.category_id}, ${p.subcategory_id},
-      '${esc(p.short_desc)}', '${esc(p.description)}', 100, ${p.is_featured}, 1, ${p.sort_order}
+      '${esc(p.short_desc)}', '${esc(p.description)}', ${p.stock_qty}, ${p.is_featured}, 1, ${p.sort_order}
     )
     ON CONFLICT(id) DO UPDATE SET
       slug = excluded.slug,
@@ -102,8 +58,9 @@ const productsSql = products
   })
   .join('\n');
 
+const deactivateSql = `UPDATE products SET is_active = 0 WHERE id IN ('ps-006-black','ps-006-navy','ps-001-grey');`;
 const tmpSql = path.join(process.cwd(), '.tmp_seed.sql');
-fs.writeFileSync(tmpSql, categoriesSql + '\n' + productsSql, 'utf8');
+fs.writeFileSync(tmpSql, categoriesSql + '\n' + productsSql + '\n' + deactivateSql, 'utf8');
 try {
   execSync(`npx wrangler d1 execute bini-polo-db ${target} --yes --file="${tmpSql}"`, { stdio: 'inherit' });
 } finally {

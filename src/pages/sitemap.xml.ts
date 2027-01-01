@@ -3,7 +3,7 @@ import { SITE_CONFIG } from '../../packages/shared/site.config';
 
 export const GET: APIRoute = () => {
   const base = `https://${SITE_CONFIG.domain}`;
-  const urls = ['/', '/shop', '/product', '/track', '/privacy-policy', '/return-policy', '/terms'];
+  const urls = ['/', '/shop', '/product', '/contact', '/track', '/privacy-policy', '/exchange-policy', '/return-policy', '/terms'];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls

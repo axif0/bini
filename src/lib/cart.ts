@@ -2,7 +2,7 @@ export interface CartItem {
   productId: string;
   slug: string;
   nameBn: string;
-  size: 'S' | 'M' | 'L' | 'XL' | 'XXL' | '3XL';
+  size: 'S' | 'M' | 'L' | 'XL';
   qty: number;
   offerPrice: number;
   regularPrice: number;

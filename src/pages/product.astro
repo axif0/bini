@@ -55,9 +55,9 @@ import FaqAndFooter from '../components/FaqAndFooter.astro';
       if (p.images?.collar) imgs.push(p.images.collar);
       if (p.images?.cuff) imgs.push(p.images.cuff);
       if (p.images?.fabric) imgs.push(p.images.fabric);
-      if (imgs.length === 0) imgs.push('/img/ps-006-black/front-800.webp');
+      if (imgs.length === 0) imgs.push('/img/bini-polo-olive-brown/front-800.webp');
 
-      const sizes: string[] = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ['S', 'M', 'L', 'XL', 'XXL', '3XL'];
+      const sizes: string[] = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ['S', 'M', 'L', 'XL'];
       let selectedSize = sizes.includes('L') ? 'L' : sizes[0];
       let qty = 1;
 
@@ -202,7 +202,7 @@ import FaqAndFooter from '../components/FaqAndFooter.astro';
           productId: p.id,
           slug: p.slug || p.id,
           nameBn: p.name_bn,
-          size: selectedSize as 'S' | 'M' | 'L' | 'XL' | 'XXL' | '3XL',
+          size: selectedSize as 'S' | 'M' | 'L' | 'XL',
           qty,
           offerPrice: p.offer_price,
           regularPrice: p.regular_price,

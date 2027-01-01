@@ -4,4 +4,4 @@
 UPDATE products
 SET regular_price = 550,
     offer_price = 350
-WHERE id IN ('ps-006-black', 'ps-006-navy', 'ps-001-grey');
+WHERE id IN ('bini-polo-olive-brown', 'bini-polo-off-white', 'bini-polo-white-melange');

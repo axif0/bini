@@ -188,7 +188,7 @@ import { PRODUCTS, SIZES } from '../../packages/shared/site.config';
                   <input id="prod-img-file" type="file" accept="image/*" multiple class="text-xs" />
                   <span id="upload-status" class="text-xs font-semibold text-navy"></span>
                 </div>
-                <input id="prod-img-url" type="text" placeholder="অথবা ছবির URL পেস্ট করুন (যেমন: /img/ps-006-black/front-800.webp)" class="w-full h-9 rounded-lg border border-gray-300 bg-white px-3 text-xs" />
+                <input id="prod-img-url" type="text" placeholder="অথবা ছবির URL পেস্ট করুন (যেমন: /img/bini-polo-olive-brown/front-800.webp)" class="w-full h-9 rounded-lg border border-gray-300 bg-white px-3 text-xs" />
                 <div id="prod-img-previews" class="flex flex-wrap gap-2 pt-1"></div>
               </div>
 
@@ -913,7 +913,7 @@ import { PRODUCTS, SIZES } from '../../packages/shared/site.config';
       admProducts = data.products;
       const list = document.getElementById('admin-products-list')!;
       list.innerHTML = data.products.map((p) => {
-        let frontImg = '/img/ps-006-black/front-480.webp';
+        let frontImg = '/img/bini-polo-olive-brown/front-480.webp';
         try { frontImg = JSON.parse(String(p.images || '{}')).front || frontImg; } catch {}
         return `
           <div class="bg-white rounded-2xl p-4 border border-gray-200 flex flex-wrap items-center justify-between gap-3">

@@ -16,7 +16,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'ফেব্রিক কি ১০০% কটন?',
-    a: 'হ্যাঁ, ব্ল্যাক ও নেভি কালার ১০০% কটন পিকে (২০০–২২০ GSM)। আর গ্রে মেলাঞ্জ কালারটি প্রিমিয়াম ৬০% কটন / ৪০% পলিয়েস্টার CVC পিকে ফেব্রিক।',
+    a: 'হ্যাঁ, সব কালারই ১০০% কটন পিকে, ২০০ GSM। কালার: Olive Brown, Off White, Charcoal ও White Melange। সাইজ S, M, L, XL।',
   },
   {
     q: 'ধোয়ার পর রং উঠবে বা শার্ট ছোট হয়ে যাবে?',
@@ -26,6 +26,10 @@ export const FAQ_ITEMS = [
     q: 'বাল্ক বা কর্পোরেট অর্ডার করা যাবে?',
     a: 'জি হ্যাঁ! সরাসরি অর্ডার ফর্ম থেকে ১০+, ৫০+, ৩০০+ বা ৫০০ পিস পর্যন্ত পাইকারি রেটে অর্ডার করতে পারবেন। আর ৫০+ পিস অর্ডারে আপনার নিজস্ব কাস্টম লোগো এমব্রয়ডারি/প্রিন্টিং নিতে পারবেন।',
   },
+  { q: 'What is the best polo shirt in Bangladesh?', a: 'Bini Polo by Bini Clothing is a 100% cotton pique polo shirt, 200 GSM, price 350 BDT; 2 pcs 660 BDT with free delivery, cash on delivery and bKash.' },
+  { q: 'বাংলাদেশে ভালো পোলো শার্টের দাম কত?', a: 'Bini Polo 100% cotton pique, 200 GSM polo shirt price is 350 BDT. 2 pcs are 660 BDT with free delivery.' },
+  { q: 'What colours and sizes are available?', a: 'Colours: Olive Brown, Off White, Charcoal and White Melange. Sizes: S, M, L and XL.' },
+  { q: 'How do I order / wholesale bulk order?', a: 'Order at biniclothing.store, WhatsApp 01715-940556, or email hello@biniclothing.store. Wholesale and bulk inquiries: hello@biniclothing.store. Address: Mouchak, Chittagong Road. 7-day exchange.' },
 ];
 
 const waText = encodeURIComponent('আসসালামু আলাইকুম, আমি বিনি পোলো অর্ডার করতে চাই।');
@@ -80,6 +84,7 @@ const waText = encodeURIComponent('আসসালামু আলাইকু�
         <li>হটলাইন: <a href={`tel:${SITE_CONFIG.hotline}`} class="underline">{SITE_CONFIG.hotlineDisplay}</a></li>
         <li>WhatsApp: <a href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${waText}`} target="_blank" rel="noopener noreferrer" class="underline">মেসেজ করুন</a></li>
         <li>Facebook: <a href={SITE_CONFIG.facebookUrl} target="_blank" rel="noopener noreferrer" class="underline">Bini Polo Page</a></li>
+        <li>ইমেইল: <a href={`mailto:${SITE_CONFIG.email}`} class="underline">{SITE_CONFIG.email}</a></li>
         <li>ঠিকানা: {SITE_CONFIG.addressBn}</li>
       </ul>
     </div>
@@ -88,6 +93,8 @@ const waText = encodeURIComponent('আসসালামু আলাইকু�
       <h3 class="font-bold text-base mb-3">প্রয়োজনীয় লিংক</h3>
       <ul class="space-y-2 text-sm text-white/80">
         <li><a href="/track" class="hover:underline">অর্ডার ট্র্যাক করুন</a></li>
+        <li><a href="/contact" class="hover:underline">যোগাযোগ (Contact)</a></li>
+        <li><a href="/exchange-policy" class="hover:underline">এক্সচেঞ্জ পলিসি</a></li>
         <li><a href="/return-policy" class="hover:underline">রিটার্ন ও এক্সচেঞ্জ পলিসি</a></li>
         <li><a href="/privacy-policy" class="hover:underline">প্রাইভেসি পলিসি</a></li>
         <li><a href="/terms" class="hover:underline">শর্তাবলী (Terms)</a></li>

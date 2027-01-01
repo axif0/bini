@@ -27,89 +27,89 @@ describe('Phone normalization & validation', () => {
 describe('Pricing engine', () => {
   it('calculates 1 pc inside Dhaka with ৳60 delivery', () => {
     const res = calculateOrderPricing({
-      lines: [{ productId: 'ps-006-black', size: 'L', qty: 1 }],
+      lines: [{ productId: 'bini-polo-olive-brown', size: 'L', qty: 1 }],
       area: 'inside_dhaka',
     });
-    expect(res.subtotal).toBe(890);
+    expect(res.subtotal).toBe(350);
     expect(res.deliveryFee).toBe(60);
     expect(res.isFreeDelivery).toBe(false);
-    expect(res.total).toBe(950);
+    expect(res.total).toBe(410);
   });
 
   it('calculates 1 pc outside Dhaka with ৳120 delivery', () => {
     const res = calculateOrderPricing({
-      lines: [{ productId: 'ps-001-grey', size: 'M', qty: 1 }],
+      lines: [{ productId: 'bini-polo-white-melange', size: 'M', qty: 1 }],
       area: 'outside_dhaka',
     });
-    expect(res.subtotal).toBe(790);
+    expect(res.subtotal).toBe(350);
     expect(res.deliveryFee).toBe(120);
-    expect(res.total).toBe(910);
+    expect(res.total).toBe(470);
   });
 
-  it('applies 2-pc combo price ৳1650 and free delivery', () => {
+  it('applies 2-pc combo price ৳660 and free delivery', () => {
     const res = calculateOrderPricing({
       lines: [
-        { productId: 'ps-006-black', size: 'L', qty: 1 },
-        { productId: 'ps-006-navy', size: 'XL', qty: 1 },
+        { productId: 'bini-polo-olive-brown', size: 'L', qty: 1 },
+        { productId: 'bini-polo-off-white', size: 'XL', qty: 1 },
       ],
       area: 'outside_dhaka',
     });
-    expect(res.subtotal).toBe(1650);
+    expect(res.subtotal).toBe(660);
     expect(res.deliveryFee).toBe(0);
     expect(res.isFreeDelivery).toBe(true);
-    expect(res.total).toBe(1650);
-    expect(res.comboSavings).toBe(130);
+    expect(res.total).toBe(660);
+    expect(res.comboSavings).toBe(40);
   });
 
-  it('applies 3-pc combo price ৳2390 and free delivery', () => {
+  it('applies 3-pc combo price ৳950 and free delivery', () => {
     const res = calculateOrderPricing({
       lines: [
-        { productId: 'ps-006-black', size: 'L', qty: 1 },
-        { productId: 'ps-006-navy', size: 'L', qty: 1 },
-        { productId: 'ps-001-grey', size: 'M', qty: 1 },
+        { productId: 'bini-polo-olive-brown', size: 'L', qty: 1 },
+        { productId: 'bini-polo-off-white', size: 'L', qty: 1 },
+        { productId: 'bini-polo-white-melange', size: 'M', qty: 1 },
       ],
       area: 'outside_dhaka',
     });
-    expect(res.subtotal).toBe(2390);
+    expect(res.subtotal).toBe(950);
     expect(res.deliveryFee).toBe(0);
-    expect(res.total).toBe(2390);
+    expect(res.total).toBe(950);
   });
 
-  it('adds order bump at ৳590 and grants free delivery for 1+bump', () => {
+  it('adds order bump at ৳260 and grants free delivery for 1+bump', () => {
     const res = calculateOrderPricing({
-      lines: [{ productId: 'ps-006-black', size: 'M', qty: 1 }],
+      lines: [{ productId: 'bini-polo-olive-brown', size: 'M', qty: 1 }],
       area: 'outside_dhaka',
       orderBump: true,
     });
     expect(res.totalQty).toBe(2);
-    expect(res.subtotal).toBe(890 + 590);
+    expect(res.subtotal).toBe(350 + 260);
     expect(res.deliveryFee).toBe(0);
-    expect(res.total).toBe(1480);
+    expect(res.total).toBe(610);
   });
 
   it('applies bulk tiered pricing for 10, 50, and 500 pcs with free delivery', () => {
     const bulk10 = calculateOrderPricing({
-      lines: [{ productId: 'ps-006-black', size: 'L', qty: 10 }],
+      lines: [{ productId: 'bini-polo-olive-brown', size: 'L', qty: 10 }],
       area: 'outside_dhaka',
     });
-    expect(bulk10.subtotal).toBe(10 * 650);
+    expect(bulk10.subtotal).toBe(10 * 290);
     expect(bulk10.deliveryFee).toBe(0);
 
     const bulk50 = calculateOrderPricing({
-      lines: [{ productId: 'ps-006-navy', size: 'M', qty: 50 }],
+      lines: [{ productId: 'bini-polo-off-white', size: 'M', qty: 50 }],
       area: 'outside_dhaka',
     });
-    expect(bulk50.subtotal).toBe(50 * 520);
+    expect(bulk50.subtotal).toBe(50 * 250);
     expect(bulk50.deliveryFee).toBe(0);
 
     const bulk500 = calculateOrderPricing({
       lines: [
-        { productId: 'ps-006-black', size: 'L', qty: 250 },
-        { productId: 'ps-006-navy', size: 'XL', qty: 250 },
+        { productId: 'bini-polo-olive-brown', size: 'L', qty: 250 },
+        { productId: 'bini-polo-off-white', size: 'XL', qty: 250 },
       ],
       area: 'outside_dhaka',
     });
-    expect(bulk500.subtotal).toBe(500 * 450);
+    expect(bulk500.subtotal).toBe(500 * 220);
     expect(bulk500.deliveryFee).toBe(0);
     expect(bulk500.appliedBulkLabel).toContain('৩০০+');
   });

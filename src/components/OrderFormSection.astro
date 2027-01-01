@@ -91,7 +91,7 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
             আর ১টি যোগ করলেই (অথবা বিকাশে পেমেন্ট করলে) ডেলিভারি চার্জ ফ্রি! 🚚
           </p>
           <p class="text-[11px] sm:text-xs text-ink bg-grey-bg border border-gray-200 rounded-xl px-3 py-2 leading-relaxed">
-            📏 <strong>ওজন অনুযায়ী সাইজ গাইড:</strong> ৪৮–৫৫ কেজি: <strong>S</strong> • ৫৬–৬৫ কেজি: <strong>M</strong> • ৬৬–৭৫ কেজি: <strong>L</strong> • ৭৬–৮৫ কেজি: <strong>XL</strong> • ৮৬–৯৫ কেজি: <strong>XXL</strong> • ৯৬+ কেজি: <strong>3XL</strong>
+            📏 <strong>ওজন অনুযায়ী সাইজ গাইড:</strong> ৪৮–৫৫ কেজি: <strong>S</strong> • ৫৬–৬৫ কেজি: <strong>M</strong> • ৬৬–৭৫ কেজি: <strong>L</strong> • ৭৬–৮৫ কেজি: <strong>XL</strong>
           </p>
         </div>
       </div>
@@ -374,8 +374,8 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
   } from '../../packages/shared/index';
 
   interface LineState {
-    productId: 'ps-006-black' | 'ps-006-navy' | 'ps-001-grey';
-    size: 'S' | 'M' | 'L' | 'XL' | 'XXL' | '3XL';
+    productId: 'bini-polo-olive-brown' | 'bini-polo-off-white' | 'bini-polo-charcoal' | 'bini-polo-white-melange';
+    size: 'S' | 'M' | 'L' | 'XL';
     qty: number;
   }
 
@@ -410,7 +410,7 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
   const dupModalMsg = document.getElementById('dup-modal-msg')!;
   const dupModalClose = document.getElementById('dup-modal-close')!;
 
-  let lines: LineState[] = [{ productId: 'ps-006-black', size: 'L', qty: 1 }];
+  let lines: LineState[] = [{ productId: 'bini-polo-olive-brown', size: 'L', qty: 1 }];
   let selectedArea: 'inside_dhaka' | 'outside_dhaka' = 'inside_dhaka';
   let checkoutInitiated = false;
   let addToCartFired = false;
@@ -698,7 +698,7 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
 
   addLineBtn.addEventListener('click', () => {
     if (lines.length >= 10) return;
-    const nextColor = lines[0]?.productId === 'ps-006-black' ? 'ps-006-navy' : 'ps-006-black';
+    const nextColor = lines[0]?.productId === 'bini-polo-olive-brown' ? 'bini-polo-off-white' : 'bini-polo-olive-brown';
     lines.push({ productId: nextColor, size: lines[0]?.size || 'L', qty: 1 });
     renderLines();
   });
@@ -706,21 +706,21 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
   bundleChips.forEach((chip) => {
     chip.addEventListener('click', () => {
       const qty = Number(chip.dataset.bundleQty);
-      const baseColor = lines[0]?.productId || 'ps-006-black';
+      const baseColor = lines[0]?.productId || 'bini-polo-olive-brown';
       const baseSize = lines[0]?.size || 'L';
       if (qty === 1) {
         lines = [{ productId: baseColor, size: baseSize, qty: 1 }];
       } else if (qty === 2) {
-        const secondColor = baseColor === 'ps-006-black' ? 'ps-006-navy' : 'ps-006-black';
+        const secondColor = baseColor === 'bini-polo-olive-brown' ? 'bini-polo-off-white' : 'bini-polo-olive-brown';
         lines = [
           { productId: baseColor, size: baseSize, qty: 1 },
           { productId: secondColor, size: baseSize, qty: 1 },
         ];
       } else if (qty === 3) {
         lines = [
-          { productId: 'ps-006-black', size: baseSize, qty: 1 },
-          { productId: 'ps-006-navy', size: baseSize, qty: 1 },
-          { productId: 'ps-001-grey', size: baseSize, qty: 1 },
+          { productId: 'bini-polo-olive-brown', size: baseSize, qty: 1 },
+          { productId: 'bini-polo-off-white', size: baseSize, qty: 1 },
+          { productId: 'bini-polo-white-melange', size: baseSize, qty: 1 },
         ];
       } else {
         lines = [{ productId: baseColor, size: baseSize, qty }];
@@ -758,7 +758,7 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
   // Order bump controls
   bumpCheckbox.addEventListener('change', () => {
     if (bumpCheckbox.checked) {
-      const diffColor = lines[0]?.productId === 'ps-006-black' ? 'ps-006-navy' : 'ps-006-black';
+      const diffColor = lines[0]?.productId === 'bini-polo-olive-brown' ? 'bini-polo-off-white' : 'bini-polo-olive-brown';
       bumpProductSel.value = diffColor;
       bumpSizeSel.value = lines[0]?.size || 'L';
     }

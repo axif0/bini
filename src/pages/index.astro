@@ -21,9 +21,13 @@ const jsonLd = [
     name: SITE_CONFIG.brandName,
     url: baseUrl,
     logo: `${baseUrl}/img/bini-polo-logo.png`,
+    email: SITE_CONFIG.email,
+    telephone: '+8801715940556',
+    address: { '@type': 'PostalAddress', streetAddress: 'Chittagong Road', addressLocality: 'Mouchak', addressCountry: 'BD' },
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: SITE_CONFIG.hotline,
+      telephone: '+8801715940556',
+      email: SITE_CONFIG.email,
       contactType: 'customer service',
       areaServed: 'BD',
       availableLanguage: ['bn', 'en'],
@@ -31,11 +35,21 @@ const jsonLd = [
   },
   {
     '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Bini Clothing',
+    url: baseUrl,
+    inLanguage: ['bn-BD', 'en'],
+  },
+  {
+    '@context': 'https://schema.org',
     '@type': 'Product',
-    name: 'Bini Polo — প্রিমিয়াম পিকে পোলো শার্ট (PS-006 & PS-001)',
+    material: '100% cotton pique, 200 GSM',
+    color: ['Olive Brown', 'Off White', 'Charcoal', 'White Melange'],
+    size: ['S', 'M', 'L', 'XL'],
+    name: 'Bini Polo — 100% Cotton Pique Polo Shirt, 200 GSM',
     image: PRODUCTS.map((p) => `${baseUrl}/img/${p.id}/front-800.webp`),
     description:
-      '২০০–২২০ GSM পিকে ফেব্রিক, ফ্ল্যাট-নিট ডাবল টিপিং কলার ও কাফ, S থেকে 3XL সাইজ। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।',
+      '100% cotton pique, 200 GSM. Colours: Olive Brown, Off White, Charcoal, White Melange. Sizes S, M, L, XL. Price 350 BDT, 2 pcs 660 BDT free delivery, COD and bKash, 7-day exchange.',
     brand: { '@type': 'Brand', name: SITE_CONFIG.brandName },
     offers: PRODUCTS.map((p) => ({
       '@type': 'Offer',
@@ -72,7 +86,7 @@ const jsonLd = [
 
 <BaseLayout
   title="বিনি পোলো (Bini Polo) — প্রিমিয়াম কটন পিকে পোলো শার্ট | ক্যাশ অন ডেলিভারি"
-  description="২০০–২২০ GSM প্রিমিয়াম কটন পিকে পোলো শার্ট। ব্ল্যাক, নেভি ও গ্রে মেলাঞ্জ — ৬টি সাইজ (S–3XL)। যেকোনো ২টি নিলেই সারা বাংলাদেশে ফ্রি ডেলিভারি।"
+  description="Bini Polo 100% cotton pique polo shirt, 200 GSM, 350 BDT. Olive Brown, Off White, Charcoal, White Melange — sizes S/M/L/XL. 2 pcs 660 BDT free delivery, COD, 7-day exchange."
   preloadHero={true}
   jsonLd={jsonLd}
 >

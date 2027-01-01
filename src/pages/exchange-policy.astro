@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeaderBar from '../components/HeaderBar.astro';
+import { SITE_CONFIG } from '../../packages/shared/site.config';
+---
+<BaseLayout title="এক্সচেঞ্জ পলিসি (Exchange Policy) | Bini Polo" description="Bini Polo 7-day exchange policy. Contact hello@biniclothing.store or WhatsApp 01715-940556." canonicalPath="/exchange-policy">
+  <HeaderBar />
+  <main class="max-w-3xl mx-auto py-10 px-4 space-y-4 text-sm leading-relaxed text-ink">
+    <h1 class="text-2xl font-bold text-navy">এক্সচেঞ্জ পলিসি (7-Day Exchange Policy)</h1>
+    <ul class="list-disc pl-5 space-y-2">
+      <li>সাইজ ছোট-বড় হলে পণ্য হাতে পাওয়ার ৭ দিনের মধ্যে অব্যবহৃত ও ট্যাগ অক্ষুণ্ণ অবস্থায় এক্সচেঞ্জ করতে পারবেন।</li>
+      <li>ডেলিভারি ম্যানের সামনে প্যাকেট খুলে কোয়ালিটি চেক করে নিতে পারবেন।</li>
+      <li>যোগাযোগ: <a href={`mailto:${SITE_CONFIG.email}`} class="font-bold underline">{SITE_CONFIG.email}</a> / WhatsApp <a href={`https://wa.me/${SITE_CONFIG.whatsappNumber}`} class="font-bold underline">{SITE_CONFIG.hotlineDisplay}</a></li>
+      <li>ঠিকানা: {SITE_CONFIG.addressBn}</li>
+    </ul>
+  </main>
+</BaseLayout>

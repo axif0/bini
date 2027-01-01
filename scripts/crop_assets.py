@@ -15,20 +15,20 @@ os.makedirs(OUT_IMG, exist_ok=True)
 
 PRODUCTS = [
     {
-        "id": "ps-006-black",
-        "file": "ps-006-black-spec.jpg",
+        "id": "bini-polo-olive-brown",
+        "file": "olive-brown.jpg",
         "patch_src": (185, 188, 250, 244),
         "laurel_box": (198, 124, 264, 182),
     },
     {
-        "id": "ps-006-navy",
-        "file": "ps-006-navy-spec.jpg",
+        "id": "bini-polo-off-white",
+        "file": "off-white.jpg",
         "patch_src": (185, 188, 250, 244),
         "laurel_box": (198, 124, 264, 182),
     },
     {
-        "id": "ps-001-grey",
-        "file": "ps-001-grey-mellange-spec.jpg",
+        "id": "bini-polo-white-melange",
+        "file": "white-melange.jpg",
         "patch_src": (185, 188, 250, 244),
         "laurel_box": (198, 124, 264, 182),
     },
@@ -110,7 +110,7 @@ def main():
         og.paste(og_logo, (90, 175), og_logo)
 
         # Paste 3 product fronts inside right card
-        for idx, pid in enumerate(["ps-006-black", "ps-006-navy", "ps-001-grey"]):
+        for idx, pid in enumerate(["bini-polo-olive-brown", "bini-polo-off-white", "bini-polo-white-melange"]):
             fpath = os.path.join(OUT_IMG, pid, "front-480.webp")
             if os.path.exists(fpath):
                 pim = Image.open(fpath).convert("RGB")

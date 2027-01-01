@@ -540,7 +540,7 @@ const productUpsertSchema = z.object({
   subcategoryId: z.number().int().positive().nullable().optional(),
   shortDesc: z.string().trim().max(250).optional().default(''),
   description: z.string().trim().max(5000).optional().default(''),
-  sizes: z.array(z.string()).min(1).optional().default(['S', 'M', 'L', 'XL', 'XXL', '3XL']),
+  sizes: z.array(z.string()).min(1).optional().default(['S', 'M', 'L', 'XL']),
   images: z.object({
     front: z.string().min(1),
     gallery: z.array(z.string()).optional().default([]),

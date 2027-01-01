@@ -1,5 +1,5 @@
 export interface ProductConfig {
-  id: 'ps-006-black' | 'ps-006-navy' | 'ps-001-grey';
+  id: 'bini-polo-olive-brown' | 'bini-polo-off-white' | 'bini-polo-charcoal' | 'bini-polo-white-melange';
   styleNo: string;
   nameBn: string;
   shortNameBn: string;
@@ -11,10 +11,10 @@ export interface ProductConfig {
   tier: 'Premium' | 'Affordable-Premium';
   regularPrice: number;
   offerPrice: number;
-  sizes: readonly ('S' | 'M' | 'L' | 'XL' | 'XXL' | '3XL')[];
+  sizes: readonly ('S' | 'M' | 'L' | 'XL')[];
 }
 
-export const SIZES = ['S', 'M', 'L', 'XL', 'XXL', '3XL'] as const;
+export const SIZES = ['S', 'M', 'L', 'XL'] as const;
 export type PoloSize = (typeof SIZES)[number];
 
 export const SIZE_CHART: readonly {
@@ -28,56 +28,14 @@ export const SIZE_CHART: readonly {
   { size: 'M', chest: 20.0, length: 28.0, shoulder: 17.5, sleeve: 8.5 },
   { size: 'L', chest: 21.0, length: 29.0, shoulder: 18.5, sleeve: 9.0 },
   { size: 'XL', chest: 22.0, length: 30.0, shoulder: 19.5, sleeve: 9.0 },
-  { size: 'XXL', chest: 23.0, length: 31.0, shoulder: 20.5, sleeve: 9.5 },
-  { size: '3XL', chest: 24.0, length: 31.5, shoulder: 21.5, sleeve: 9.5 },
 ];
 
+const FABRIC_BN = '১০০% কটন পিকে, ২০০ GSM';
 export const PRODUCTS: readonly ProductConfig[] = [
-  {
-    id: 'ps-006-black',
-    styleNo: 'PS-006',
-    nameBn: 'বিনি পোলো — ব্ল্যাক (হোয়াইট টিপিং)',
-    shortNameBn: 'ব্ল্যাক',
-    colorNameBn: 'ব্ল্যাক + হোয়াইট টিপিং',
-    colorHex: '#111827',
-    fabricBn: '১০০% কটন পিকে (২০০–২২০ GSM)',
-    collarCuffBn: 'ব্ল্যাক রিব + ডাবল হোয়াইট টিপিং',
-    buttonBn: 'অফ-হোয়াইট / ক্রিম (16L)',
-    tier: 'Premium',
-    regularPrice: 550,
-    offerPrice: 350,
-    sizes: SIZES,
-  },
-  {
-    id: 'ps-006-navy',
-    styleNo: 'PS-006',
-    nameBn: 'বিনি পোলো — নেভি (হোয়াইট টিপিং)',
-    shortNameBn: 'নেভি',
-    colorNameBn: 'নেভি + হোয়াইট টিপিং',
-    colorHex: '#0B1F4D',
-    fabricBn: '১০০% কটন পিকে (২০০–২২০ GSM)',
-    collarCuffBn: 'নেভি রিব + ডাবল হোয়াইট টিপিং',
-    buttonBn: 'অফ-হোয়াইট / ক্রিম (16L)',
-    tier: 'Premium',
-    regularPrice: 550,
-    offerPrice: 350,
-    sizes: SIZES,
-  },
-  {
-    id: 'ps-001-grey',
-    styleNo: 'PS-001',
-    nameBn: 'বিনি পোলো — গ্রে মেলাঞ্জ (রেড-নেভি টিপিং)',
-    shortNameBn: 'গ্রে মেলাঞ্জ',
-    colorNameBn: 'গ্রে + রেড-নেভি টিপিং',
-    colorHex: '#9CA3AF',
-    fabricBn: '৬০% কটন / ৪০% পলিয়েস্টার CVC পিকে (২০০–২২০ GSM)',
-    collarCuffBn: 'গ্রে মেলাঞ্জ রিব + রেড-নেভি টিপিং',
-    buttonBn: 'অফ-হোয়াইট / ক্রিম (16L)',
-    tier: 'Affordable-Premium',
-    regularPrice: 550,
-    offerPrice: 350,
-    sizes: SIZES,
-  },
+  { id: 'bini-polo-olive-brown', styleNo: 'Bini Polo', nameBn: 'বিনি পোলো — Olive Brown', shortNameBn: 'Olive Brown', colorNameBn: 'Olive Brown', colorHex: '#6B5B3E', fabricBn: FABRIC_BN, collarCuffBn: 'কনট্রাস্ট টিপিং কলার ও কাফ', buttonBn: 'অফ-হোয়াইট / ক্রিম (16L)', tier: 'Premium', regularPrice: 550, offerPrice: 350, sizes: SIZES },
+  { id: 'bini-polo-off-white', styleNo: 'Bini Polo', nameBn: 'বিনি পোলো — Off White', shortNameBn: 'Off White', colorNameBn: 'Off White', colorHex: '#F3EFE6', fabricBn: FABRIC_BN, collarCuffBn: 'কনট্রাস্ট টিপিং কলার ও কাফ', buttonBn: 'অফ-হোয়াইট / ক্রিম (16L)', tier: 'Premium', regularPrice: 550, offerPrice: 350, sizes: SIZES },
+  { id: 'bini-polo-charcoal', styleNo: 'Bini Polo', nameBn: 'বিনি পোলো — Charcoal', shortNameBn: 'Charcoal', colorNameBn: 'Charcoal', colorHex: '#3A3F44', fabricBn: FABRIC_BN, collarCuffBn: 'কনট্রাস্ট টিপিং কলার ও কাফ', buttonBn: 'অফ-হোয়াইট / ক্রিম (16L)', tier: 'Premium', regularPrice: 550, offerPrice: 350, sizes: SIZES },
+  { id: 'bini-polo-white-melange', styleNo: 'Bini Polo', nameBn: 'বিনি পোলো — White Melange', shortNameBn: 'White Melange', colorNameBn: 'White Melange', colorHex: '#D8D8D2', fabricBn: FABRIC_BN, collarCuffBn: 'কনট্রাস্ট টিপিং কলার ও কাফ', buttonBn: 'অফ-হোয়াইট / ক্রিম (16L)', tier: 'Premium', regularPrice: 550, offerPrice: 350, sizes: SIZES },
 ];
 
 export const SITE_CONFIG = {
@@ -89,8 +47,8 @@ export const SITE_CONFIG = {
   bkashNumber: '01762049799',
   whatsappNumber: '8801715940556',
   facebookUrl: 'https://www.facebook.com/profile.php?id=61596467726100',
-  addressBn: 'ঢাকা, বাংলাদেশ',
-  email: 'support@binipolo.com',
+  addressBn: 'Mouchak, Chittagong Road',
+  email: 'hello@biniclothing.store',
 
   // Real customer count (set to null to hide counter)
   verifiedCustomerCount: null as number | null,

@@ -114,7 +114,7 @@ export function calculateOrderPricing(params: {
   let bumpQty = 0;
   if (params.orderBump && SITE_CONFIG.orderBump.enabled) {
     const fallbackProduct =
-      params.lines[0]?.productId === 'ps-006-black' ? 'ps-006-navy' : 'ps-006-black';
+      params.lines[0]?.productId === 'bini-polo-olive-brown' ? 'bini-polo-off-white' : 'bini-polo-olive-brown';
     const bumpProductId = params.bumpLine?.productId ?? fallbackProduct;
     const bumpSize = params.bumpLine?.size ?? params.lines[0]?.size ?? 'L';
     const bumpProduct = getProductById(bumpProductId) ?? PRODUCTS[0];

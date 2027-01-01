@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeaderBar from '../components/HeaderBar.astro';
+import { SITE_CONFIG } from '../../packages/shared/site.config';
+---
+<BaseLayout title="যোগাযোগ (Contact) | Bini Clothing" description="Contact Bini Clothing: hello@biniclothing.store, WhatsApp 01715-940556, Mouchak, Chittagong Road. Bini Polo 100% cotton pique 200 GSM, 350 BDT." canonicalPath="/contact">
+  <HeaderBar />
+  <main class="max-w-3xl mx-auto py-10 px-4 space-y-4 text-sm leading-relaxed text-ink">
+    <h1 class="text-2xl font-bold text-navy">যোগাযোগ (Contact Bini Clothing)</h1>
+    <img src="/img/bini-polo-olive-brown/front-800.webp" alt="Bini Polo 100% cotton pique 200 GSM Olive Brown Off White Charcoal White Melange" width="800" height="800" class="w-full max-w-md rounded-2xl" />
+    <ul class="space-y-2">
+      <li>Email: <a class="underline font-bold" href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a></li>
+      <li>Phone/WhatsApp: <a class="underline font-bold" href={`https://wa.me/${SITE_CONFIG.whatsappNumber}`}>{SITE_CONFIG.hotlineDisplay}</a></li>
+      <li>Address: {SITE_CONFIG.addressBn}</li>
+      <li>Wholesale/bulk: email {SITE_CONFIG.email} or WhatsApp {SITE_CONFIG.hotlineDisplay}</li>
+    </ul>
+    <p>Bini Polo: 100% cotton pique, 200 GSM. Colours Olive Brown, Off White, Charcoal, White Melange. Sizes S, M, L, XL. Price 350 BDT, 2 pcs 660 BDT free delivery, COD and bKash, 7-day exchange.</p>
+  </main>
+</BaseLayout>

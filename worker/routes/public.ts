@@ -93,7 +93,7 @@ publicRoutes.get('/catalog', async (c) => {
     categories,
     products: products.map((p) => ({
       ...p,
-      sizes: safeJsonParse(String(p.sizes || '[]'), ['S', 'M', 'L', 'XL', 'XXL', '3XL']),
+      sizes: safeJsonParse(String(p.sizes || '[]'), ['S', 'M', 'L', 'XL']),
       images: safeJsonParse(String(p.images || '{}'), {}),
     })),
   });
@@ -134,7 +134,7 @@ publicRoutes.get('/catalog/products/:slug', async (c) => {
     success: true,
     product: {
       ...product,
-      sizes: safeJsonParse(String(product.sizes || '[]'), ['S', 'M', 'L', 'XL', 'XXL', '3XL']),
+      sizes: safeJsonParse(String(product.sizes || '[]'), ['S', 'M', 'L', 'XL']),
       images: safeJsonParse(String(product.images || '{}'), {}),
     },
     related: related.map((r) => ({

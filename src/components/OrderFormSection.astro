@@ -214,7 +214,7 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
       <!-- D. Live Order Summary -->
       <div class="bg-grey-bg rounded-2xl p-4 sm:p-5 border border-gray-200 space-y-2 text-sm" aria-live="polite">
         <h3 class="font-bold text-navy text-base mb-2">আপনার অর্ডার সামারি</h3>
-        <div id="summary-lines" class="space-y-1.5 text-xs sm:text-sm text-ink pb-2 border-b border-gray-200"></div>
+        <div id="summary-lines" class="space-y-1.5 text-xs sm:text-sm text-ink pb-2 border-b border-gray-200"><div class="flex justify-between gap-2"><span>বিনি পোলো — Olive Brown (L) × 1</span><span class="font-semibold shrink-0">৳৩৫০</span></div></div>
 
         <div class="flex justify-between">
           <span class="text-muted">সাবটোটাল</span>
@@ -226,11 +226,11 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
         </div>
         <div id="summary-savings-row" class="flex justify-between text-green-700 font-bold">
           <span>আপনি সাশ্রয় করছেন</span>
-          <span id="summary-savings">৳৩৬০</span>
+          <span id="summary-savings">৳২০০</span>
         </div>
         <div class="flex justify-between pt-2 border-t border-gray-300 text-base sm:text-lg font-bold text-navy">
           <span>মোট (Total)</span>
-          <span id="summary-total">৳৯৫০</span>
+          <span id="summary-total">৳৪১০</span>
         </div>
       </div>
 
@@ -313,7 +313,7 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
           type="submit"
           class="w-full h-14 bg-navy hover:bg-brand-red text-white text-base sm:text-lg font-bold rounded-2xl shadow-md transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
-          <span id="ord-submit-text">অর্ডার কনফার্ম করুন — ৳৯৫০</span>
+          <span id="ord-submit-text">অর্ডার কনফার্ম করুন — ৳৪১০</span>
         </button>
         <p class="text-center text-xs text-muted mt-2.5 font-medium">🔒 অগ্রিম টাকা লাগবে না (COD) • ৭ দিনের এক্সচেঞ্জ</p>
         <a id="wa-fallback" href={`https://wa.me/${SITE_CONFIG.whatsappNumber}`} target="_blank" rel="noopener noreferrer" class="mt-3 w-full h-12 rounded-2xl bg-green-600 text-white font-bold text-sm flex items-center justify-center">ফর্মে সমস্যা? WhatsApp-এ অর্ডার করুন</a>

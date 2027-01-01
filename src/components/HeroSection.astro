@@ -205,6 +205,7 @@ const discountPct = Math.round(
       if (regEl) regEl.textContent = formatBdt(reg);
       if (badgeEl) badgeEl.textContent = `-${toBnDigits(pct)}% ছাড়`;
 
+      window.dispatchEvent(new CustomEvent('bp:select-color', { detail: { productId: id } }));
       swatches.forEach((b) => {
         const active = b === btn;
         b.setAttribute('aria-pressed', String(active));

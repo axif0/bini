@@ -150,9 +150,9 @@ import FaqAndFooter from '../components/FaqAndFooter.astro';
           return `
             <article class="bg-white rounded-2xl p-4 shadow-xs border border-gray-100 flex flex-col justify-between">
               <div>
-                <a href="${detailUrl}" class="block relative aspect-[286/330] w-full rounded-xl overflow-hidden bg-grey-bg/50">
+                <a href="${detailUrl}" class="block relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-white">
                   ${pct > 0 ? `<span class="absolute top-2.5 left-2.5 bg-brand-red text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">-${toBnDigits(pct)}%</span>` : ''}
-                  <img src="${esc(img)}" alt="${esc(p.name_bn)}" loading="lazy" class="w-full h-full object-contain hover:scale-105 transition-transform duration-300" />
+                  <img src="${esc(img)}" alt="${esc(p.name_bn)}" loading="lazy" class="w-full h-full object-cover object-[center_20%] hover:scale-105 transition-transform duration-300" />
                 </a>
                 <div class="mt-3">
                   <div class="flex items-center gap-1.5 text-[11px] font-bold text-navy/80">

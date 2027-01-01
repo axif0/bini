@@ -11,9 +11,9 @@ import { SITE_CONFIG } from '../../packages/shared/site.config';
   noIndex={true}
 >
   <HeaderBar />
-  <main class="min-h-[80vh] bg-grey-bg py-8 sm:py-12 px-4">
+  <main class="min-h-[80vh] bg-grey-bg pt-8 pb-28 md:pb-12 sm:pt-12 px-4">
     <div class="max-w-3xl mx-auto bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-gray-200">
-      <h1 class="text-2xl font-bold text-navy text-center mb-6">অর্ডার কনফার্ম করুন</h1>
+      <h1 class="text-2xl font-bold text-navy text-center mb-2">অর্ডার কনফার্ম করুন</h1><p class="text-center text-sm text-muted mb-6">মাত্র ৩টি তথ্য — নাম, মোবাইল, ঠিকানা। অগ্রিম টাকা লাগবে না।</p>
 
       <div id="co-empty" class="hidden text-center py-10 space-y-4">
         <p class="text-muted text-sm">আপনার কার্টে কোনো পণ্য নেই।</p>
@@ -34,19 +34,19 @@ import { SITE_CONFIG } from '../../packages/shared/site.config';
         <div class="space-y-4">
           <div>
             <label for="co-name" class="block text-sm font-bold text-ink mb-1">আপনার নাম *</label>
-            <input id="co-name" type="text" required placeholder="যেমন: রহিম আহমেদ" class="w-full h-12 rounded-xl border border-gray-300 px-3.5 text-sm" />
+            <input id="co-name" type="text" autocomplete="name" enterkeyhint="next" required placeholder="যেমন: রহিম আহমেদ" class="w-full h-14 rounded-xl border-2 border-gray-300 px-3.5 text-base" />
             <p id="co-err-name" class="text-xs text-brand-red font-semibold mt-1 hidden"></p>
           </div>
 
           <div>
             <label for="co-phone" class="block text-sm font-bold text-ink mb-1">মোবাইল নাম্বার *</label>
-            <input id="co-phone" type="tel" inputmode="numeric" required placeholder="017XXXXXXXX" class="w-full h-12 rounded-xl border border-gray-300 px-3.5 text-sm" />
+            <input id="co-phone" type="tel" inputmode="numeric" autocomplete="tel" enterkeyhint="next" maxlength="14" required placeholder="01712-345678" class="w-full h-14 rounded-xl border-2 border-gray-300 px-3.5 text-base" />
             <p id="co-err-phone" class="text-xs text-brand-red font-semibold mt-1 hidden"></p>
           </div>
 
           <div>
             <label for="co-address" class="block text-sm font-bold text-ink mb-1">সম্পূর্ণ ঠিকানা *</label>
-            <textarea id="co-address" rows="2" required placeholder="বাসা/রোড, এলাকা, থানা, জেলা" class="w-full rounded-xl border border-gray-300 p-3 text-sm"></textarea>
+            <textarea id="co-address" rows="2" autocomplete="street-address" required placeholder="বাসা/হোল্ডিং, রোড, এলাকা, থানা, জেলা" class="w-full rounded-xl border-2 border-gray-300 p-3.5 text-base"></textarea>
             <p id="co-err-address" class="text-xs text-brand-red font-semibold mt-1 hidden"></p>
           </div>
 
@@ -120,9 +120,9 @@ import { SITE_CONFIG } from '../../packages/shared/site.config';
 
         <p id="co-global-err" class="hidden text-sm font-bold text-brand-red bg-red-50 p-3 rounded-xl text-center"></p>
 
-        <button id="co-submit" type="submit" class="w-full h-14 rounded-2xl bg-navy hover:bg-brand-red text-white font-bold text-base sm:text-lg cursor-pointer transition-colors">
-          অর্ডার কনফার্ম করুন (ক্যাশ অন ডেলিভারি)
-        </button>
+        <button id="co-submit" type="submit" class="w-full h-14 rounded-2xl bg-navy hover:bg-brand-red text-white font-bold text-base sm:text-lg cursor-pointer transition-colors">অর্ডার কনফার্ম করুন</button>
+        <a id="co-wa" href={`https://wa.me/${SITE_CONFIG.whatsappNumber}`} target="_blank" rel="noopener noreferrer" class="w-full h-12 rounded-2xl bg-green-600 text-white font-bold text-sm flex items-center justify-center">ফর্মে সমস্যা? WhatsApp-এ অর্ডার করুন</a>
+        <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white border-t-2 border-navy px-4 py-2.5 flex items-center gap-3"><div class="shrink-0"><p class="text-[11px] text-muted font-semibold leading-none">মোট</p><p id="co-sticky-total" class="text-lg font-extrabold text-navy leading-tight">৳০</p></div><button type="submit" class="flex-1 h-12 rounded-xl bg-brand-red text-white font-bold text-base cursor-pointer">অর্ডার কনফার্ম করুন</button></div>
       </form>
     </div>
   </main>
@@ -202,7 +202,7 @@ import { SITE_CONFIG } from '../../packages/shared/site.config';
       subEl.textContent = formatBdt(pricing.subtotal);
       delEl.textContent = pricing.isFreeDelivery ? 'ফ্রি 🚚' : formatBdt(pricing.deliveryFee);
       totEl.textContent = formatBdt(pricing.total);
-      submitBtn.textContent = `অর্ডার কনফার্ম করুন — ${formatBdt(pricing.total)}`;
+      submitBtn.textContent = `অর্ডার কনফার্ম করুন — ${formatBdt(pricing.total)}`; const st=document.getElementById('co-sticky-total'); if(st) st.textContent=formatBdt(pricing.total); const wa=document.getElementById('co-wa') as HTMLAnchorElement|null; if(wa) wa.href=`https://wa.me/8801715940556?text=${encodeURIComponent('আসসালামু আলাইকুম, অর্ডার করতে চাই। মোট '+formatBdt(pricing.total))}`;
     }
 
     document.querySelectorAll<HTMLInputElement>('input[name="co_area"]').forEach((r) => {
@@ -288,7 +288,7 @@ import { SITE_CONFIG } from '../../packages/shared/site.config';
             el.classList.remove('hidden');
           }
         }
-        return;
+        document.querySelector('#co-form .border-brand-red, #co-form p:not(.hidden)')?.scrollIntoView({behavior:'smooth',block:'center'}); return;
       }
 
       submitBtn.disabled = true;
@@ -327,6 +327,13 @@ import { SITE_CONFIG } from '../../packages/shared/site.config';
       }
     });
 
+    try{const d=JSON.parse(localStorage.getItem('bp_checkout_draft')||'{}'); if(d.name)nameInp.value=d.name; if(d.phone)phoneInp.value=d.phone; if(d.address)addrInp.value=d.address;}catch{}
+    [nameInp,phoneInp,addrInp].forEach(el=>el.addEventListener('input',()=>{try{localStorage.setItem('bp_checkout_draft',JSON.stringify({name:nameInp.value,phone:phoneInp.value,address:addrInp.value,area}));}catch{}}));
+    phoneInp.addEventListener('input',()=>{let d=phoneInp.value.replace(/[০-৯]/g,(c)=>String('০১২৩৪৫৬৭৮৯'.indexOf(c))).replace(/\D/g,''); if(d.startsWith('880'))d='0'+d.slice(3); d=d.slice(0,11); phoneInp.value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d;});
+    const vf=(f:string,el:HTMLElement,ok:boolean,msg:string)=>{const e=document.getElementById(`co-err-${f}`)!; e.textContent=ok?'':msg; e.classList.toggle('hidden',ok); el.classList.toggle('border-brand-red',!ok); el.classList.toggle('border-green-600',ok);};
+    nameInp.addEventListener('blur',()=>vf('name',nameInp,nameInp.value.trim().length>=2,'আপনার নাম লিখুন'));
+    phoneInp.addEventListener('blur',()=>vf('phone',phoneInp,phoneSchema.safeParse(phoneInp.value).success,'সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন'));
+    addrInp.addEventListener('blur',()=>vf('address',addrInp,addrInp.value.trim().length>=10,'সম্পূর্ণ ঠিকানা লিখুন (বাসা, এলাকা, থানা, জেলা)'));
     render();
   </script>
 </BaseLayout>

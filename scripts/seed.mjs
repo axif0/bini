@@ -27,10 +27,12 @@ const esc = (s) => s.replace(/'/g, "''");
 const productsSql = products
   .map((p) => {
     const imgs = JSON.stringify({
-      front: `/img/${p.id}/front-800.webp`,
-      logo: `/img/${p.id}/logo-800.webp`,
-      collar: `/img/${p.id}/collar-800.webp`,
-      fabric: `/img/${p.id}/fabric-800.webp`,
+      front: `/img/${p.id}/front-800.webp?v=20270101b`,
+      logo: `/img/${p.id}/logo-800.webp?v=20270101b`,
+      collar: `/img/${p.id}/collar-800.webp?v=20270101b`,
+      fabric: `/img/${p.id}/fabric-800.webp?v=20270101b`,
+      back: `/img/${p.id}/back-800.webp?v=20270101b`,
+      cuff: `/img/${p.id}/cuff-800.webp?v=20270101b`,
     });
     return `INSERT INTO products (
       id, slug, style_no, name_bn, color, fabric, regular_price, offer_price,

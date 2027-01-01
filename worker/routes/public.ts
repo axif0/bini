@@ -16,6 +16,7 @@ import {
 import { checkRateLimit, hashIp } from '../services/security';
 import { sendMetaCapiPurchase } from '../services/metaCapi';
 import { sendTelegramOrderAlert } from '../services/telegram';
+import { sendEmailOrderAlert } from '../services/emailAlert';
 
 export const publicRoutes = new Hono<{ Bindings: Env }>();
 
@@ -523,6 +524,17 @@ publicRoutes.post('/orders', async (c) => {
       area: input.area,
       total: pricing.total,
       itemsSummary,
+      hasBump: Boolean(input.orderBump),
+    }),
+    sendEmailOrderAlert(c.env, {
+      orderNo,
+      name: input.name,
+      phone: input.phone,
+      address: input.address,
+      area: input.area,
+      total: pricing.total,
+      itemsSummary,
+      paymentMethod,
       hasBump: Boolean(input.orderBump),
     }),
   ]);

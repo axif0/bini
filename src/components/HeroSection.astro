@@ -34,9 +34,9 @@ const discountPct = Math.round(
         />
       </div>
 
-      <!-- Sub-Image Thumbnails (Front, Back, Collar, Cuff, Fabric) -->
+      <!-- Sub-Image Thumbnails (Front, Collar, Logo, Fabric — no back/cuff photo, do not fake) -->
       <div class="mt-3 flex items-center justify-center gap-2 overflow-x-auto pb-1">
-        {(['front', 'back', 'collar', 'cuff', 'fabric'] as const).map((view, vIdx) => (
+        {(['front', 'collar', 'logo', 'fabric'] as const).map((view, vIdx) => (
           <button
             type="button"
             data-hero-view={view}
@@ -132,8 +132,9 @@ const discountPct = Math.round(
           ✅ চেক করে নিন
         </span>
         <span class="inline-flex items-center gap-1 bg-green-50 text-green-800 px-2.5 py-1 rounded-lg">
-          ✅ সহজ এক্সচেঞ্জ
+          ✅ ৭ দিনের এক্সচেঞ্জ
         </span>
+      <p class="mt-3 text-sm font-bold text-brand-red">২টি নিলেই ৳৬৬০ + ফ্রি ডেলিভারি • সাইজ S / M / L / XL</p>
       </div>
     </div>
   </div>

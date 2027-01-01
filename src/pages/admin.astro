@@ -1038,7 +1038,7 @@ import { PRODUCTS, SIZES } from '../../packages/shared/site.config';
           };
           pushUrl(imgs.front);
           if (Array.isArray(imgs.gallery)) imgs.gallery.forEach(pushUrl);
-          ['back', 'collar', 'cuff', 'fabric'].forEach((k) => pushUrl(imgs[k]));
+          ['collar', 'logo', 'fabric'].forEach((k) => pushUrl(imgs[k]));
         } catch {}
         renderImagePreviews();
         document.getElementById('prod-form-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });

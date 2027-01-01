@@ -28,9 +28,8 @@ const productsSql = products
   .map((p) => {
     const imgs = JSON.stringify({
       front: `/img/${p.id}/front-800.webp`,
-      back: `/img/${p.id}/back-800.webp`,
+      logo: `/img/${p.id}/logo-800.webp`,
       collar: `/img/${p.id}/collar-800.webp`,
-      cuff: `/img/${p.id}/cuff-800.webp`,
       fabric: `/img/${p.id}/fabric-800.webp`,
     });
     return `INSERT INTO products (

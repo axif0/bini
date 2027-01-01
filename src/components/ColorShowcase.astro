@@ -10,14 +10,14 @@ import { PRODUCTS, formatBdt } from '../../packages/shared/index';
       <p class="text-sm sm:text-base text-muted mt-1">যেকোনো ২টি মিক্স করে নিলেই ৳৬৬০ + ফ্রি ডেলিভারি</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {PRODUCTS.map((p) => (
         <article class="bg-white rounded-2xl p-5 shadow-xs border border-gray-100 flex flex-col justify-between">
           <div>
             <div class="aspect-[286/330] w-full max-w-[260px] mx-auto overflow-hidden rounded-xl bg-white">
               <img
                 src={`/img/${p.id}/front-480.webp`}
-                alt={p.nameBn}
+                alt={`${p.nameBn} — ফ্রন্ট ভিউ, ১০০% কটন পিকে ২০০ GSM`}
                 loading="lazy"
                 width="260"
                 height="300"

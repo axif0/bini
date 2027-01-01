@@ -50,12 +50,14 @@ import FaqAndFooter from '../components/FaqAndFooter.astro';
 
       const imgs: string[] = [];
       if (p.images?.front) imgs.push(p.images.front);
-      if (Array.isArray(p.images?.gallery)) imgs.push(...p.images.gallery);
-      if (p.images?.back) imgs.push(p.images.back);
       if (p.images?.collar) imgs.push(p.images.collar);
-      if (p.images?.cuff) imgs.push(p.images.cuff);
+      if (p.images?.logo) imgs.push(p.images.logo);
       if (p.images?.fabric) imgs.push(p.images.fabric);
+      if (p.images?.back) imgs.push(p.images.back);
+      if (p.images?.cuff) imgs.push(p.images.cuff);
+      if (Array.isArray(p.images?.gallery)) imgs.push(...p.images.gallery);
       if (imgs.length === 0) imgs.push('/img/bini-polo-olive-brown/front-800.webp');
+      for (let i = 0; i < imgs.length; i++) if (imgs[i].startsWith('/img/') && !imgs[i].includes('?')) imgs[i] += '?v=20270101b';
 
       const sizes: string[] = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ['S', 'M', 'L', 'XL'];
       let selectedSize = sizes.includes('L') ? 'L' : sizes[0];

@@ -144,7 +144,8 @@ import FaqAndFooter from '../components/FaqAndFooter.astro';
 
       gridEl.innerHTML = data.products
         .map((p) => {
-          const img = p.images?.front || '/img/bini-polo-olive-brown/front-480.webp';
+          const rawImg = p.images?.front || '/img/bini-polo-olive-brown/front-480.webp';
+          const img = rawImg.startsWith('/img/') && !rawImg.includes('?') ? `${rawImg}?v=20270101b` : rawImg;
           const pct = Math.round(((p.regular_price - p.offer_price) / p.regular_price) * 100);
           const detailUrl = `/product?slug=${encodeURIComponent(p.slug || p.id)}`;
           return `

@@ -13,7 +13,7 @@ import { PRODUCTS, SIZES } from '../../packages/shared/site.config';
     <!-- Login Screen -->
     <div id="admin-login-box" class="min-h-screen flex items-center justify-center p-4">
       <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full shadow-md border border-gray-200">
-        <img src="/img/bini-polo-logo.webp" alt="Bini Polo" class="h-10 mx-auto mb-4" />
+        <img src="/img/bini-polo-logo.webp?v=20270101b" alt="Bini Polo" class="h-10 mx-auto mb-4" />
         <h1 class="text-xl font-bold text-navy text-center">অ্যাডমিন লগইন</h1>
         <form id="admin-login-form" class="mt-5 space-y-3">
           <input
@@ -913,7 +913,7 @@ import { PRODUCTS, SIZES } from '../../packages/shared/site.config';
       admProducts = data.products;
       const list = document.getElementById('admin-products-list')!;
       list.innerHTML = data.products.map((p) => {
-        let frontImg = '/img/bini-polo-olive-brown/front-480.webp';
+        let frontImg = '/img/bini-polo-olive-brown/front-480.webp?v=20270101b';
         try { frontImg = JSON.parse(String(p.images || '{}')).front || frontImg; } catch {}
         return `
           <div class="bg-white rounded-2xl p-4 border border-gray-200 flex flex-wrap items-center justify-between gap-3">
@@ -1038,7 +1038,7 @@ import { PRODUCTS, SIZES } from '../../packages/shared/site.config';
           };
           pushUrl(imgs.front);
           if (Array.isArray(imgs.gallery)) imgs.gallery.forEach(pushUrl);
-          ['collar', 'logo', 'fabric'].forEach((k) => pushUrl(imgs[k]));
+          ['collar', 'logo', 'fabric', 'back', 'cuff'].forEach((k) => pushUrl(imgs[k]));
         } catch {}
         renderImagePreviews();
         document.getElementById('prod-form-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });

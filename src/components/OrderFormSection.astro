@@ -3,7 +3,7 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
 ---
 
 <!-- 13. Single-Step Order Form (#order) -->
-<section id="order" class="py-10 sm:py-16 px-4 bg-grey-bg">
+<section id="order" class="pt-10 pb-28 md:pb-16 sm:pt-16 px-4 bg-grey-bg">
   <div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-md border border-gray-200 p-5 sm:p-8">
     <div class="text-center mb-6">
       <span class="inline-block bg-brand-red/10 text-brand-red text-xs font-bold px-3 py-1 rounded-full mb-2">
@@ -17,7 +17,7 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
       <!-- A. Line-Item Builder -->
       <div class="bg-grey-bg rounded-2xl p-4 sm:p-5 border border-gray-200">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h3 class="font-bold text-navy text-base">আপনার পছন্দের পোলো সিলেক্ট করুন</h3>
+          <h3 class="font-bold text-navy text-base">ধাপ ১/৩ — পোলো বেছে নিন</h3>
         </div>
 
         <!-- Quick Bundle & Bulk Wholesale Chips -->
@@ -47,7 +47,8 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
           </button>
         </div>
 
-        <div class="grid grid-cols-3 gap-2 mb-4">
+        <button type="button" id="bulk-toggle" class="w-full text-left text-xs font-bold text-navy underline py-2 min-h-[44px] cursor-pointer">পাইকারি / বাল্ক অর্ডার (১০+ পিস) ▾</button>
+        <div id="bulk-chips" class="hidden grid-cols-3 gap-2 mb-4">
           <button
             type="button"
             data-bundle-qty="10"
@@ -83,7 +84,7 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
           <button
             id="add-line-btn"
             type="button"
-            class="text-xs sm:text-sm font-bold text-navy hover:text-brand-red border border-navy/30 bg-white px-3.5 py-2 rounded-xl cursor-pointer transition-colors min-h-[40px]"
+            class="text-xs sm:text-sm font-bold text-navy hover:text-brand-red border border-navy/30 bg-white px-3.5 py-2 rounded-xl cursor-pointer transition-colors min-h-[48px]"
           >
             + আরেকটি কালার/সাইজ যোগ করুন
           </button>
@@ -98,7 +99,7 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
 
       <!-- B. Customer Information -->
       <div class="space-y-4">
-        <h3 class="font-bold text-navy text-base border-b border-gray-100 pb-2">ডেলিভারির ঠিকানা</h3>
+        <h3 class="font-bold text-navy text-base border-b border-gray-100 pb-2">ধাপ ২/৩ — নাম, মোবাইল ও ঠিকানা</h3>
 
         <div>
           <label for="ord-name" class="block text-sm font-bold text-ink mb-1">আপনার নাম *</label>
@@ -106,11 +107,11 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
             id="ord-name"
             name="name"
             type="text"
-            autocomplete="name"
+            autocomplete="name" enterkeyhint="next" aria-describedby="err-name"
             required
             maxlength="50"
             placeholder="যেমন: রহিম আহমেদ"
-            class="w-full h-12 rounded-xl border border-gray-300 px-3.5 text-sm sm:text-base focus:border-navy focus:outline-none"
+            class="w-full h-14 rounded-xl border-2 border-gray-300 px-3.5 text-base focus:border-navy focus:outline-none"
           />
           <p id="err-name" class="text-xs text-brand-red font-semibold mt-1 hidden"></p>
         </div>
@@ -124,10 +125,11 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
             inputmode="numeric"
             autocomplete="tel"
             required
-            placeholder="017XXXXXXXX"
-            class="w-full h-12 rounded-xl border border-gray-300 px-3.5 text-sm sm:text-base focus:border-navy focus:outline-none"
+            placeholder="01712-345678" maxlength="14" enterkeyhint="next" aria-describedby="err-phone phone-hint"
+            class="w-full h-14 rounded-xl border-2 border-gray-300 px-3.5 text-base focus:border-navy focus:outline-none"
           />
-          <p id="err-phone" class="text-xs text-brand-red font-semibold mt-1 hidden"></p>
+          <p id="phone-hint" class="text-xs text-muted mt-1">১১ ডিজিটের মোবাইল নম্বর — এই নম্বরেই কল করে অর্ডার নিশ্চিত করা হবে</p>
+          <p id="err-phone" class="text-sm text-brand-red font-semibold mt-1 hidden"></p>
         </div>
 
         <div>
@@ -138,8 +140,8 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
             rows="2"
             autocomplete="street-address"
             required
-            placeholder="বাসা/রোড, এলাকা, থানা, জেলা"
-            class="w-full rounded-xl border border-gray-300 p-3 text-sm sm:text-base focus:border-navy focus:outline-none"
+            placeholder="বাসা/হোল্ডিং, রোড, এলাকা, থানা, জেলা — যেমন: বাসা ১২, রোড ৫, মিরপুর ১০, ঢাকা" enterkeyhint="done"
+            class="w-full rounded-xl border-2 border-gray-300 p-3.5 text-base focus:border-navy focus:outline-none"
           ></textarea>
           <p id="err-address" class="text-xs text-brand-red font-semibold mt-1 hidden"></p>
         </div>
@@ -167,7 +169,7 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
         </div>
 
         <div>
-          <label for="ord-note" class="block text-sm font-semibold text-muted mb-1">অতিরিক্ত নোট (ঐচ্ছিক)</label>
+          <label for="ord-note" class="block text-sm font-semibold text-muted mb-1">নোট (ঐচ্ছিক — না লিখলেও চলবে)</label>
           <input
             id="ord-note"
             name="note"
@@ -234,7 +236,7 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
 
       <!-- D2. Payment Method Selector -->
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-gray-200 space-y-3">
-        <span class="block text-xs font-bold text-ink">পেমেন্ট মেথড বেছে নিন</span>
+        <span class="block text-base font-bold text-navy">ধাপ ৩/৩ — পেমেন্ট বেছে নিন</span>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <label class="flex items-center gap-2.5 p-3 rounded-xl border-2 border-navy bg-grey-bg cursor-pointer payment-opt">
             <input type="radio" name="payment_method" value="cod" checked class="accent-navy w-4 h-4" />
@@ -313,9 +315,12 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
         >
           <span id="ord-submit-text">অর্ডার কনফার্ম করুন — ৳৯৫০</span>
         </button>
-        <p class="text-center text-xs text-muted mt-2.5 font-medium">
-          🔒 আপনার তথ্য সম্পূর্ণ সুরক্ষিত
-        </p>
+        <p class="text-center text-xs text-muted mt-2.5 font-medium">🔒 অগ্রিম টাকা লাগবে না (COD) • ৭ দিনের এক্সচেঞ্জ</p>
+        <a id="wa-fallback" href={`https://wa.me/${SITE_CONFIG.whatsappNumber}`} target="_blank" rel="noopener noreferrer" class="mt-3 w-full h-12 rounded-2xl bg-green-600 text-white font-bold text-sm flex items-center justify-center">ফর্মে সমস্যা? WhatsApp-এ অর্ডার করুন</a>
+      </div>
+      <div id="ord-sticky" class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white border-t-2 border-navy px-4 py-2.5 flex items-center gap-3 shadow-[0_-4px_16px_rgba(0,0,0,0.2)]">
+        <div class="shrink-0"><p class="text-[11px] text-muted font-semibold leading-none">মোট</p><p id="ord-sticky-total" class="text-lg font-extrabold text-navy leading-tight">৳৪১০</p></div>
+        <button type="submit" class="flex-1 h-12 rounded-xl bg-brand-red text-white font-bold text-base cursor-pointer">অর্ডার কনফার্ম করুন</button>
       </div>
     </form>
   </div>
@@ -485,7 +490,7 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
           <button
             type="button"
             data-line-color="${idx}:${p.id}"
-            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer min-h-[36px] ${
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer min-h-[44px] ${
               line.productId === p.id
                 ? 'border-navy bg-navy text-white'
                 : 'border-gray-200 bg-white text-ink'
@@ -501,7 +506,7 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
           <button
             type="button"
             data-line-size="${idx}:${sz}"
-            class="min-w-[44px] h-9 px-2 rounded-lg border text-xs font-bold cursor-pointer ${
+            class="min-w-[52px] h-11 px-2 rounded-lg border text-xs font-bold cursor-pointer ${
               line.size === sz
                 ? 'border-navy bg-navy text-white'
                 : 'border-gray-200 bg-white text-ink'
@@ -515,7 +520,7 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
               <span class="text-xs font-bold text-muted">আইটেম #${idx + 1}</span>
               <div class="flex items-center gap-2">
                 <div class="inline-flex items-center border border-gray-300 rounded-lg overflow-hidden bg-white">
-                  <button type="button" data-qty-dec="${idx}" class="w-8 h-8 font-bold text-navy hover:bg-gray-100 cursor-pointer">−</button>
+                  <button type="button" data-qty-dec="${idx}" class="w-11 h-11 font-bold text-navy hover:bg-gray-100 cursor-pointer">−</button>
                   <input
                     type="number"
                     min="1"
@@ -524,9 +529,9 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
                     data-qty-input="${idx}"
                     value="${line.qty}"
                     aria-label="পরিমাণ"
-                    class="w-14 h-8 text-center text-sm font-bold border-x border-gray-200 focus:outline-none"
+                    class="w-14 h-11 text-center text-sm font-bold border-x border-gray-200 focus:outline-none"
                   />
-                  <button type="button" data-qty-inc="${idx}" class="w-8 h-8 font-bold text-navy hover:bg-gray-100 cursor-pointer">+</button>
+                  <button type="button" data-qty-inc="${idx}" class="w-11 h-11 font-bold text-navy hover:bg-gray-100 cursor-pointer">+</button>
                 </div>
                 ${
                   lines.length > 1
@@ -636,6 +641,8 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
     summarySavRow.classList.toggle('hidden', pricing.totalSavings <= 0);
     summaryTotEl.textContent = formatBdt(pricing.total);
     submitText.textContent = `অর্ডার কনফার্ম করুন — ${formatBdt(pricing.total)}`;
+    const st=document.getElementById('ord-sticky-total'); if(st) st.textContent=formatBdt(pricing.total);
+    const wa=document.getElementById('wa-fallback') as HTMLAnchorElement|null; if(wa){const items=pricing.pricedLines.map(l=>`${l.nameBn} (${l.size}) x${l.qty}`).join(', '); wa.href=`https://wa.me/8801715940556?text=${encodeURIComponent(`আসসালামু আলাইকুম, অর্ডার করতে চাই: ${items}, মোট ${formatBdt(pricing.total)}`)}`;}
   }
 
   // Event delegation on dynamic lines
@@ -1021,6 +1028,11 @@ import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config'
     dupModal.classList.remove('flex');
   });
 
+  document.getElementById('bulk-toggle')?.addEventListener('click',()=>{const b=document.getElementById('bulk-chips')!;b.classList.toggle('hidden');b.classList.toggle('grid');});
+  const bnDigits=(v:string)=>v.replace(/[০-৯]/g,(d)=>String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+  phoneInput.addEventListener('input',()=>{let d=bnDigits(phoneInput.value).replace(/\D/g,''); if(d.startsWith('880'))d='0'+d.slice(3); d=d.slice(0,11); phoneInput.value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d; if(d.length===11) showFieldError('phone', phoneSchema.safeParse(d).success?undefined:'সঠিক মোবাইল নম্বর দিন (01 দিয়ে শুরু, ১১ ডিজিট)');});
+  const validateField=(field:string)=>{const v=field==='name'?nameInput.value.trim():field==='phone'?phoneInput.value:addressInput.value.trim(); const ok=field==='name'?v.length>=2:field==='phone'?phoneSchema.safeParse(v).success:v.length>=10; showFieldError(field, ok?undefined:field==='name'?'আপনার নাম লিখুন':field==='phone'?'সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন':'সম্পূর্ণ ঠিকানা লিখুন (বাসা, এলাকা, থানা, জেলা)'); const el=document.getElementById(`ord-${field}`); el?.classList.toggle('border-brand-red',!ok); el?.classList.toggle('border-green-600',ok);};
+  [['name',nameInput],['phone',phoneInput],['address',addressInput]].forEach(([f,el])=>{(el as HTMLElement).addEventListener('blur',()=>validateField(f as string));});
   restoreDraft();
   renderLines();
 </script>

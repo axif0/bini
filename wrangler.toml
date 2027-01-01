@@ -19,4 +19,9 @@ migrations_dir = "worker/migrations"
 ENVIRONMENT = "production"
 SITE_ORIGIN = "https://biniclothing.store"
 META_TEST_EVENT_CODE = ""
+ORDER_ALERT_EMAIL = "hello@biniclothing.store"
 
+
+[[send_email]]
+name = "SEND_EMAIL"
+destination_address = "hello@biniclothing.store"

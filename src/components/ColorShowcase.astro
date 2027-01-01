@@ -12,16 +12,16 @@ import { PRODUCTS, formatBdt } from '../../packages/shared/index';
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {PRODUCTS.map((p) => (
-        <article class="bg-white rounded-2xl p-5 shadow-xs border border-gray-100 flex flex-col justify-between">
+        <article class="bg-white rounded-2xl p-3 shadow-xs border border-gray-100 flex flex-col justify-between">
           <div>
-            <div class="aspect-[286/330] w-full max-w-[260px] mx-auto overflow-hidden rounded-xl bg-white">
+            <div class="aspect-[4/5] w-full overflow-hidden rounded-xl bg-white">
               <img
                 src={`/img/${p.id}/front-480.webp`}
                 alt={`${p.nameBn} — ফ্রন্ট ভিউ, ১০০% কটন পিকে ২০০ GSM`}
                 loading="lazy"
-                width="260"
-                height="300"
-                class="w-full h-full object-contain"
+                width="480"
+                height="600"
+                class="w-full h-full object-cover object-[center_20%]"
               />
             </div>
 

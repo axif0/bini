@@ -11,7 +11,7 @@ const discountPct = Math.round(
 <section id="hero" class="bg-gradient-to-b from-grey-bg to-white pt-5 pb-10 sm:py-12 px-4">
   <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 items-center">
     <!-- Hero Product Visual -->
-    <div class="relative bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-gray-100">
+    <div class="relative bg-white rounded-2xl p-2 sm:p-3 shadow-sm border border-gray-100">
       <span
         id="hero-discount-badge"
         class="absolute top-3 left-3 z-10 bg-brand-red text-white text-xs sm:text-sm font-bold px-3 py-1 rounded-full shadow-xs"
@@ -19,18 +19,18 @@ const discountPct = Math.round(
         -{toBnDigits(discountPct)}% ছাড়
       </span>
 
-      <div class="h-[225px] sm:h-auto sm:aspect-[286/330] w-full max-w-[360px] mx-auto overflow-hidden rounded-xl bg-white flex items-center justify-center">
+      <div class="aspect-[4/5] w-full overflow-hidden rounded-xl bg-white">
         <img
           id="hero-main-img"
           src={`/img/${defaultProd.id}/front-800.webp`}
           srcset={`/img/${defaultProd.id}/front-480.webp 480w, /img/${defaultProd.id}/front-800.webp 800w`}
-          sizes="(max-width: 640px) 340px, 360px"
+          sizes="(max-width: 640px) 100vw, 480px"
           alt={defaultProd.nameBn}
-          width="360"
-          height="415"
+          width="800"
+          height="1000"
           fetchpriority="high"
           decoding="sync"
-          class="w-full h-full object-contain transition-opacity duration-200"
+          class="w-full h-full object-cover object-[center_20%] transition-opacity duration-200"
         />
       </div>
 
@@ -41,7 +41,7 @@ const discountPct = Math.round(
             type="button"
             data-hero-view={view}
             aria-label={`${view} view`}
-            class={`w-13 h-13 sm:w-14 sm:h-14 rounded-xl border-2 overflow-hidden bg-white shrink-0 cursor-pointer transition-all ${
+            class={`w-20 h-20 sm:w-24 sm:h-24 rounded-xl border-2 overflow-hidden bg-white shrink-0 cursor-pointer transition-all ${
               vIdx === 0 ? 'border-navy shadow-xs' : 'border-gray-200 hover:border-navy/40'
             }`}
           >
@@ -49,9 +49,9 @@ const discountPct = Math.round(
               data-hero-thumb-img={view}
               src={`/img/${defaultProd.id}/${view}-480.webp`}
               alt={`${defaultProd.shortNameBn} ${view}`}
-              width="56"
-              height="56"
-              class="w-full h-full object-cover"
+              width="96"
+              height="96"
+              class="w-full h-full object-cover object-[center_20%]"
             />
           </button>
         ))}

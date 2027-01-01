@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeaderBar from '../components/HeaderBar.astro';
+import FaqAndFooter from '../components/FaqAndFooter.astro';
+---
+
+<BaseLayout
+  title="প্রোডাক্ট বিস্তারিত | Bini Polo"
+  description="বিনি পোলো প্রোডাক্টের বিস্তারিত বিবরণ, ছবি, সাইজ এবং অর্ডার।"
+  canonicalPath="/product"
+>
+  <HeaderBar />
+  <main class="min-h-[75vh] bg-grey-bg py-8 sm:py-12 px-4">
+    <div id="product-container" class="max-w-5xl mx-auto">
+      <p class="text-center text-sm text-muted py-16">প্রোডাক্ট লোড হচ্ছে...</p>
+    </div>
+  </main>
+  <FaqAndFooter />
+
+  <script>
+    import { addToCart } from '../lib/cart';
+    import { formatBdt, toBnDigits } from '../../packages/shared/pricing';
+
+    const container = document.getElementById('product-container')!;
+    const slug = new URLSearchParams(window.location.search).get('slug') || '';
+
+    function esc(v: unknown): string {
+      return String(v ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function loadProduct() {
+      if (!slug) {
+        container.innerHTML = '<div class="text-center py-16"><p class="text-muted">কোনো প্রোডাক্ট সিলেক্ট করা হয়নি।</p><a href="/shop" class="mt-3 inline-block px-5 py-2.5 rounded-xl bg-navy text-white text-sm font-bold">সব পণ্য দেখুন</a></div>';
+        return;
+      }
+
+      const res = await fetch(`/api/catalog/products/${encodeURIComponent(slug)}`);
+      if (!res.ok) {
+        container.innerHTML = '<div class="text-center py-16"><p class="text-brand-red font-bold">প্রোডাক্টটি পাওয়া যায়নি।</p><a href="/shop" class="mt-3 inline-block px-5 py-2.5 rounded-xl bg-navy text-white text-sm font-bold">সব পণ্য দেখুন</a></div>';
+        return;
+      }
+
+      const data = await res.json();
+      const p = data.product;
+      document.title = `${p.name_bn} | Bini Polo`;
+
+      const imgs: string[] = [];
+      if (p.images?.front) imgs.push(p.images.front);
+      if (Array.isArray(p.images?.gallery)) imgs.push(...p.images.gallery);
+      if (p.images?.back) imgs.push(p.images.back);
+      if (p.images?.collar) imgs.push(p.images.collar);
+      if (p.images?.cuff) imgs.push(p.images.cuff);
+      if (p.images?.fabric) imgs.push(p.images.fabric);
+      if (imgs.length === 0) imgs.push('/img/ps-006-black/front-800.webp');
+
+      const sizes: string[] = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ['S', 'M', 'L', 'XL', 'XXL', '3XL'];
+      let selectedSize = sizes.includes('L') ? 'L' : sizes[0];
+      let qty = 1;
+
+      const pct = Math.round(((p.regular_price - p.offer_price) / p.regular_price) * 100);
+
+      container.innerHTML = `
+        <nav class="text-xs text-muted mb-4 flex items-center gap-1.5 flex-wrap">
+          <a href="/shop" class="hover:text-navy font-semibold">সব পণ্য</a>
+          ${p.category_name ? `<span>/</span><span class="font-semibold text-navy">${esc(p.category_name)}</span>` : ''}
+          ${p.subcategory_name ? `<span>/</span><span class="font-semibold text-navy">${esc(p.subcategory_name)}</span>` : ''}
+        </nav>
+
+        <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-gray-200 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Gallery -->
+          <div>
+            <div class="relative aspect-[286/330] w-full rounded-2xl overflow-hidden bg-grey-bg/40 border border-gray-100">
+              ${pct > 0 ? `<span class="absolute top-3 left-3 bg-brand-red text-white text-xs font-bold px-3 py-1 rounded-full">-${toBnDigits(pct)}% ছাড়</span>` : ''}
+              <img id="pd-main-img" src="${esc(imgs[0])}" alt="${esc(p.name_bn)}" class="w-full h-full object-contain" />
+            </div>
+            ${
+              imgs.length > 1
+                ? `<div class="mt-3 flex gap-2 overflow-x-auto pb-1">
+                    ${imgs
+                      .map(
+                        (src, idx) =>
+                          `<button type="button" data-thumb="${esc(src)}" class="w-16 h-16 rounded-xl border-2 ${
+                            idx === 0 ? 'border-navy' : 'border-gray-200'
+                          } overflow-hidden shrink-0 cursor-pointer bg-white"><img src="${esc(src)}" class="w-full h-full object-contain" /></button>`
+                      )
+                      .join('')}
+                  </div>`
+                : ''
+            }
+          </div>
+
+          <!-- Info & Actions -->
+          <div class="space-y-4">
+            <div>
+              <span class="inline-block text-xs font-bold bg-navy/10 text-navy px-2.5 py-0.5 rounded-full">Style: ${esc(p.style_no)}</span>
+              <h1 class="mt-2 text-2xl sm:text-3xl font-bold text-navy">${esc(p.name_bn)}</h1>
+              ${p.fabric ? `<p class="text-xs sm:text-sm text-muted mt-1">${esc(p.fabric)}</p>` : ''}
+            </div>
+
+            <div class="flex items-baseline gap-3 bg-grey-bg p-3.5 rounded-2xl">
+              <span class="text-3xl font-bold text-navy">${formatBdt(p.offer_price)}</span>
+              ${p.regular_price > p.offer_price ? `<span class="text-base text-muted line-through">${formatBdt(p.regular_price)}</span>` : ''}
+            </div>
+
+            ${p.short_desc ? `<p class="text-sm text-ink leading-relaxed">${esc(p.short_desc)}</p>` : ''}
+
+            <!-- Size Selector -->
+            <div>
+              <p class="text-xs font-bold text-navy mb-2">সাইজ সিলেক্ট করুন:</p>
+              <div id="pd-sizes" class="flex flex-wrap gap-2">
+                ${sizes
+                  .map(
+                    (sz) =>
+                      `<button type="button" data-pd-size="${esc(sz)}" class="min-w-[48px] h-10 px-3 rounded-xl border-2 text-sm font-bold cursor-pointer ${
+                        sz === selectedSize ? 'border-navy bg-navy text-white' : 'border-gray-200 bg-white text-ink'
+                      }">${esc(sz)}</button>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <!-- Qty -->
+            <div class="flex items-center gap-4">
+              <span class="text-xs font-bold text-navy">পরিমাণ:</span>
+              <div class="inline-flex items-center border border-gray-300 rounded-xl overflow-hidden">
+                <button id="pd-dec" type="button" class="w-10 h-10 font-bold text-navy hover:bg-gray-100 cursor-pointer">−</button>
+                <input id="pd-qty" type="number" min="1" max="10000" inputmode="numeric" value="1" class="w-16 h-10 text-center font-bold text-sm border-x border-gray-200 focus:outline-none" />
+                <button id="pd-inc" type="button" class="w-10 h-10 font-bold text-navy hover:bg-gray-100 cursor-pointer">+</button>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <button id="pd-add-cart" type="button" class="h-12 rounded-xl border-2 border-navy text-navy hover:bg-navy/5 font-bold text-sm cursor-pointer">
+                কার্টে যোগ করুন
+              </button>
+              <button id="pd-buy-now" type="button" class="h-12 rounded-xl bg-navy hover:bg-brand-red text-white font-bold text-sm cursor-pointer transition-colors">
+                এখনই অর্ডার করুন (COD)
+              </button>
+            </div>
+
+            <!-- Full Description -->
+            ${
+              p.description
+                ? `<div class="pt-4 border-t border-gray-200">
+                    <h2 class="font-bold text-navy text-base mb-2">প্রোডাক্টের বিস্তারিত বিবরণ</h2>
+                    <p class="text-sm text-ink leading-relaxed whitespace-pre-line">${esc(p.description)}</p>
+                  </div>`
+                : ''
+            }
+          </div>
+        </div>
+      `;
+
+      const mainImg = document.getElementById('pd-main-img') as HTMLImageElement;
+      document.querySelectorAll<HTMLButtonElement>('[data-thumb]').forEach((b) => {
+        b.addEventListener('click', () => {
+          mainImg.src = b.dataset.thumb!;
+          document.querySelectorAll('[data-thumb]').forEach((x) => x.classList.replace('border-navy', 'border-gray-200'));
+          b.classList.replace('border-gray-200', 'border-navy');
+        });
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('[data-pd-size]').forEach((b) => {
+        b.addEventListener('click', () => {
+          selectedSize = b.dataset.pdSize!;
+          document.querySelectorAll('[data-pd-size]').forEach((x) => {
+            const active = x === b;
+            x.classList.toggle('border-navy', active);
+            x.classList.toggle('bg-navy', active);
+            x.classList.toggle('text-white', active);
+            x.classList.toggle('border-gray-200', !active);
+            x.classList.toggle('bg-white', !active);
+            x.classList.toggle('text-ink', !active);
+          });
+        });
+      });
+
+      const qtyEl = document.getElementById('pd-qty') as HTMLInputElement;
+      document.getElementById('pd-dec')?.addEventListener('click', () => {
+        if (qty > 1) {
+          qty -= 1;
+          qtyEl.value = String(qty);
+        }
+      });
+      document.getElementById('pd-inc')?.addEventListener('click', () => {
+        if (qty < 10000) {
+          qty += 1;
+          qtyEl.value = String(qty);
+        }
+      });
+      qtyEl?.addEventListener('input', () => {
+        qty = Math.max(1, Math.min(10000, Math.floor(Number(qtyEl.value) || 1)));
+      });
+
+      const pushToCart = () => {
+        addToCart({
+          productId: p.id,
+          slug: p.slug || p.id,
+          nameBn: p.name_bn,
+          size: selectedSize as 'S' | 'M' | 'L' | 'XL' | 'XXL' | '3XL',
+          qty,
+          offerPrice: p.offer_price,
+          regularPrice: p.regular_price,
+          image: imgs[0],
+        });
+      };
+
+      document.getElementById('pd-add-cart')?.addEventListener('click', () => {
+        pushToCart();
+        window.dispatchEvent(new CustomEvent('bp:open-cart'));
+      });
+
+      document.getElementById('pd-buy-now')?.addEventListener('click', () => {
+        pushToCart();
+        window.location.href = '/checkout';
+      });
+    }
+
+    loadProduct();
+  </script>
+</BaseLayout>
+

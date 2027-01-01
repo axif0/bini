@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeaderBar from '../components/HeaderBar.astro';
+import { SITE_CONFIG } from '../../packages/shared/site.config';
+---
+
+<BaseLayout
+  title="রিটার্ন ও এক্সচেঞ্জ পলিসি | Bini Polo"
+  description="বিনি পোলো ৭ দিনের সহজ সাইজ এক্সচেঞ্জ ও রিটার্ন পলিসি"
+  canonicalPath="/return-policy"
+>
+  <HeaderBar />
+  <main class="max-w-3xl mx-auto py-10 px-4 space-y-4 text-sm leading-relaxed text-ink">
+    <h1 class="text-2xl font-bold text-navy">রিটার্ন ও এক্সচেঞ্জ পলিসি</h1>
+    <ul class="list-disc pl-5 space-y-2">
+      <li>ডেলিভারি ম্যানের সামনে প্যাকেট খুলে কোয়ালিটি চেক করে নিতে পারবেন।</li>
+      <li>সাইজ ছোট-বড় হলে পণ্য হাতে পাওয়ার ৭ দিনের মধ্যে অব্যবহৃত ও ট্যাগ অক্ষুণ্ণ অবস্থায় এক্সচেঞ্জ করতে পারবেন।</li>
+      <li>যেকোনো সহায়তার জন্য কল করুন: <a href={`tel:${SITE_CONFIG.hotline}`} class="font-bold text-navy underline">{SITE_CONFIG.hotlineDisplay}</a></li>
+    </ul>
+    <p><a href="/" class="text-navy font-bold underline">← হোম পেজে ফিরে যান</a></p>
+  </main>
+</BaseLayout>
+

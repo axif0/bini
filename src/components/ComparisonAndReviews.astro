@@ -1,0 +1,180 @@
+---
+import reviewsData from '../../content/reviews.json';
+import { SITE_CONFIG, toBnDigits } from '../../packages/shared/index';
+
+interface ReviewItem {
+  type: 'video' | 'screenshot' | 'text';
+  name?: string;
+  city?: string;
+  rating?: number;
+  comment?: string;
+  imageUrl?: string;
+  videoProvider?: 'youtube' | 'vimeo';
+  videoId?: string;
+  thumbnailUrl?: string;
+}
+
+const reviews = (reviewsData as ReviewItem[]) || [];
+const hasReviews = reviews.length > 0;
+const videos = reviews.filter((r) => r.type === 'video' && r.videoId);
+const screenshots = reviews.filter((r) => r.type === 'screenshot' && r.imageUrl);
+const textReviews = reviews.filter((r) => r.type === 'text' && r.comment);
+
+const rows = [
+  {
+    feature: 'ফেব্রিক',
+    market: 'পাতলা মিশ্রিত সুতা',
+    bini: '১০০% কটন পিকে (ব্ল্যাক/নেভি) ও ৬০/৪০ CVC (গ্রে)',
+  },
+  {
+    feature: 'ফেব্রিক ঘনত্ব (GSM)',
+    market: '১৫০–১৭০ GSM (স্বচ্ছ)',
+    bini: '২০০–২২০ GSM প্রিমিয়াম ঘন নিট',
+  },
+  {
+    feature: 'কলার ও কাফ',
+    market: 'দুইবার ধোয়ায় ঢিলে ও বাঁকা হয়',
+    bini: 'ফ্ল্যাট-নিট রিব + ডাবল লাইন টিপিং',
+  },
+  {
+    feature: 'রংয়ের স্থায়িত্ব',
+    market: 'ধোয়ার সাথে রং ফিকে হয়',
+    bini: 'কালার ফাস্ট ডাইং, দীর্ঘদিন নতুনের মতো',
+  },
+  {
+    feature: 'সেলাই ও ফিনিশিং',
+    market: 'আলগা সুতা, অসমান কাটিং',
+    bini: 'এক্সপোর্ট স্ট্যান্ডার্ড নিখুঁত সেলাই ও বাটন',
+  },
+  {
+    feature: 'প্যাকেজিং',
+    market: 'সাধারণ পলি',
+    bini: 'ব্র্যান্ডেড হ্যাং-ট্যাগ ও ইন্ডিভিজুয়াল পলিব্যাগ',
+  },
+];
+---
+
+<!-- 9. Comparison Table -->
+<section class="py-10 sm:py-14 px-4 bg-grey-bg">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-8">
+      <h2 class="text-2xl sm:text-3xl font-bold text-navy">বাজারের সাধারণ পোলো vs বিনি পোলো</h2>
+      <p class="text-sm sm:text-base text-muted mt-1">পার্থক্যটা নিজের চোখেই দেখুন</p>
+    </div>
+
+    <div class="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-xs">
+      <table class="w-full text-sm text-left">
+        <thead class="bg-navy text-white">
+          <tr>
+            <th class="py-3.5 px-4">বৈশিষ্ট্য</th>
+            <th class="py-3.5 px-4">বাজারের সাধারণ পোলো</th>
+            <th class="py-3.5 px-4 bg-brand-red">বিনি পোলো (Bini Polo)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          {rows.map((r) => (
+            <tr>
+              <td class="py-3 px-4 font-bold text-navy">{r.feature}</td>
+              <td class="py-3 px-4 text-muted">❌ {r.market}</td>
+              <td class="py-3 px-4 font-semibold text-green-800 bg-green-50/50">✅ {r.bini}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Social Proof (Auto-hidden when content/reviews.json is empty) -->
+{hasReviews && (
+  <section class="py-10 sm:py-14 px-4 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-navy">ক্রেতাদের অভিজ্ঞতা ও রিভিউ</h2>
+        {SITE_CONFIG.verifiedCustomerCount !== null && (
+          <p class="text-sm font-semibold text-brand-red mt-1">
+            {toBnDigits(SITE_CONFIG.verifiedCustomerCount)}+ সন্তুষ্ট ক্রেতা
+          </p>
+        )}
+      </div>
+
+      {videos.length > 0 && (
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+          {videos.map((v) => (
+            <button
+              type="button"
+              data-lite-video
+              data-provider={v.videoProvider || 'youtube'}
+              data-videoid={v.videoId}
+              class="relative aspect-video w-full rounded-2xl overflow-hidden bg-navy group cursor-pointer"
+            >
+              {v.thumbnailUrl && (
+                <img
+                  src={v.thumbnailUrl}
+                  alt={v.name || 'Customer review video'}
+                  loading="lazy"
+                  class="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity"
+                />
+              )}
+              <span class="absolute inset-0 flex items-center justify-center">
+                <span class="w-14 h-14 rounded-full bg-brand-red text-white flex items-center justify-center shadow-lg">
+                  ▶
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {screenshots.length > 0 && (
+        <div class="flex gap-4 overflow-x-auto pb-3 mb-8 snap-x">
+          {screenshots.map((s) => (
+            <img
+              src={s.imageUrl}
+              alt={s.name || 'Customer chat review'}
+              loading="lazy"
+              class="h-72 w-auto rounded-2xl border border-gray-200 snap-start shrink-0 object-contain"
+            />
+          ))}
+        </div>
+      )}
+
+      {textReviews.length > 0 && (
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {textReviews.map((t) => (
+            <article class="bg-grey-bg rounded-2xl p-5 border border-gray-100">
+              <div class="text-amber-500 text-sm mb-2">
+                {'★'.repeat(Math.min(5, t.rating || 5))}
+              </div>
+              <p class="text-sm text-ink leading-relaxed">"{t.comment}"</p>
+              <p class="mt-3 text-xs font-bold text-navy">
+                — {t.name || 'গ্রাহক'}{t.city ? `, ${t.city}` : ''}
+              </p>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-lite-video]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const provider = btn.dataset.provider;
+      const id = btn.dataset.videoid;
+      if (!id) return;
+      const src =
+        provider === 'vimeo'
+          ? `https://player.vimeo.com/video/${encodeURIComponent(id)}?autoplay=1`
+          : `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1`;
+      const iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.className = 'w-full h-full border-0';
+      btn.replaceWith(iframe);
+    });
+  });
+</script>
+

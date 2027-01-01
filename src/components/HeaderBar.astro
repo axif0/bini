@@ -1,0 +1,209 @@
+---
+import { SITE_CONFIG } from '../../packages/shared/site.config';
+---
+
+<!-- 1. Announcement Bar -->
+<div class="bg-brand-red text-white text-center text-xs sm:text-sm font-semibold py-2 px-3 leading-snug">
+  🔥 ফ্যাক্টরি অফার মাত্র ৳৩৫০! বিকাশে ১ পিসেও ফ্রি ডেলিভারি • ২টি নিলেই ৳৬৬০ + ফ্রি ডেলিভারি
+</div>
+
+<!-- 2. Sticky Header -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-gray-100 shadow-xs">
+  <div class="max-w-5xl mx-auto px-4 h-16 sm:h-[72px] flex items-center justify-between gap-2">
+    <a href="/" class="flex items-center gap-2 focus:outline-none shrink-0" aria-label="Bini Polo Home">
+      <img
+        src="/img/bini-polo-logo.webp"
+        alt="Bini Polo Logo"
+        width="156"
+        height="56"
+        class="h-12 sm:h-14 w-auto object-contain"
+      />
+    </a>
+
+    <nav class="flex items-center gap-1.5 sm:gap-3">
+      <a
+        href="/shop"
+        class="text-xs sm:text-sm font-bold text-navy hover:text-brand-red px-2.5 py-2 rounded-lg transition-colors"
+      >
+        সব পণ্য
+      </a>
+      <a
+        href="/track"
+        class="hidden sm:inline-block text-xs sm:text-sm font-semibold text-navy hover:text-brand-red px-2.5 py-2 rounded-lg transition-colors"
+      >
+        অর্ডার ট্র্যাক
+      </a>
+
+      <!-- Cart Button -->
+      <button
+        id="hdr-cart-btn"
+        type="button"
+        aria-label="শপিং কার্ট দেখুন"
+        class="relative inline-flex items-center justify-center w-10 h-10 rounded-xl bg-grey-bg hover:bg-navy/10 text-navy cursor-pointer transition-colors"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+        </svg>
+        <span
+          id="hdr-cart-count"
+          class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-brand-red text-white text-[10px] font-bold flex items-center justify-center"
+        >
+          0
+        </span>
+      </button>
+
+      <a
+        href={`tel:${SITE_CONFIG.hotline}`}
+        class="inline-flex items-center gap-1.5 bg-navy hover:bg-brand-red text-white text-xs sm:text-sm font-bold px-3 sm:px-4 py-2 rounded-xl transition-colors min-h-[40px]"
+      >
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span class="hidden xs:inline sm:inline">কল করুন</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- Slide-Over Cart Drawer -->
+<div
+  id="bp-cart-drawer"
+  class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs justify-end"
+  role="dialog"
+  aria-modal="true"
+  aria-label="শপিং কার্ট"
+>
+  <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+    <div class="p-4 border-b border-gray-200 flex items-center justify-between">
+      <h2 class="text-lg font-bold text-navy">আপনার শপিং কার্ট</h2>
+      <button id="cart-close-btn" type="button" class="w-9 h-9 rounded-lg hover:bg-gray-100 font-bold text-muted cursor-pointer">✕</button>
+    </div>
+
+    <div id="cart-drawer-body" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+    <div id="cart-drawer-footer" class="hidden p-4 border-t border-gray-200 bg-grey-bg space-y-3">
+      <p id="cart-nudge" class="text-xs font-bold text-brand-red text-center"></p>
+      <div class="flex justify-between items-center text-base font-bold text-navy">
+        <span>সাবটোটাল:</span>
+        <span id="cart-subtotal">৳০</span>
+      </div>
+      <a
+        href="/checkout"
+        class="w-full h-12 rounded-xl bg-navy hover:bg-brand-red text-white font-bold text-base flex items-center justify-center transition-colors"
+      >
+        চেকআউট করুন →
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { getCart, updateCartQty, removeFromCart, getCartCount } from '../lib/cart';
+  import { formatBdt } from '../../packages/shared/pricing';
+
+  const cartBtn = document.getElementById('hdr-cart-btn');
+  const countBadge = document.getElementById('hdr-cart-count');
+  const drawer = document.getElementById('bp-cart-drawer');
+  const closeBtn = document.getElementById('cart-close-btn');
+  const bodyEl = document.getElementById('cart-drawer-body');
+  const footerEl = document.getElementById('cart-drawer-footer');
+  const subtotalEl = document.getElementById('cart-subtotal');
+  const nudgeEl = document.getElementById('cart-nudge');
+
+  function esc(v: string) {
+    return v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function renderCart() {
+    const items = getCart();
+    const count = getCartCount();
+
+    if (countBadge) {
+      countBadge.textContent = String(count);
+      countBadge.classList.toggle('hidden', count === 0);
+    }
+
+    if (!bodyEl || !footerEl || !subtotalEl || !nudgeEl) return;
+
+    if (items.length === 0) {
+      bodyEl.innerHTML = `
+        <div class="text-center py-12 space-y-3">
+          <p class="text-muted text-sm">আপনার কার্ট এখন খালি।</p>
+          <a href="/shop" class="inline-block px-5 py-2.5 rounded-xl bg-navy text-white text-sm font-bold">সব পণ্য দেখুন</a>
+        </div>
+      `;
+      footerEl.classList.add('hidden');
+      return;
+    }
+
+    footerEl.classList.remove('hidden');
+    let sub = 0;
+    bodyEl.innerHTML = items
+      .map((it, idx) => {
+        sub += it.offerPrice * it.qty;
+        return `
+          <div class="flex gap-3 p-3 rounded-xl border border-gray-200 bg-white">
+            <img src="${esc(it.image)}" alt="${esc(it.nameBn)}" class="w-16 h-20 object-contain rounded-lg bg-grey-bg shrink-0" />
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-bold text-navy truncate">${esc(it.nameBn)}</p>
+              <p class="text-xs text-muted">সাইজ: ${esc(it.size)} • ${formatBdt(it.offerPrice)}</p>
+              <div class="mt-2 flex items-center justify-between">
+                <div class="inline-flex items-center border border-gray-300 rounded-lg">
+                  <button type="button" data-cd-dec="${idx}" class="w-7 h-7 font-bold text-navy cursor-pointer">−</button>
+                  <span class="w-7 text-center text-xs font-bold">${it.qty}</span>
+                  <button type="button" data-cd-inc="${idx}" class="w-7 h-7 font-bold text-navy cursor-pointer">+</button>
+                </div>
+                <button type="button" data-cd-rem="${idx}" class="text-xs font-bold text-brand-red cursor-pointer">মুছুন</button>
+              </div>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    subtotalEl.textContent = formatBdt(sub);
+    nudgeEl.textContent =
+      count >= 2
+        ? '🎉 অভিনন্দন! আপনি ফ্রি ডেলিভারি পাচ্ছেন!'
+        : 'আর ১টি যোগ করলেই সারা বাংলাদেশে ফ্রি ডেলিভারি! 🚚';
+  }
+
+  bodyEl?.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const dec = t.closest<HTMLElement>('[data-cd-dec]');
+    if (dec) {
+      updateCartQty(Number(dec.dataset.cdDec), -1);
+      return;
+    }
+    const inc = t.closest<HTMLElement>('[data-cd-inc]');
+    if (inc) {
+      updateCartQty(Number(inc.dataset.cdInc), 1);
+      return;
+    }
+    const rem = t.closest<HTMLElement>('[data-cd-rem]');
+    if (rem) {
+      removeFromCart(Number(rem.dataset.cdRem));
+    }
+  });
+
+  function openDrawer() {
+    renderCart();
+    drawer?.classList.remove('hidden');
+    drawer?.classList.add('flex');
+  }
+  function closeDrawer() {
+    drawer?.classList.add('hidden');
+    drawer?.classList.remove('flex');
+  }
+
+  cartBtn?.addEventListener('click', openDrawer);
+  closeBtn?.addEventListener('click', closeDrawer);
+  drawer?.addEventListener('click', (e) => {
+    if (e.target === drawer) closeDrawer();
+  });
+  window.addEventListener('bp:cart-updated', renderCart);
+  window.addEventListener('bp:open-cart', openDrawer);
+  renderCart();
+</script>

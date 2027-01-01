@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeaderBar from '../components/HeaderBar.astro';
+---
+
+<BaseLayout
+  title="অর্ডার ট্র্যাক করুন | Bini Polo"
+  description="আপনার বিনি পোলো অর্ডারের বর্তমান অবস্থা জানুন।"
+  canonicalPath="/track"
+>
+  <HeaderBar />
+  <main class="min-h-[80vh] bg-grey-bg py-10 px-4">
+    <div class="max-w-md mx-auto bg-white rounded-3xl p-6 shadow-sm border border-gray-200">
+      <h1 class="text-xl font-bold text-navy text-center">অর্ডার ট্র্যাক করুন</h1>
+      <p class="text-xs text-muted text-center mt-1">অর্ডার নম্বর এবং অর্ডার করার সময় দেওয়া মোবাইল নাম্বার দিন</p>
+
+      <form id="track-form" class="mt-5 space-y-3">
+        <div>
+          <label for="tr-order" class="block text-xs font-bold text-ink mb-1">অর্ডার নম্বর</label>
+          <input
+            id="tr-order"
+            type="text"
+            required
+            placeholder="যেমন: BP-26-000001"
+            class="w-full h-11 rounded-xl border border-gray-300 px-3.5 text-sm"
+          />
+        </div>
+        <div>
+          <label for="tr-phone" class="block text-xs font-bold text-ink mb-1">মোবাইল নাম্বার</label>
+          <input
+            id="tr-phone"
+            type="tel"
+            inputmode="numeric"
+            required
+            placeholder="017XXXXXXXX"
+            class="w-full h-11 rounded-xl border border-gray-300 px-3.5 text-sm"
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full h-11 rounded-xl bg-navy hover:bg-brand-red text-white font-bold text-sm transition-colors cursor-pointer"
+        >
+          স্ট্যাটাস দেখুন
+        </button>
+      </form>
+
+      <div id="tr-result" class="hidden mt-5 bg-grey-bg rounded-2xl p-4 text-sm space-y-2"></div>
+      <p id="tr-error" class="hidden mt-4 text-sm font-semibold text-brand-red text-center"></p>
+    </div>
+  </main>
+
+  <script>
+    import { formatBdt } from '../../packages/shared/pricing';
+
+    const STATUS_BN: Record<string, string> = {
+      PENDING: 'পেন্ডিং (কনফার্মেশনের অপেক্ষায়)',
+      CONFIRMED: 'কনফার্মড (প্যাকিং চলছে)',
+      SHIPPED: 'কুরিয়ারে পাঠানো হয়েছে',
+      DELIVERED: 'ডেলিভারি সম্পন্ন',
+      RETURNED: 'রিটার্ন হয়েছে',
+      CANCELLED: 'বাতিল করা হয়েছে',
+    };
+
+    const form = document.getElementById('track-form') as HTMLFormElement;
+    const orderInp = document.getElementById('tr-order') as HTMLInputElement;
+    const phoneInp = document.getElementById('tr-phone') as HTMLInputElement;
+    const resEl = document.getElementById('tr-result')!;
+    const errEl = document.getElementById('tr-error')!;
+
+    const qOrder = new URLSearchParams(window.location.search).get('order');
+    if (qOrder) orderInp.value = qOrder;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      resEl.classList.add('hidden');
+      errEl.classList.add('hidden');
+      try {
+        const res = await fetch(
+          `/api/orders/track?order=${encodeURIComponent(orderInp.value.trim())}&phone=${encodeURIComponent(phoneInp.value.trim())}`
+        );
+        const data = (await res.json()) as {
+          success: boolean;
+          message?: string;
+          order?: {
+            orderNo: string;
+            status: string;
+            total: number;
+            courier?: string;
+            trackingCode?: string;
+            items: { nameBn: string; size: string; qty: number }[];
+          };
+        };
+        if (!res.ok || !data.success || !data.order) {
+          errEl.textContent = data.message || 'অর্ডার পাওয়া যায়নি।';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        const o = data.order;
+        resEl.innerHTML = `
+          <div class="flex justify-between"><span class="text-muted">অর্ডার:</span><span class="font-bold text-navy">${o.orderNo}</span></div>
+          <div class="flex justify-between"><span class="text-muted">অবস্থা:</span><span class="font-bold text-brand-red">${STATUS_BN[o.status] || o.status}</span></div>
+          <div class="flex justify-between"><span class="text-muted">মোট বিল:</span><span class="font-bold text-navy">${formatBdt(o.total)}</span></div>
+          ${o.trackingCode ? `<div class="flex justify-between"><span class="text-muted">কুরিয়ার ট্র্যাকিং:</span><span class="font-bold">${o.trackingCode}</span></div>` : ''}
+          <div class="pt-2 border-t border-gray-200 text-xs space-y-1">
+            ${o.items.map((it) => `<div>• ${it.nameBn} (${it.size}) × ${it.qty}</div>`).join('')}
+          </div>
+        `;
+        resEl.classList.remove('hidden');
+      } catch {
+        errEl.textContent = 'নেটওয়ার্ক সমস্যা হয়েছে।';
+        errEl.classList.remove('hidden');
+      }
+    });
+  </script>
+</BaseLayout>
+

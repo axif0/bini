@@ -1,0 +1,104 @@
+---
+const trustItems = [
+  {
+    title: 'ফ্রি ডেলিভারি (বিকাশে ১টি+)',
+    sub: 'অথবা যেকোনো ২টি+ অর্ডারে',
+    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 16V6a1 1 0 0 1 1-1h11v11M15 9h4l3 4v3h-7V9z"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+  },
+  {
+    title: 'ডেলিভারি ম্যানের সামনে চেক',
+    sub: 'পছন্দ হলে মূল্য দিন',
+    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/>',
+  },
+  {
+    title: '৭ দিনে সাইজ এক্সচেঞ্জ',
+    sub: 'সহজ ও ঝামেলামুক্ত',
+    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M23 4v6h-6M1 20v-6h6"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
+  },
+  {
+    title: 'হটলাইন সাপোর্ট',
+    sub: 'দ্রুত কাস্টমার কেয়ার',
+    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  },
+];
+
+const benefits = [
+  {
+    title: '১০০% কটন পিকে (২০০ ± GSM)',
+    desc: 'প্রাকৃতিক কোমলতা, ঘন বুনন ও আরামদায়ক বাতাস চলাচল।',
+  },
+  {
+    title: 'Silicon Enzyme Wash',
+    desc: 'বিশেষ সিলিকন এনজাইম ফিনিশে এক্সট্রা সফট ও স্মুথ টাচ।',
+  },
+  {
+    title: 'Anti-Shrink Compacted Finish',
+    desc: 'কমপ্যাক্ট ফিনিশিংয়ের কারণে ধোয়ার পর শার্ট ছোট বা কুঁচকে যায় না।',
+  },
+  {
+    title: 'Elasticated Shape-Hold Collar',
+    desc: 'ইলাস্টিক রিব কলার — ধোয়ার পরও কলার বাঁকা বা ঢিলে হয় না।',
+  },
+  {
+    title: 'Colourfastness Tested',
+    desc: 'গ্যারান্টিড কালার ফাস্ট ডাইং — বারবার ধোয়ার পরও রং অটুট থাকে।',
+  },
+  {
+    title: 'Good Moisture Absorbency',
+    desc: 'দ্রুত ঘাম শোষে, সারাদিন গরমে ও অফিসে স্বস্তিদায়ক থাকে।',
+  },
+];
+---
+
+<!-- 4. Trust Strip -->
+<section class="py-6 px-4 bg-white border-y border-gray-100">
+  <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+    {trustItems.map((item) => (
+      <div class="flex items-center gap-3 p-3 rounded-2xl bg-grey-bg">
+        <div class="w-10 h-10 rounded-xl bg-navy text-white flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" set:html={item.icon} aria-hidden="true" />
+        </div>
+        <div>
+          <p class="text-xs sm:text-sm font-bold text-navy leading-tight">{item.title}</p>
+          <p class="text-[11px] sm:text-xs text-muted mt-0.5">{item.sub}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<!-- 5. Why Bini Polo -->
+<section class="py-10 sm:py-14 px-4 bg-grey-bg">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-8">
+      <h2 class="text-2xl sm:text-3xl font-bold text-navy">কেন বিনি পোলো বেছে নেবেন?</h2>
+      <p class="text-sm sm:text-base text-muted mt-1.5">প্রতিটি সেলাই ও সুতায় প্রিমিয়াম ফিনিশিং</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {benefits.map((b) => (
+        <article class="bg-white rounded-2xl p-5 shadow-xs border border-gray-100 flex items-start gap-3.5">
+          <span class="w-9 h-9 rounded-xl bg-brand-red/10 text-brand-red flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+            </svg>
+          </span>
+          <div>
+            <h3 class="font-bold text-navy text-base">{b.title}</h3>
+            <p class="text-sm text-muted mt-1 leading-relaxed">{b.desc}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="text-center mt-8">
+      <a
+        href="#order"
+        class="inline-flex items-center justify-center bg-navy hover:bg-brand-red text-white font-bold px-8 h-[52px] rounded-2xl transition-colors w-full sm:w-auto"
+      >
+        এখনই অর্ডার করুন
+      </a>
+    </div>
+  </div>
+</section>
+

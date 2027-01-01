@@ -1,0 +1,32 @@
+{
+  "name": "bini-polo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assets": "python3 scripts/crop_assets.py",
+    "build": "astro build",
+    "db:local": "wrangler d1 migrations apply bini-polo-db --local",
+    "db:remote": "wrangler d1 migrations apply bini-polo-db --remote",
+    "dev": "astro build && wrangler dev --port 8787",
+    "dev:web": "astro dev",
+    "test": "vitest run tests/unit",
+    "test:api": "node tests/integration/api.test.mjs",
+    "hash-password": "node scripts/hash-password.mjs",
+    "deploy": "astro build && wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261116.1",
+    "@fontsource/hind-siliguri": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^5.18.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7",
+    "wrangler": "^4.163.0"
+  },
+  "dependencies": {
+    "hono": "^4.13.19",
+    "zod": "^3.25.76"
+  }
+}

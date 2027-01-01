@@ -1,0 +1,22 @@
+name = "bini-polo"
+main = "worker/index.ts"
+compatibility_date = "2026-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bini-polo-db"
+database_id = "cf5b3f61-bb49-4c48-ba43-e33edcc4b0d5"
+migrations_dir = "worker/migrations"
+
+[vars]
+ENVIRONMENT = "production"
+SITE_ORIGIN = "https://biniclothing.store"
+META_TEST_EVENT_CODE = ""
+

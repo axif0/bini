@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeaderBar from '../components/HeaderBar.astro';
+import { SITE_CONFIG } from '../../packages/shared/site.config';
+---
+
+<BaseLayout
+  title="শর্তাবলী | Bini Polo"
+  description="বিনি পোলো ব্যবহারের শর্তাবলী"
+  canonicalPath="/terms"
+>
+  <HeaderBar />
+  <main class="max-w-3xl mx-auto py-10 px-4 space-y-4 text-sm leading-relaxed text-ink">
+    <h1 class="text-2xl font-bold text-navy">শর্তাবলী (Terms & Conditions)</h1>
+    <p>{SITE_CONFIG.brandName}-তে অর্ডার করার মাধ্যমে আপনি নিশ্চিত করছেন যে প্রদত্ত মোবাইল নাম্বার ও ঠিকানা সঠিক।</p>
+    <p>ভুয়া বা প্র্যাঙ্ক অর্ডার প্রতিরোধে আমাদের সিস্টেম স্বয়ংক্রিয়ভাবে সন্দেহজনক রিকোয়েস্ট ব্লক করতে পারে।</p>
+    <p><a href="/" class="text-navy font-bold underline">← হোম পেজে ফিরে যান</a></p>
+  </main>
+</BaseLayout>
+

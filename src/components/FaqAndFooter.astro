@@ -1,0 +1,165 @@
+---
+import { SITE_CONFIG } from '../../packages/shared/site.config';
+
+export const FAQ_ITEMS = [
+  {
+    q: 'ডেলিভারি কতদিনে পাবো?',
+    a: 'ঢাকার ভিতরে ১–২ কার্যদিবস এবং ঢাকার বাইরে সারা বাংলাদেশে ২–৪ কার্যদিবসের মধ্যে হোম ডেলিভারি পৌঁছে যাবে ইনশাআল্লাহ।',
+  },
+  {
+    q: 'অর্ডার করতে কি কোনো অগ্রিম টাকা দিতে হবে?',
+    a: 'না, কোনো অগ্রিম টাকা দিতে হবে না। পণ্য হাতে পেয়ে ডেলিভারি ম্যানের সামনে চেক করে সম্পূর্ণ ক্যাশ অন ডেলিভারিতে টাকা পরিশোধ করবেন।',
+  },
+  {
+    q: 'সাইজ না মিললে কী করবো?',
+    a: 'ডেলিভারি পাওয়ার পর ৭ দিনের মধ্যে সহজেই সাইজ এক্সচেঞ্জ করে নিতে পারবেন। আমাদের হটলাইনে যোগাযোগ করলেই হবে।',
+  },
+  {
+    q: 'ফেব্রিক কি ১০০% কটন?',
+    a: 'হ্যাঁ, ব্ল্যাক ও নেভি কালার ১০০% কটন পিকে (২০০–২২০ GSM)। আর গ্রে মেলাঞ্জ কালারটি প্রিমিয়াম ৬০% কটন / ৪০% পলিয়েস্টার CVC পিকে ফেব্রিক।',
+  },
+  {
+    q: 'ধোয়ার পর রং উঠবে বা শার্ট ছোট হয়ে যাবে?',
+    a: 'না। আমাদের প্রতিটি পোলো Colourfastness Tested এবং Anti-Shrink Compacted Finish ও Elasticated Collar দিয়ে তৈরি, তাই ঠান্ডা পানিতে (৩০°C) ধোয়ার পরও রং, মাপ ও কলার ঠিক থাকে।',
+  },
+  {
+    q: 'বাল্ক বা কর্পোরেট অর্ডার করা যাবে?',
+    a: 'জি হ্যাঁ! সরাসরি অর্ডার ফর্ম থেকে ১০+, ৫০+, ৩০০+ বা ৫০০ পিস পর্যন্ত পাইকারি রেটে অর্ডার করতে পারবেন। আর ৫০+ পিস অর্ডারে আপনার নিজস্ব কাস্টম লোগো এমব্রয়ডারি/প্রিন্টিং নিতে পারবেন।',
+  },
+];
+
+const waText = encodeURIComponent('আসসালামু আলাইকুম, আমি বিনি পোলো অর্ডার করতে চাই।');
+---
+
+<!-- 12. FAQ -->
+<section class="py-10 sm:py-14 px-4 bg-white">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-8">
+      <h2 class="text-2xl sm:text-3xl font-bold text-navy">সাধারণ প্রশ্নোত্তর (FAQ)</h2>
+    </div>
+
+    <div class="space-y-3">
+      {FAQ_ITEMS.map((item) => (
+        <details class="group bg-grey-bg rounded-2xl border border-gray-200 overflow-hidden">
+          <summary class="flex items-center justify-between gap-3 p-4 sm:p-5 font-bold text-navy cursor-pointer list-none min-h-[52px]">
+            <span>{item.q}</span>
+            <span class="text-brand-red font-bold text-xl group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <div class="px-4 sm:px-5 pb-4 text-sm text-ink leading-relaxed border-t border-gray-200/70 pt-3">
+            {item.a}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 14. Footer -->
+<footer class="bg-navy-dark text-white pt-10 pb-24 sm:pb-12 px-4">
+  <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8">
+    <div>
+      <img
+        src="/img/bini-polo-logo.webp"
+        alt="Bini Polo"
+        width="120"
+        height="44"
+        loading="lazy"
+        class="h-11 w-auto bg-white rounded-xl p-1.5"
+      />
+      <p class="mt-3 text-sm text-white/90 font-semibold">
+        “আপনার প্রতিটি টাকায় সেরা মানের নিশ্চয়তা।”
+      </p>
+      <p class="mt-1.5 text-xs text-white/70 leading-relaxed">
+        Quality You Can Feel. Comfort You Can Trust. — সারা বাংলাদেশে ক্যাশ অন ডেলিভারি ও কর্পোরেট সাপ্লাই।
+      </p>
+    </div>
+
+    <div>
+      <h3 class="font-bold text-base mb-3">যোগাযোগ</h3>
+      <ul class="space-y-2 text-sm text-white/80">
+        <li>হটলাইন: <a href={`tel:${SITE_CONFIG.hotline}`} class="underline">{SITE_CONFIG.hotlineDisplay}</a></li>
+        <li>WhatsApp: <a href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${waText}`} target="_blank" rel="noopener noreferrer" class="underline">মেসেজ করুন</a></li>
+        <li>Facebook: <a href={SITE_CONFIG.facebookUrl} target="_blank" rel="noopener noreferrer" class="underline">Bini Polo Page</a></li>
+        <li>ঠিকানা: {SITE_CONFIG.addressBn}</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-bold text-base mb-3">প্রয়োজনীয় লিংক</h3>
+      <ul class="space-y-2 text-sm text-white/80">
+        <li><a href="/track" class="hover:underline">অর্ডার ট্র্যাক করুন</a></li>
+        <li><a href="/return-policy" class="hover:underline">রিটার্ন ও এক্সচেঞ্জ পলিসি</a></li>
+        <li><a href="/privacy-policy" class="hover:underline">প্রাইভেসি পলিসি</a></li>
+        <li><a href="/terms" class="hover:underline">শর্তাবলী (Terms)</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto mt-8 pt-6 border-t border-white/10 text-center text-xs text-white/60">
+    © {new Date().getFullYear()} {SITE_CONFIG.brandName}. সর্বস্বত্ব সংরক্ষিত।
+  </div>
+</footer>
+
+<!-- 15. Sticky Bottom CTA Bar (Mobile Only) -->
+<div
+  id="sticky-cta"
+  class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white border-t border-gray-200 px-4 py-2.5 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3 translate-y-full transition-transform duration-200"
+>
+  <div>
+    <p class="text-[11px] text-muted font-semibold leading-none">অফার মূল্য</p>
+    <p class="text-lg font-bold text-navy">৳৩৫০ <span class="text-xs text-brand-red font-semibold">(২টি+ ফ্রি ডেলিভারি)</span></p>
+  </div>
+  <a
+    href="#order"
+    class="bg-navy hover:bg-brand-red text-white font-bold text-sm px-5 h-11 rounded-xl inline-flex items-center justify-center shrink-0"
+  >
+    অর্ডার করুন
+  </a>
+</div>
+
+<!-- 16. Floating WhatsApp Button -->
+<a
+  href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${waText}`}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="WhatsApp-এ যোগাযোগ করুন"
+  class="fixed right-3 bottom-16 md:bottom-6 z-40 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-green-600 hover:bg-green-700 text-white shadow-lg flex items-center justify-center transition-transform hover:scale-105"
+>
+  <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.953-.125-.453-.141-1.031-.328-1.766-.656-3.109-1.344-5.141-4.484-5.297-4.688-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391s.406 0 .578.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.328.391-.469.531-.156.156-.328.328-.141.656.188.328.828 1.375 1.781 2.219 1.234 1.094 2.266 1.438 2.594 1.594.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z" />
+  </svg>
+</a>
+
+<script>
+  const sticky = document.getElementById('sticky-cta');
+  const hero = document.getElementById('hero');
+  const order = document.getElementById('order');
+
+  let pastHero = false;
+  let orderVisible = false;
+
+  const syncSticky = () => {
+    if (!sticky) return;
+    const show = pastHero && !orderVisible;
+    sticky.classList.toggle('translate-y-full', !show);
+  };
+
+  if (hero && order && 'IntersectionObserver' in window) {
+    new IntersectionObserver(
+      (entries) => {
+        pastHero = !entries[0].isIntersecting;
+        syncSticky();
+      },
+      { threshold: 0.1 }
+    ).observe(hero);
+
+    new IntersectionObserver(
+      (entries) => {
+        orderVisible = entries[0].isIntersecting;
+        syncSticky();
+      },
+      { threshold: 0.08 }
+    ).observe(order);
+  }
+</script>
+

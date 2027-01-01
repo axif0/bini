@@ -1,0 +1,142 @@
+---
+import { PRODUCTS } from '../../packages/shared/site.config';
+
+const views = [
+  { key: 'collar', label: 'কলার ক্লোজআপ' },
+  { key: 'cuff', label: 'হাতার কাফ' },
+  { key: 'fabric', label: 'পিকে ফেব্রিক' },
+  { key: 'back', label: 'ব্যাক ভিউ' },
+] as const;
+---
+
+<!-- 6. Design Details Gallery -->
+<section class="py-10 sm:py-14 px-4 bg-white">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-6">
+      <h2 class="text-2xl sm:text-3xl font-bold text-navy">ডিজাইন ও ফেব্রিক ডিটেইলস</h2>
+      <p class="text-sm sm:text-base text-muted mt-1">ছবিতে ট্যাপ করে বড় করে দেখুন</p>
+    </div>
+
+    <!-- Color Tabs -->
+    <div class="flex items-center justify-center gap-2 mb-6 flex-wrap" role="tablist">
+      {PRODUCTS.map((p, idx) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-gallery-tab={p.id}
+          class={`px-4 py-2.5 rounded-xl font-bold text-sm transition-colors cursor-pointer min-h-[44px] border-2 ${
+            idx === 0
+              ? 'bg-navy text-white border-navy'
+              : 'bg-white text-navy border-gray-200 hover:border-navy/40'
+          }`}
+        >
+          {p.shortNameBn} ({p.styleNo})
+        </button>
+      ))}
+    </div>
+
+    <!-- Gallery Panels -->
+    {PRODUCTS.map((p, idx) => (
+      <div
+        data-gallery-panel={p.id}
+        class={`grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 ${idx === 0 ? '' : 'hidden'}`}
+      >
+        {views.map((v) => (
+          <button
+            type="button"
+            data-lightbox-src={`/img/${p.id}/${v.key}-800.webp`}
+            data-lightbox-alt={`${p.nameBn} — ${v.label}`}
+            class="group bg-grey-bg rounded-2xl overflow-hidden border border-gray-100 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-navy"
+          >
+            <div class="aspect-square w-full overflow-hidden bg-white">
+              <img
+                src={`/img/${p.id}/${v.key}-480.webp`}
+                alt={`${p.nameBn} — ${v.label}`}
+                loading="lazy"
+                width="480"
+                height="480"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <p class="p-2.5 text-xs sm:text-sm font-semibold text-navy text-center">{v.label}</p>
+          </button>
+        ))}
+      </div>
+    ))}
+  </div>
+
+  <!-- Lightweight Lightbox Modal -->
+  <div
+    id="bp-lightbox"
+    class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-label="ছবি প্রিভিউ"
+  >
+    <div class="relative max-w-xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl">
+      <button
+        id="bp-lightbox-close"
+        type="button"
+        aria-label="বন্ধ করুন"
+        class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-navy text-white font-bold flex items-center justify-center hover:bg-brand-red cursor-pointer"
+      >
+        ✕
+      </button>
+      <img id="bp-lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="w-full max-h-[75vh] object-contain bg-white" />
+      <p id="bp-lightbox-caption" class="p-3 text-center text-sm font-semibold text-navy bg-grey-bg"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-gallery-tab]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-gallery-panel]');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.galleryTab;
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.setAttribute('aria-selected', String(active));
+        t.classList.toggle('bg-navy', active);
+        t.classList.toggle('text-white', active);
+        t.classList.toggle('border-navy', active);
+        t.classList.toggle('bg-white', !active);
+        t.classList.toggle('text-navy', !active);
+        t.classList.toggle('border-gray-200', !active);
+      });
+      panels.forEach((p) => {
+        p.classList.toggle('hidden', p.dataset.galleryPanel !== target);
+      });
+    });
+  });
+
+  // Lightbox
+  const lb = document.getElementById('bp-lightbox');
+  const lbImg = document.getElementById('bp-lightbox-img') as HTMLImageElement | null;
+  const lbCap = document.getElementById('bp-lightbox-caption');
+  const lbClose = document.getElementById('bp-lightbox-close');
+
+  document.querySelectorAll<HTMLButtonElement>('[data-lightbox-src]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!lb || !lbImg || !lbCap) return;
+      lbImg.src = btn.dataset.lightboxSrc || '';
+      lbImg.alt = btn.dataset.lightboxAlt || '';
+      lbCap.textContent = btn.dataset.lightboxAlt || '';
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    });
+  });
+
+  const closeLb = () => {
+    if (!lb) return;
+    lb.classList.add('hidden');
+    lb.classList.remove('flex');
+  };
+  lbClose?.addEventListener('click', closeLb);
+  lb?.addEventListener('click', (e) => {
+    if (e.target === lb) closeLb();
+  });
+</script>
+

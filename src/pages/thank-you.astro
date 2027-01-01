@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeaderBar from '../components/HeaderBar.astro';
+import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config';
+---
+
+<BaseLayout
+  title="অর্ডার সম্পন্ন হয়েছে | Bini Polo"
+  description="আপনার বিনি পোলো অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে।"
+  canonicalPath="/thank-you"
+  noIndex={true}
+>
+  <HeaderBar />
+  <main class="min-h-[80vh] bg-grey-bg py-10 px-4">
+    <div class="max-w-xl mx-auto space-y-6">
+      <!-- Confirmation Card -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-200 text-center">
+        <div class="w-16 h-16 rounded-full bg-green-100 text-green-600 mx-auto flex items-center justify-center mb-4">
+          <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+          </svg>
+        </div>
+
+        <h1 class="text-2xl font-bold text-navy">ধন্যবাদ! আপনার অর্ডার গ্রহণ করা হয়েছে।</h1>
+        <p class="mt-2 text-sm text-muted">
+          আমাদের প্রতিনিধি শীঘ্রই কল করে অর্ডার কনফার্ম করবেন। অনুগ্রহ করে ফোনটি খোলা রাখুন।
+        </p>
+
+        <div class="mt-5 bg-grey-bg rounded-2xl p-4 text-left space-y-2 text-sm">
+          <div class="flex justify-between">
+            <span class="text-muted">অর্ডার নম্বর:</span>
+            <span id="ty-order-no" class="font-bold text-navy">---</span>
+          </div>
+          <div id="ty-items" class="space-y-1 text-xs text-ink border-y border-gray-200 py-2"></div>
+          <div class="flex justify-between text-base font-bold text-navy pt-1">
+            <span>ডেলিভারিতে পরিশোধযোগ্য (COD):</span>
+            <span id="ty-total">---</span>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap gap-3 justify-center">
+          <a
+            id="ty-track-link"
+            href="/track"
+            class="px-5 h-11 rounded-xl bg-navy text-white text-sm font-bold inline-flex items-center justify-center"
+          >
+            অর্ডার স্ট্যাটাস দেখুন
+          </a>
+          <a
+            href={`https://wa.me/${SITE_CONFIG.whatsappNumber}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 h-11 rounded-xl bg-green-600 text-white text-sm font-bold inline-flex items-center justify-center"
+          >
+            WhatsApp সাপোর্ট
+          </a>
+          <a
+            href={SITE_CONFIG.facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 h-11 rounded-xl border border-gray-300 text-navy text-sm font-bold inline-flex items-center justify-center"
+          >
+            Facebook পেজ
+          </a>
+        </div>
+      </div>
+
+      <!-- 15-Minute Post-Purchase Upsell -->
+      {SITE_CONFIG.postPurchaseUpsell.enabled && (
+        <div id="upsell-box" class="bg-white rounded-3xl p-6 shadow-sm border-2 border-dashed border-brand-red">
+          <span class="inline-block bg-brand-red text-white text-xs font-bold px-3 py-1 rounded-full mb-2">
+            🔥 ১৫ মিনিটের স্পেশাল অফার
+          </span>
+          <h2 class="text-lg font-bold text-navy">
+            অর্ডারের সাথে আরেকটি পোলো যোগ করুন মাত্র ৳২৬০-তে — কোনো ডেলিভারি চার্জ নেই!
+          </h2>
+          <p class="text-xs text-muted mt-1">আবার নাম-ঠিকানা লিখতে হবে না, এক ক্লিকেই যুক্ত হবে।</p>
+
+          <div class="mt-4 grid grid-cols-2 gap-3">
+            <div>
+              <label for="up-prod" class="block text-xs font-bold text-ink mb-1">কালার</label>
+              <select id="up-prod" class="w-full h-11 rounded-xl border border-gray-300 px-3 text-sm font-semibold">
+                {PRODUCTS.map((p) => (
+                  <option value={p.id}>{p.shortNameBn}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label for="up-size" class="block text-xs font-bold text-ink mb-1">সাইজ</label>
+              <select id="up-size" class="w-full h-11 rounded-xl border border-gray-300 px-3 text-sm font-semibold">
+                {SIZES.map((s) => (
+                  <option value={s}>{s}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <p id="up-msg" class="hidden mt-3 text-sm font-semibold"></p>
+
+          <button
+            id="up-btn"
+            type="button"
+            class="mt-4 w-full h-12 rounded-xl bg-brand-red hover:bg-navy text-white font-bold text-sm transition-colors cursor-pointer"
+          >
+            + ৳২৬০-তে অর্ডারে যোগ করুন
+          </button>
+        </div>
+      )}
+    </div>
+  </main>
+
+  <script>
+    import { formatBdt } from '../../packages/shared/pricing';
+
+    const params = new URLSearchParams(window.location.search);
+    const orderNo = params.get('order') || '';
+    const orderEl = document.getElementById('ty-order-no');
+    const itemsEl = document.getElementById('ty-items');
+    const totalEl = document.getElementById('ty-total');
+    const trackLink = document.getElementById('ty-track-link') as HTMLAnchorElement | null;
+
+    if (orderEl) orderEl.textContent = orderNo || 'N/A';
+    if (trackLink && orderNo) trackLink.href = `/track?order=${encodeURIComponent(orderNo)}`;
+
+    try {
+      const raw = sessionStorage.getItem('bp_last_order');
+      if (raw) {
+        const data = JSON.parse(raw);
+        if (data.orderNo === orderNo || !orderNo) {
+          if (orderEl && data.orderNo) orderEl.textContent = data.orderNo;
+          if (totalEl && typeof data.total === 'number') totalEl.textContent = formatBdt(data.total);
+          if (itemsEl && Array.isArray(data.items)) {
+            itemsEl.innerHTML = data.items
+              .map((it: { nameBn: string; size: string; qty: number; lineTotal: number }) =>
+                `<div class="flex justify-between"><span>${it.nameBn} (${it.size}) × ${it.qty}</span><span>${formatBdt(it.lineTotal)}</span></div>`
+              )
+              .join('');
+          }
+        }
+      }
+    } catch {}
+
+    const upBtn = document.getElementById('up-btn') as HTMLButtonElement | null;
+    const upProd = document.getElementById('up-prod') as HTMLSelectElement | null;
+    const upSize = document.getElementById('up-size') as HTMLSelectElement | null;
+    const upMsg = document.getElementById('up-msg');
+
+    upBtn?.addEventListener('click', async () => {
+      if (!orderNo || !upProd || !upSize || !upMsg) return;
+      upBtn.disabled = true;
+      try {
+        const res = await fetch(`/api/orders/${encodeURIComponent(orderNo)}/items`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ productId: upProd.value, size: upSize.value }),
+        });
+        const data = (await res.json()) as { success: boolean; message?: string; total?: number };
+        if (res.ok && data.success) {
+          upMsg.textContent = data.message || 'অর্ডারে যুক্ত হয়েছে!';
+          upMsg.className = 'mt-3 text-sm font-semibold text-green-700 bg-green-50 p-2.5 rounded-xl';
+          if (totalEl && typeof data.total === 'number') totalEl.textContent = formatBdt(data.total);
+          upBtn.textContent = '✓ যুক্ত করা হয়েছে';
+        } else {
+          upMsg.textContent = data.message || 'যুক্ত করা যায়নি।';
+          upMsg.className = 'mt-3 text-sm font-semibold text-brand-red bg-red-50 p-2.5 rounded-xl';
+          upBtn.disabled = false;
+        }
+      } catch {
+        upMsg.textContent = 'নেটওয়ার্ক সমস্যা হয়েছে।';
+        upMsg.className = 'mt-3 text-sm font-semibold text-brand-red bg-red-50 p-2.5 rounded-xl';
+        upBtn.disabled = false;
+      }
+    });
+  </script>
+</BaseLayout>
+

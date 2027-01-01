@@ -1,0 +1,1072 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PRODUCTS, SIZES } from '../../packages/shared/site.config';
+---
+
+<BaseLayout
+  title="Admin Dashboard | Bini Polo"
+  description="Bini Polo Order & Customer Management Dashboard"
+  canonicalPath="/admin"
+  noIndex={true}
+>
+  <div class="min-h-screen bg-grey-bg">
+    <!-- Login Screen -->
+    <div id="admin-login-box" class="min-h-screen flex items-center justify-center p-4">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full shadow-md border border-gray-200">
+        <img src="/img/bini-polo-logo.webp" alt="Bini Polo" class="h-10 mx-auto mb-4" />
+        <h1 class="text-xl font-bold text-navy text-center">অ্যাডমিন লগইন</h1>
+        <form id="admin-login-form" class="mt-5 space-y-3">
+          <input
+            id="adm-pass"
+            type="password"
+            required
+            placeholder="Admin Password"
+            class="w-full h-11 rounded-xl border border-gray-300 px-3.5 text-sm"
+          />
+          <p id="adm-login-err" class="hidden text-xs font-semibold text-brand-red"></p>
+          <button
+            type="submit"
+            class="w-full h-11 rounded-xl bg-navy hover:bg-brand-red text-white font-bold text-sm cursor-pointer"
+          >
+            লগইন করুন
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Dashboard App -->
+    <div id="admin-app" class="hidden">
+      <header class="bg-navy text-white px-4 py-3 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-base sm:text-lg">Bini Polo Admin</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-manual-order" type="button" class="bg-brand-red text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+              + ম্যানুয়াল অর্ডার
+            </button>
+            <a href="/api/admin/export.csv" class="bg-white/15 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+              CSV
+            </a>
+            <button id="btn-logout" type="button" class="text-xs text-white/80 hover:text-white px-2 py-1.5 cursor-pointer">
+              Logout
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="max-w-6xl mx-auto p-4 space-y-5">
+        <!-- Today KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-6 gap-3" id="kpi-grid">
+          <div class="bg-white rounded-2xl p-3.5 border border-gray-200">
+            <p class="text-xs text-muted">আজকের ভিজিট</p>
+            <p id="kpi-visits" class="text-2xl font-bold text-navy mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3.5 border border-gray-200">
+            <p class="text-xs text-muted">আজকের অর্ডার</p>
+            <p id="kpi-orders" class="text-2xl font-bold text-navy mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3.5 border border-gray-200">
+            <p class="text-xs text-muted">আজকের সেলস</p>
+            <p id="kpi-revenue" class="text-2xl font-bold text-navy mt-1">৳0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3.5 border border-gray-200">
+            <p class="text-xs text-muted">পেন্ডিং কনফার্ম</p>
+            <p id="kpi-pending" class="text-2xl font-bold text-brand-red mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3.5 border border-gray-200">
+            <p class="text-xs text-muted">ওপেন লিড</p>
+            <p id="kpi-leads" class="text-2xl font-bold text-amber-600 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3.5 border border-gray-200 col-span-2 sm:col-span-1">
+            <p class="text-xs text-muted">কনভার্সন</p>
+            <p id="kpi-conv" class="text-2xl font-bold text-green-700 mt-1">0%</p>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex gap-2 overflow-x-auto pb-1">
+          <button type="button" data-adm-tab="orders" class="adm-tab px-4 py-2 rounded-xl bg-navy text-white text-xs sm:text-sm font-bold cursor-pointer shrink-0">Orders</button>
+          <button type="button" data-adm-tab="traffic" class="adm-tab px-4 py-2 rounded-xl bg-white text-navy border border-gray-200 text-xs sm:text-sm font-bold cursor-pointer shrink-0">Traffic</button>
+          <button type="button" data-adm-tab="products" class="adm-tab px-4 py-2 rounded-xl bg-white text-navy border border-gray-200 text-xs sm:text-sm font-bold cursor-pointer shrink-0">Products</button>
+          <button type="button" data-adm-tab="categories" class="adm-tab px-4 py-2 rounded-xl bg-white text-navy border border-gray-200 text-xs sm:text-sm font-bold cursor-pointer shrink-0">Categories</button>
+          <button type="button" data-adm-tab="leads" class="adm-tab px-4 py-2 rounded-xl bg-white text-navy border border-gray-200 text-xs sm:text-sm font-bold cursor-pointer shrink-0">Incomplete Leads</button>
+          <button type="button" data-adm-tab="customers" class="adm-tab px-4 py-2 rounded-xl bg-white text-navy border border-gray-200 text-xs sm:text-sm font-bold cursor-pointer shrink-0">Customers</button>
+          <button type="button" data-adm-tab="bulk" class="adm-tab px-4 py-2 rounded-xl bg-white text-navy border border-gray-200 text-xs sm:text-sm font-bold cursor-pointer shrink-0">Bulk Inquiries</button>
+          <button type="button" data-adm-tab="settings" class="adm-tab px-4 py-2 rounded-xl bg-white text-navy border border-gray-200 text-xs sm:text-sm font-bold cursor-pointer shrink-0">Pricing Config</button>
+        </div>
+
+        <!-- Tab: Orders -->
+        <section id="tab-orders" class="space-y-3">
+          <div class="flex flex-wrap gap-2 items-center justify-between">
+            <div class="flex gap-1.5 overflow-x-auto">
+              {['ALL', 'PENDING', 'CONFIRMED', 'SHIPPED', 'DELIVERED', 'RETURNED', 'CANCELLED'].map((st) => (
+                <button
+                  type="button"
+                  data-status-filter={st}
+                  class={`st-btn px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${st === 'ALL' ? 'bg-navy text-white' : 'bg-white border border-gray-200 text-ink'}`}
+                >
+                  {st}
+                </button>
+              ))}
+            </div>
+            <input
+              id="ord-search"
+              type="search"
+              placeholder="Search phone / name / order..."
+              class="h-10 rounded-xl border border-gray-300 bg-white px-3 text-xs sm:text-sm w-full sm:w-64"
+            />
+          </div>
+
+          <div id="orders-list" class="space-y-2.5"></div>
+        </section>
+
+        <!-- Tab: Traffic & Source Analytics (ChatGPT, Facebook, Direct) -->
+        <section id="tab-traffic" class="hidden space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h2 class="font-bold text-navy text-base">ভিজিটর ও সোর্স ট্র্যাকিং (ChatGPT / Facebook / Direct)</h2>
+            <select id="traffic-range" class="h-9 rounded-xl border border-gray-300 bg-white px-3 text-xs font-bold">
+              <option value="today">আজ (Today)</option>
+              <option value="7d" selected>গত ৭ দিন (7 Days)</option>
+              <option value="30d">গত ৩০ দিন (30 Days)</option>
+            </select>
+          </div>
+          <div id="traffic-sources-list" class="bg-white rounded-2xl border border-gray-200 overflow-x-auto"></div>
+          <div class="bg-white rounded-2xl p-4 border border-gray-200 space-y-2">
+            <h3 class="font-bold text-navy text-sm">সাম্প্রতিক ২০টি ভিজিট</h3>
+            <div id="traffic-recent-list" class="space-y-1.5 text-xs"></div>
+          </div>
+        </section>
+
+        <!-- Tab: Products (Add / Edit Product with Category, Sub-Category, Description, Image Upload) -->
+        <section id="tab-products" class="hidden space-y-5">
+          <div id="prod-form-card" class="bg-white rounded-2xl p-5 border border-gray-200">
+            <div class="flex items-center justify-between mb-4">
+              <h2 id="prod-form-heading" class="font-bold text-navy text-base">+ নতুন প্রোডাক্ট যোগ করুন</h2>
+              <button id="prod-cancel-edit" type="button" class="hidden text-xs font-bold text-brand-red border border-brand-red/30 px-3 py-1 rounded-lg cursor-pointer">
+                Cancel Edit
+              </button>
+            </div>
+            <form id="prod-create-form" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-ink mb-1">ক্যাটাগরি *</label>
+                  <select id="prod-cat" required class="w-full h-10 rounded-xl border border-gray-300 bg-white px-3 text-sm font-semibold"></select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-ink mb-1">সাব-ক্যাটাগরি</label>
+                  <select id="prod-subcat" class="w-full h-10 rounded-xl border border-gray-300 bg-white px-3 text-sm font-semibold">
+                    <option value="">-- কোনো সাব-ক্যাটাগরি নেই --</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="prod-name" type="text" required placeholder="প্রোডাক্টের নাম (বাংলায়) *" class="h-10 rounded-xl border border-gray-300 px-3 text-sm" />
+                <input id="prod-slug" type="text" required placeholder="URL Slug (e.g. classic-navy-polo) *" class="h-10 rounded-xl border border-gray-300 px-3 text-sm" />
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <input id="prod-style" type="text" placeholder="Style No (PS-007)" class="h-10 rounded-xl border border-gray-300 px-3 text-sm" />
+                <input id="prod-color" type="text" placeholder="Color (Olive)" class="h-10 rounded-xl border border-gray-300 px-3 text-sm" />
+                <input id="prod-reg" type="number" required placeholder="Regular Price *" class="h-10 rounded-xl border border-gray-300 px-3 text-sm" />
+                <input id="prod-offer" type="number" required placeholder="Offer Price *" class="h-10 rounded-xl border border-gray-300 px-3 text-sm" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="prod-fabric" type="text" placeholder="Fabric (100% Cotton Pique 220 GSM)" class="h-10 rounded-xl border border-gray-300 px-3 text-sm" />
+                <input id="prod-stock" type="number" value="100" placeholder="Stock Qty" class="h-10 rounded-xl border border-gray-300 px-3 text-sm" />
+              </div>
+
+              <input id="prod-short" type="text" placeholder="সংক্ষিপ্ত বিবরণ (১ লাইনে)" class="w-full h-10 rounded-xl border border-gray-300 px-3 text-sm" />
+              <textarea id="prod-desc" rows="3" placeholder="সম্পূর্ণ প্রোডাক্ট ডেসক্রিপশন লিখুন..." class="w-full rounded-xl border border-gray-300 p-3 text-sm"></textarea>
+
+              <!-- Image Uploader + URL -->
+              <div class="bg-grey-bg rounded-xl p-3.5 border border-gray-200 space-y-2">
+                <label class="block text-xs font-bold text-navy">প্রোডাক্টের ছবি আপলোড করুন (অটো WebP অপ্টিমাইজড) বা URL দিন *</label>
+                <div class="flex flex-wrap items-center gap-2">
+                  <input id="prod-img-file" type="file" accept="image/*" multiple class="text-xs" />
+                  <span id="upload-status" class="text-xs font-semibold text-navy"></span>
+                </div>
+                <input id="prod-img-url" type="text" placeholder="অথবা ছবির URL পেস্ট করুন (যেমন: /img/ps-006-black/front-800.webp)" class="w-full h-9 rounded-lg border border-gray-300 bg-white px-3 text-xs" />
+                <div id="prod-img-previews" class="flex flex-wrap gap-2 pt-1"></div>
+              </div>
+
+              <p id="prod-form-msg" class="hidden text-xs font-bold"></p>
+              <button id="prod-submit-btn" type="submit" class="px-6 h-11 rounded-xl bg-navy hover:bg-brand-red text-white font-bold text-sm cursor-pointer">
+                সেভ ও পাবলিশ করুন
+              </button>
+            </form>
+          </div>
+
+          <div id="admin-products-list" class="space-y-2.5"></div>
+        </section>
+
+        <!-- Tab: Categories & Sub-Categories -->
+        <section id="tab-categories" class="hidden space-y-5">
+          <div class="bg-white rounded-2xl p-5 border border-gray-200">
+            <h2 class="font-bold text-navy text-base mb-4">+ নতুন ক্যাটাগরি বা সাব-ক্যাটাগরি যোগ করুন</h2>
+            <form id="cat-create-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+              <div>
+                <label class="block text-xs font-bold text-ink mb-1">নাম (বাংলায়) *</label>
+                <input id="cat-name" type="text" required placeholder="যেমন: পোলো শার্ট" class="w-full h-10 rounded-xl border border-gray-300 px-3 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-ink mb-1">Slug (ইংরেজি) *</label>
+                <input id="cat-slug" type="text" required placeholder="polo-shirts" class="w-full h-10 rounded-xl border border-gray-300 px-3 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-ink mb-1">Parent Category (সাব-ক্যাটাগরি হলে)</label>
+                <select id="cat-parent" class="w-full h-10 rounded-xl border border-gray-300 bg-white px-3 text-sm">
+                  <option value="">-- মেইন ক্যাটাগরি --</option>
+                </select>
+              </div>
+              <button type="submit" class="h-10 rounded-xl bg-navy hover:bg-brand-red text-white font-bold text-sm cursor-pointer">
+                যোগ করুন
+              </button>
+            </form>
+            <p id="cat-msg" class="hidden text-xs font-bold mt-2"></p>
+          </div>
+
+          <div id="admin-cats-list" class="space-y-2"></div>
+        </section>
+
+        <!-- Tab: Leads -->
+        <section id="tab-leads" class="hidden space-y-3">
+          <div id="leads-list" class="space-y-2.5"></div>
+        </section>
+
+        <!-- Tab: Customers -->
+        <section id="tab-customers" class="hidden space-y-3">
+          <div class="flex gap-2">
+            <input id="cust-search-phone" type="tel" placeholder="Enter phone (017...)" class="h-10 rounded-xl border border-gray-300 bg-white px-3 text-sm flex-1 max-w-xs" />
+            <button id="cust-search-btn" type="button" class="px-4 h-10 rounded-xl bg-navy text-white text-sm font-bold cursor-pointer">Search</button>
+          </div>
+          <div id="cust-detail" class="bg-white rounded-2xl p-4 border border-gray-200 hidden"></div>
+        </section>
+
+        <!-- Tab: Bulk Inquiries -->
+        <section id="tab-bulk" class="hidden space-y-2.5">
+          <div id="bulk-list" class="space-y-2.5"></div>
+        </section>
+
+        <!-- Tab: Settings (Read-only v1) -->
+        <section id="tab-settings" class="hidden bg-white rounded-2xl p-5 border border-gray-200 text-sm space-y-2">
+          <h2 class="font-bold text-navy text-base">Current Pricing Config (site.config.ts)</h2>
+          <p class="text-xs text-muted">Edit <code>packages/shared/site.config.ts</code> and redeploy to update prices.</p>
+          <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+            {PRODUCTS.map((p) => (
+              <li><strong>{p.nameBn}</strong>: Offer ৳{p.offerPrice} (Regular ৳{p.regularPrice})</li>
+            ))}
+            <li>2-pc Combo: ৳660 + Free Delivery | 3-pc Combo: ৳950 + Free Delivery</li>
+            <li>10+ pcs: ৳290/pc | 50+ pcs: ৳250/pc | 300+ pcs: ৳220/pc</li>
+            <li>Order Bump: ৳260 | Inside Dhaka: ৳60 | Outside Dhaka: ৳120 (Free on bKash)</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div id="adm-order-modal" class="fixed inset-0 z-50 hidden bg-black/60 items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 id="modal-ord-title" class="font-bold text-navy text-lg">Order</h3>
+          <button id="modal-ord-close" type="button" class="text-muted font-bold text-lg cursor-pointer">✕</button>
+        </div>
+        <div id="modal-ord-body" class="space-y-3 text-sm"></div>
+      </div>
+    </div>
+
+    <!-- Manual Order Modal -->
+    <div id="adm-manual-modal" class="fixed inset-0 z-50 hidden bg-black/60 items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-navy text-lg">ম্যানুয়াল অর্ডার তৈরি করুন</h3>
+          <button id="manual-close" type="button" class="text-muted font-bold cursor-pointer">✕</button>
+        </div>
+        <form id="manual-form" class="space-y-3">
+          <input id="man-name" type="text" required placeholder="Customer Name *" class="w-full h-10 rounded-xl border border-gray-300 px-3 text-sm" />
+          <input id="man-phone" type="tel" required placeholder="Phone (017...) *" class="w-full h-10 rounded-xl border border-gray-300 px-3 text-sm" />
+          <textarea id="man-address" required rows="2" placeholder="Full Address *" class="w-full rounded-xl border border-gray-300 p-2.5 text-sm"></textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="man-prod" class="h-10 rounded-xl border border-gray-300 px-2 text-xs font-bold">
+              {PRODUCTS.map((p) => <option value={p.id}>{p.shortNameBn}</option>)}
+            </select>
+            <select id="man-size" class="h-10 rounded-xl border border-gray-300 px-2 text-xs font-bold">
+              {SIZES.map((s) => <option value={s}>{s}</option>)}
+            </select>
+          </div>
+          <select id="man-area" class="w-full h-10 rounded-xl border border-gray-300 px-3 text-sm">
+            <option value="inside_dhaka">Inside Dhaka (৳60)</option>
+            <option value="outside_dhaka">Outside Dhaka (৳120)</option>
+          </select>
+          <p id="man-err" class="hidden text-xs font-bold text-brand-red"></p>
+          <button type="submit" class="w-full h-11 rounded-xl bg-navy text-white font-bold text-sm cursor-pointer">Create Order</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const loginBox = document.getElementById('admin-login-box')!;
+    const appBox = document.getElementById('admin-app')!;
+    const loginForm = document.getElementById('admin-login-form') as HTMLFormElement;
+    const loginErr = document.getElementById('adm-login-err')!;
+
+    let currentStatus = 'ALL';
+    let currentSearch = '';
+
+    function esc(v: unknown): string {
+      return String(v ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function customerBadge(o: { cust_total?: number; cust_delivered?: number; cust_returned?: number }) {
+      const total = Number(o.cust_total || 1);
+      const del = Number(o.cust_delivered || 0);
+      const ret = Number(o.cust_returned || 0);
+      const shipped = del + ret;
+      if (shipped >= 2 && del / shipped < 0.5) {
+        return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700">⚠ রিটার্ন রিস্ক</span>';
+      }
+      if (del >= 1) {
+        return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-700">রিপিট ✓</span>';
+      }
+      if (total <= 1) {
+        return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700">নতুন</span>';
+      }
+      return '';
+    }
+
+    async function loadStats() {
+      const res = await fetch('/api/admin/stats?range=today');
+      if (res.status === 401) {
+        loginBox.classList.remove('hidden');
+        appBox.classList.add('hidden');
+        return false;
+      }
+      const data = await res.json() as { success: boolean; stats: Record<string, number> };
+      if (data.success) {
+        loginBox.classList.add('hidden');
+        appBox.classList.remove('hidden');
+        document.getElementById('kpi-visits')!.textContent = `${data.stats.visits ?? 0} (${data.stats.uniqueVisitors ?? 0})`;
+        document.getElementById('kpi-orders')!.textContent = String(data.stats.orders);
+        document.getElementById('kpi-revenue')!.textContent = `৳${data.stats.revenue}`;
+        document.getElementById('kpi-pending')!.textContent = String(data.stats.pending);
+        document.getElementById('kpi-leads')!.textContent = String(data.stats.openLeads);
+        document.getElementById('kpi-conv')!.textContent = `${data.stats.conversionRate}%`;
+      }
+      return true;
+    }
+
+    async function loadOrders() {
+      const res = await fetch(`/api/admin/orders?status=${encodeURIComponent(currentStatus)}&q=${encodeURIComponent(currentSearch)}`);
+      if (!res.ok) return;
+      const data = await res.json() as { orders: Array<Record<string, unknown>> };
+      const list = document.getElementById('orders-list')!;
+      if (!data.orders.length) {
+        list.innerHTML = '<p class="text-center text-sm text-muted py-6">No orders found.</p>';
+        return;
+      }
+      list.innerHTML = data.orders
+        .map(
+          (o) => `
+          <div class="bg-white rounded-2xl p-4 border border-gray-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-navy">${esc(o.order_no)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-grey-bg text-navy">${esc(o.status)}</span>
+                ${o.payment_method === 'bkash' ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-pink-100 text-pink-800">bKash: ${esc(o.bkash_trx_id)}</span>` : ''}
+                ${customerBadge(o as Record<string, number>)}
+              </div>
+              <p class="text-sm font-semibold">${esc(o.name)} — <a href="tel:${esc(o.phone)}" class="text-navy underline">${esc(o.phone)}</a></p>
+              <p class="text-xs text-muted">${esc(o.address)}</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="text-right">
+                <p class="font-bold text-navy text-base">৳${esc(o.total)}</p>
+                <p class="text-[11px] text-muted">${esc(String(o.created_at || '').slice(0, 16))}</p>
+              </div>
+              <button type="button" data-open-order="${esc(o.order_no)}" class="px-3 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer">
+                Manage
+              </button>
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+
+    async function loadLeads() {
+      const res = await fetch('/api/admin/leads?status=OPEN');
+      if (!res.ok) return;
+      const data = await res.json() as { leads: Array<Record<string, unknown>> };
+      const list = document.getElementById('leads-list')!;
+      if (!data.leads.length) {
+        list.innerHTML = '<p class="text-center text-sm text-muted py-6">No open leads.</p>';
+        return;
+      }
+      list.innerHTML = data.leads
+        .map(
+          (l) => `
+          <div class="bg-white rounded-2xl p-4 border border-gray-200 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="font-bold text-navy">${esc(l.name || 'Unnamed')} — <a href="tel:${esc(l.phone)}" class="underline">${esc(l.phone)}</a></p>
+              <p class="text-xs text-muted">${esc(l.address || 'No address')}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <a href="https://wa.me/88${esc(l.phone)}?text=${encodeURIComponent('আসসালামু আলাইকুম, আপনি বিনি পোলো অর্ডার করতে চেয়েছিলেন, কোনো সাহায্য লাগবে কি?')}" target="_blank" class="px-3 py-1.5 rounded-lg bg-green-600 text-white text-xs font-bold">WhatsApp</a>
+              <button type="button" data-lead-action="DISCARDED:${esc(l.id)}" class="px-3 py-1.5 rounded-lg bg-gray-200 text-ink text-xs font-bold cursor-pointer">Discard</button>
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+
+    async function loadBulk() {
+      const res = await fetch('/api/admin/bulk-inquiries');
+      if (!res.ok) return;
+      const data = await res.json() as { inquiries: Array<Record<string, unknown>> };
+      const list = document.getElementById('bulk-list')!;
+      list.innerHTML = data.inquiries.length
+        ? data.inquiries
+            .map(
+              (b) => `
+              <div class="bg-white rounded-2xl p-4 border border-gray-200">
+                <p class="font-bold text-navy">${esc(b.company)} (${esc(b.qty_range)} pcs)</p>
+                <p class="text-xs text-ink">${esc(b.contact_name)} — <a href="tel:${esc(b.phone)}" class="underline">${esc(b.phone)}</a></p>
+                <p class="text-xs text-muted mt-1">${esc(b.colors)} ${esc(b.message)}</p>
+              </div>`
+            )
+            .join('')
+        : '<p class="text-center text-sm text-muted py-6">No bulk inquiries yet.</p>';
+    }
+
+    // Order Detail Modal
+    const ordModal = document.getElementById('adm-order-modal')!;
+    const ordModalTitle = document.getElementById('modal-ord-title')!;
+    const ordModalBody = document.getElementById('modal-ord-body')!;
+
+    async function openOrderModal(orderNo: string) {
+      const res = await fetch(`/api/admin/orders/${encodeURIComponent(orderNo)}`);
+      if (!res.ok) return;
+      const data = await res.json() as {
+        order: Record<string, unknown>;
+        items: Array<Record<string, unknown>>;
+      };
+      const o = data.order;
+      ordModalTitle.textContent = `Order ${esc(o.order_no)}`;
+      ordModalBody.innerHTML = `
+        <div class="space-y-1">
+          <p><strong>Customer:</strong> ${esc(o.name)} (<a href="tel:${esc(o.phone)}" class="underline text-navy">${esc(o.phone)}</a>)</p>
+          <p><strong>Total:</strong> ৳${esc(o.total)} | <strong>Status:</strong> <span class="font-bold text-brand-red">${esc(o.status)}</span></p>
+          ${o.payment_method === 'bkash' ? `<p class="text-xs font-bold text-pink-800 bg-pink-50 px-2.5 py-1.5 rounded-lg">📱 bKash Payment — From: ${esc(o.bkash_number)} | TrxID: ${esc(o.bkash_trx_id)}</p>` : '<p class="text-xs text-muted">💵 Payment: Cash on Delivery</p>'}
+          ${o.consignment_id ? `<p><strong>Steadfast ID:</strong> ${esc(o.consignment_id)}</p>` : ''}
+        </div>
+        <div class="bg-grey-bg rounded-xl p-3 space-y-1 text-xs">
+          ${data.items.map((it) => `<div>• ${esc(it.nameBn)} (${esc(it.size)}) × ${esc(it.qty)} — ৳${esc(it.line_total)}</div>`).join('')}
+        </div>
+        <div class="space-y-2">
+          <label class="block text-xs font-bold">Edit Address</label>
+          <textarea id="edit-ord-addr" rows="2" class="w-full rounded-xl border border-gray-300 p-2 text-xs">${esc(o.address)}</textarea>
+          <input id="edit-ord-note" type="text" value="${esc(o.internal_note)}" placeholder="Internal note" class="w-full h-9 rounded-xl border border-gray-300 px-2.5 text-xs" />
+          <button id="save-ord-edit" type="button" class="px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer">Save Changes</button>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-2 border-t border-gray-100">
+          ${['CONFIRMED', 'SHIPPED', 'DELIVERED', 'RETURNED', 'CANCELLED']
+            .map((st) => `<button type="button" data-set-st="${st}" class="px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs font-bold cursor-pointer hover:bg-navy hover:text-white">${st}</button>`)
+            .join('')}
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button id="push-steadfast-btn" type="button" class="flex-1 h-10 rounded-xl bg-brand-red text-white text-xs font-bold cursor-pointer">Send to Steadfast</button>
+          <a href="https://wa.me/88${esc(o.phone)}" target="_blank" class="px-4 h-10 rounded-xl bg-green-600 text-white text-xs font-bold inline-flex items-center">WhatsApp</a>
+        </div>
+      `;
+      ordModal.classList.remove('hidden');
+      ordModal.classList.add('flex');
+
+      document.getElementById('save-ord-edit')?.addEventListener('click', async () => {
+        const address = (document.getElementById('edit-ord-addr') as HTMLTextAreaElement).value;
+        const internalNote = (document.getElementById('edit-ord-note') as HTMLInputElement).value;
+        await fetch(`/api/admin/orders/${encodeURIComponent(orderNo)}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ address, internalNote }),
+        });
+        await loadOrders();
+        ordModal.classList.add('hidden');
+      });
+
+      ordModalBody.querySelectorAll<HTMLButtonElement>('[data-set-st]').forEach((b) => {
+        b.addEventListener('click', async () => {
+          await fetch(`/api/admin/orders/${encodeURIComponent(orderNo)}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: b.dataset.setSt }),
+          });
+          await Promise.all([loadOrders(), loadStats()]);
+          ordModal.classList.add('hidden');
+        });
+      });
+
+      document.getElementById('push-steadfast-btn')?.addEventListener('click', async () => {
+        const r = await fetch(`/api/admin/orders/${encodeURIComponent(orderNo)}/courier`, { method: 'POST' });
+        const d = await r.json() as { success: boolean; message?: string; consignmentId?: string };
+        alert(d.success ? `Sent! Consignment: ${d.consignmentId}` : `Error: ${d.message}`);
+        if (d.success) {
+          await loadOrders();
+          ordModal.classList.add('hidden');
+        }
+      });
+    }
+
+    document.getElementById('modal-ord-close')?.addEventListener('click', () => {
+      ordModal.classList.add('hidden');
+      ordModal.classList.remove('flex');
+    });
+
+    document.getElementById('orders-list')?.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-open-order]');
+      if (btn) openOrderModal(btn.dataset.openOrder!);
+    });
+
+    document.getElementById('leads-list')?.addEventListener('click', async (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-lead-action]');
+      if (!btn) return;
+      const [status, id] = btn.dataset.leadAction!.split(':');
+      await fetch(`/api/admin/leads/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status }),
+      });
+      loadLeads();
+      loadStats();
+    });
+
+    // Tabs
+    document.querySelectorAll<HTMLButtonElement>('[data-adm-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.admTab!;
+        document.querySelectorAll('.adm-tab').forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('bg-navy', active);
+          t.classList.toggle('text-white', active);
+          t.classList.toggle('bg-white', !active);
+          t.classList.toggle('text-navy', !active);
+        });
+        ['orders', 'traffic', 'products', 'categories', 'leads', 'customers', 'bulk', 'settings'].forEach((name) => {
+          document.getElementById(`tab-${name}`)?.classList.toggle('hidden', name !== target);
+        });
+        if (target === 'orders') loadOrders();
+        if (target === 'traffic') loadTraffic();
+        if (target === 'products') loadAdminCatalog();
+        if (target === 'categories') loadAdminCategories();
+        if (target === 'leads') loadLeads();
+        if (target === 'bulk') loadBulk();
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-status-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentStatus = btn.dataset.statusFilter!;
+        document.querySelectorAll('.st-btn').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-navy', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('bg-white', !active);
+        });
+        loadOrders();
+      });
+    });
+
+    document.getElementById('ord-search')?.addEventListener('input', (e) => {
+      currentSearch = (e.target as HTMLInputElement).value;
+      loadOrders();
+    });
+
+    // Customer lookup & blacklist toggle
+    document.getElementById('cust-search-btn')?.addEventListener('click', async () => {
+      const phone = (document.getElementById('cust-search-phone') as HTMLInputElement).value.trim();
+      const box = document.getElementById('cust-detail')!;
+      const res = await fetch(`/api/admin/customers/${encodeURIComponent(phone)}`);
+      if (!res.ok) {
+        box.innerHTML = '<p class="text-sm text-brand-red">Customer not found.</p>';
+        box.classList.remove('hidden');
+        return;
+      }
+      const data = await res.json() as { customer: Record<string, unknown>; orders: Array<Record<string, unknown>> };
+      const c = data.customer;
+      box.innerHTML = `
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="font-bold text-navy">${esc(c.name)} (${esc(c.phone)})</p>
+            <p class="text-xs text-muted">Total: ${esc(c.total_orders)} | Delivered: ${esc(c.delivered_orders)} | Returned: ${esc(c.returned_orders)}</p>
+          </div>
+          <button id="toggle-bl" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${c.is_blacklisted ? 'bg-green-600 text-white' : 'bg-brand-red text-white'}">
+            ${c.is_blacklisted ? 'Unblock' : 'Blacklist'}
+          </button>
+        </div>
+        <div class="mt-3 space-y-1 text-xs">
+          ${data.orders.map((o) => `<div>${esc(o.order_no)} — ৳${esc(o.total)} — ${esc(o.status)}</div>`).join('')}
+        </div>
+      `;
+      box.classList.remove('hidden');
+      document.getElementById('toggle-bl')?.addEventListener('click', async () => {
+        await fetch(`/api/admin/customers/${encodeURIComponent(String(c.phone))}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ isBlacklisted: !c.is_blacklisted }),
+        });
+        document.getElementById('cust-search-btn')?.click();
+      });
+    });
+
+    // Manual Order Modal
+    const manModal = document.getElementById('adm-manual-modal')!;
+    document.getElementById('btn-manual-order')?.addEventListener('click', () => {
+      manModal.classList.remove('hidden');
+      manModal.classList.add('flex');
+    });
+    document.getElementById('manual-close')?.addEventListener('click', () => {
+      manModal.classList.add('hidden');
+      manModal.classList.remove('flex');
+    });
+    document.getElementById('manual-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('man-err')!;
+      errEl.classList.add('hidden');
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: (document.getElementById('man-name') as HTMLInputElement).value,
+          phone: (document.getElementById('man-phone') as HTMLInputElement).value,
+          address: (document.getElementById('man-address') as HTMLTextAreaElement).value,
+          area: (document.getElementById('man-area') as HTMLSelectElement).value,
+          lines: [
+            {
+              productId: (document.getElementById('man-prod') as HTMLSelectElement).value,
+              size: (document.getElementById('man-size') as HTMLSelectElement).value,
+              qty: 1,
+            },
+          ],
+        }),
+      });
+      const d = await res.json() as { success: boolean; message?: string; errors?: Record<string, string> };
+      if (!res.ok || !d.success) {
+        errEl.textContent = d.errors ? Object.values(d.errors)[0] : d.message || 'Error';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      manModal.classList.add('hidden');
+      loadOrders();
+      loadStats();
+    });
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginErr.classList.add('hidden');
+      const pw = (document.getElementById('adm-pass') as HTMLInputElement).value;
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pw }),
+      });
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({})) as { message?: string };
+        loginErr.textContent = d.message || 'Login failed';
+        loginErr.classList.remove('hidden');
+        return;
+      }
+      await loadStats();
+      await loadOrders();
+    });
+
+    document.getElementById('btn-logout')?.addEventListener('click', async () => {
+      await fetch('/api/admin/logout', { method: 'POST' });
+      location.reload();
+    });
+
+    async function loadTraffic() {
+      const range = (document.getElementById('traffic-range') as HTMLSelectElement | null)?.value || '7d';
+      const res = await fetch(`/api/admin/traffic?range=${encodeURIComponent(range)}`);
+      if (!res.ok) return;
+      const data = await res.json() as {
+        sources: Array<{ source: string; visits: number; unique_visitors: number; orders: number; last_visit: string }>;
+        recent: Array<{ path: string; utm_source: string; referrer: string; created_at: string }>;
+      };
+
+      const tblBox = document.getElementById('traffic-sources-list')!;
+      tblBox.innerHTML = data.sources.length
+        ? `<table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-navy text-white">
+              <tr>
+                <th class="py-2.5 px-3">Source (utm_source)</th>
+                <th class="py-2.5 px-3 text-center">Total Visits</th>
+                <th class="py-2.5 px-3 text-center">Unique</th>
+                <th class="py-2.5 px-3 text-center">Orders</th>
+                <th class="py-2.5 px-3">Last Visit</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              ${data.sources
+                .map(
+                  (s) => `<tr>
+                    <td class="py-2.5 px-3 font-bold text-navy">${esc(s.source)}</td>
+                    <td class="py-2.5 px-3 text-center font-bold">${esc(s.visits)}</td>
+                    <td class="py-2.5 px-3 text-center">${esc(s.unique_visitors)}</td>
+                    <td class="py-2.5 px-3 text-center font-bold text-green-700">${esc(s.orders)}</td>
+                    <td class="py-2.5 px-3 text-muted text-xs">${esc(String(s.last_visit || '').slice(0, 16))}</td>
+                  </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>`
+        : '<p class="p-6 text-center text-sm text-muted">No visits recorded yet.</p>';
+
+      const recBox = document.getElementById('traffic-recent-list')!;
+      recBox.innerHTML = data.recent.length
+        ? data.recent
+            .map(
+              (r) => `<div class="flex items-center justify-between gap-2 border-b border-gray-100 pb-1">
+                <span><strong class="text-navy">${esc(r.utm_source)}</strong> → <code>${esc(r.path)}</code></span>
+                <span class="text-muted">${esc(String(r.created_at || '').slice(0, 16))}</span>
+              </div>`
+            )
+            .join('')
+        : '<p class="text-muted">No recent visits.</p>';
+    }
+
+    document.getElementById('traffic-range')?.addEventListener('change', loadTraffic);
+
+    // ==================== ADMIN CATALOG (CATEGORIES & PRODUCTS) ====================
+    interface AdmCategory { id: number; name_bn: string; slug: string; parent_id: number | null; }
+    let admCategories: AdmCategory[] = [];
+    let admProducts: Array<Record<string, unknown>> = [];
+    let uploadedUrls: string[] = [];
+    let editingProdId: string | null = null;
+
+    async function loadAdminCategories() {
+      const res = await fetch('/api/admin/categories');
+      if (!res.ok) return;
+      const data = await res.json() as { categories: AdmCategory[] };
+      admCategories = data.categories;
+
+      const mainCats = admCategories.filter((c) => c.parent_id === null);
+      const parentSel = document.getElementById('cat-parent') as HTMLSelectElement | null;
+      if (parentSel) {
+        parentSel.innerHTML = '<option value="">-- মেইন ক্যাটাগরি --</option>' +
+          mainCats.map((c) => `<option value="${c.id}">${esc(c.name_bn)}</option>`).join('');
+      }
+
+      const prodCatSel = document.getElementById('prod-cat') as HTMLSelectElement | null;
+      if (prodCatSel) {
+        prodCatSel.innerHTML = mainCats.map((c) => `<option value="${c.id}">${esc(c.name_bn)}</option>`).join('');
+        syncSubCategoryDropdown();
+      }
+
+      const list = document.getElementById('admin-cats-list');
+      if (list) {
+        list.innerHTML = mainCats.map((mc) => {
+          const subs = admCategories.filter((sc) => sc.parent_id === mc.id);
+          return `
+            <div class="bg-white rounded-2xl p-4 border border-gray-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="font-bold text-navy">${esc(mc.name_bn)}</span>
+                  <span class="text-xs text-muted ml-2">(${esc(mc.slug)})</span>
+                </div>
+                <button type="button" data-del-cat="${mc.id}" class="text-xs font-bold text-brand-red cursor-pointer">Delete</button>
+              </div>
+              ${subs.length ? `<div class="pl-4 border-l-2 border-navy/20 space-y-1">
+                ${subs.map((sc) => `<div class="flex items-center justify-between text-xs">
+                  <span>↳ <strong>${esc(sc.name_bn)}</strong> <span class="text-muted">(${esc(sc.slug)})</span></span>
+                  <button type="button" data-del-cat="${sc.id}" class="text-brand-red font-bold cursor-pointer">✕</button>
+                </div>`).join('')}
+              </div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function syncSubCategoryDropdown() {
+      const prodCatSel = document.getElementById('prod-cat') as HTMLSelectElement | null;
+      const prodSubSel = document.getElementById('prod-subcat') as HTMLSelectElement | null;
+      if (!prodCatSel || !prodSubSel) return;
+      const catId = Number(prodCatSel.value);
+      const subs = admCategories.filter((c) => c.parent_id === catId);
+      prodSubSel.innerHTML = '<option value="">-- কোনো সাব-ক্যাটাগরি নেই --</option>' +
+        subs.map((s) => `<option value="${s.id}">${esc(s.name_bn)}</option>`).join('');
+    }
+
+    document.getElementById('prod-cat')?.addEventListener('change', syncSubCategoryDropdown);
+
+    document.getElementById('cat-create-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('cat-msg')!;
+      msg.className = 'hidden';
+      const parentVal = (document.getElementById('cat-parent') as HTMLSelectElement).value;
+      const res = await fetch('/api/admin/categories', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nameBn: (document.getElementById('cat-name') as HTMLInputElement).value,
+          slug: (document.getElementById('cat-slug') as HTMLInputElement).value,
+          parentId: parentVal ? Number(parentVal) : null,
+        }),
+      });
+      const d = await res.json() as { success: boolean; message?: string };
+      if (!res.ok || !d.success) {
+        msg.textContent = d.message || 'Error';
+        msg.className = 'text-xs font-bold text-brand-red mt-2';
+        return;
+      }
+      (document.getElementById('cat-create-form') as HTMLFormElement).reset();
+      loadAdminCategories();
+    });
+
+    document.getElementById('admin-cats-list')?.addEventListener('click', async (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-del-cat]');
+      if (!btn || !confirm('Delete this category?')) return;
+      await fetch(`/api/admin/categories/${btn.dataset.delCat}`, { method: 'DELETE' });
+      loadAdminCategories();
+    });
+
+    async function compressToWebPBase64(file: File): Promise<{ mimeType: string; dataBase64: string }> {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const maxW = 800;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d')!;
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/webp', 0.82);
+          resolve({ mimeType: 'image/webp', dataBase64: dataUrl });
+        };
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    function renderImagePreviews() {
+      const box = document.getElementById('prod-img-previews')!;
+      box.innerHTML = uploadedUrls
+        .map((u, idx) => `<div class="relative w-20 h-20 rounded-lg overflow-hidden border-2 ${idx === 0 ? 'border-navy' : 'border-gray-300'} bg-white">
+          <img src="${esc(u)}" class="w-full h-full object-contain" />
+          ${idx === 0
+            ? '<span class="absolute bottom-0 inset-x-0 bg-navy/90 text-white text-[9px] font-bold text-center py-0.5">Main</span>'
+            : `<button type="button" data-main-img="${idx}" class="absolute bottom-0 inset-x-0 bg-black/70 hover:bg-navy text-white text-[9px] font-bold text-center py-0.5 cursor-pointer">Set Main</button>`}
+          <button type="button" data-rm-img="${idx}" class="absolute top-0 right-0 bg-brand-red text-white text-[10px] font-bold px-1.5 py-0.5 cursor-pointer">✕</button>
+        </div>`)
+        .join('');
+    }
+
+    document.getElementById('prod-img-previews')?.addEventListener('click', (e) => {
+      const mainBtn = (e.target as HTMLElement).closest<HTMLElement>('[data-main-img]');
+      if (mainBtn) {
+        const idx = Number(mainBtn.dataset.mainImg);
+        const [picked] = uploadedUrls.splice(idx, 1);
+        if (picked) uploadedUrls.unshift(picked);
+        renderImagePreviews();
+        return;
+      }
+      const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-rm-img]');
+      if (!btn) return;
+      uploadedUrls.splice(Number(btn.dataset.rmImg), 1);
+      renderImagePreviews();
+    });
+
+    document.getElementById('prod-img-file')?.addEventListener('change', async (e) => {
+      const files = (e.target as HTMLInputElement).files;
+      const statusEl = document.getElementById('upload-status')!;
+      if (!files || !files.length) return;
+      statusEl.textContent = 'Uploading...';
+      for (const file of Array.from(files)) {
+        try {
+          const { mimeType, dataBase64 } = await compressToWebPBase64(file);
+          const res = await fetch('/api/admin/upload', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ mimeType, dataBase64 }),
+          });
+          const d = await res.json() as { success: boolean; url?: string };
+          if (d.success && d.url) uploadedUrls.push(d.url);
+        } catch {}
+      }
+      statusEl.textContent = `✓ ${uploadedUrls.length} uploaded`;
+      renderImagePreviews();
+    });
+
+    async function loadAdminCatalog() {
+      await loadAdminCategories();
+      const res = await fetch('/api/admin/products');
+      if (!res.ok) return;
+      const data = await res.json() as { products: Array<Record<string, unknown>> };
+      admProducts = data.products;
+      const list = document.getElementById('admin-products-list')!;
+      list.innerHTML = data.products.map((p) => {
+        let frontImg = '/img/ps-006-black/front-480.webp';
+        try { frontImg = JSON.parse(String(p.images || '{}')).front || frontImg; } catch {}
+        return `
+          <div class="bg-white rounded-2xl p-4 border border-gray-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="${esc(frontImg)}" class="w-12 h-14 object-contain rounded-lg bg-grey-bg" />
+              <div>
+                <p class="font-bold text-navy text-sm">${esc(p.name_bn)}</p>
+                <p class="text-xs text-muted">${esc(p.category_name || '')} ${p.subcategory_name ? '> ' + esc(p.subcategory_name) : ''} • ৳${esc(p.offer_price)} (Reg ৳${esc(p.regular_price)})</p>
+                <a href="/product?slug=${encodeURIComponent(String(p.slug || p.id))}" target="_blank" class="text-[11px] text-navy underline">View Product Page ↗</a>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-edit-prod="${esc(p.id)}" class="px-3 py-1.5 rounded-lg bg-navy text-white text-xs font-bold cursor-pointer">Edit</button>
+              <button type="button" data-toggle-prod="${esc(p.id)}:${p.is_active ? 0 : 1}" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${p.is_active ? 'bg-green-100 text-green-800' : 'bg-gray-200 text-ink'}">
+                ${p.is_active ? 'Active' : 'Hidden'}
+              </button>
+              <button type="button" data-del-prod="${esc(p.id)}" class="px-3 py-1.5 rounded-lg bg-red-100 text-brand-red text-xs font-bold cursor-pointer">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resetProductFormMode() {
+      editingProdId = null;
+      (document.getElementById('prod-create-form') as HTMLFormElement).reset();
+      document.getElementById('prod-form-heading')!.textContent = '+ নতুন প্রোডাক্ট যোগ করুন';
+      document.getElementById('prod-submit-btn')!.textContent = 'সেভ ও পাবলিশ করুন';
+      document.getElementById('prod-cancel-edit')!.classList.add('hidden');
+      uploadedUrls = [];
+      renderImagePreviews();
+    }
+
+    document.getElementById('prod-cancel-edit')?.addEventListener('click', resetProductFormMode);
+
+    document.getElementById('prod-create-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('prod-form-msg')!;
+      msg.className = 'hidden';
+
+      const urlInput = (document.getElementById('prod-img-url') as HTMLInputElement).value.trim();
+      const allImgs = [...uploadedUrls, ...(urlInput ? [urlInput] : [])];
+      if (allImgs.length === 0) {
+        msg.textContent = 'অনুগ্রহ করে কমপক্ষে ১টি ছবি আপলোড করুন অথবা ছবির URL দিন।';
+        msg.className = 'text-xs font-bold text-brand-red';
+        return;
+      }
+
+      const subVal = (document.getElementById('prod-subcat') as HTMLSelectElement).value;
+      const payload = {
+        categoryId: Number((document.getElementById('prod-cat') as HTMLSelectElement).value),
+        subcategoryId: subVal ? Number(subVal) : null,
+        nameBn: (document.getElementById('prod-name') as HTMLInputElement).value,
+        slug: (document.getElementById('prod-slug') as HTMLInputElement).value,
+        styleNo: (document.getElementById('prod-style') as HTMLInputElement).value || 'BP-NEW',
+        color: (document.getElementById('prod-color') as HTMLInputElement).value || 'Standard',
+        fabric: (document.getElementById('prod-fabric') as HTMLInputElement).value || '100% Cotton',
+        regularPrice: Number((document.getElementById('prod-reg') as HTMLInputElement).value),
+        offerPrice: Number((document.getElementById('prod-offer') as HTMLInputElement).value),
+        stockQty: Number((document.getElementById('prod-stock') as HTMLInputElement).value || 100),
+        shortDesc: (document.getElementById('prod-short') as HTMLInputElement).value,
+        description: (document.getElementById('prod-desc') as HTMLTextAreaElement).value,
+        images: { front: allImgs[0], gallery: allImgs.slice(1) },
+      };
+
+      const endpoint = editingProdId
+        ? `/api/admin/products/${encodeURIComponent(editingProdId)}`
+        : '/api/admin/products';
+      const method = editingProdId ? 'PATCH' : 'POST';
+
+      const res = await fetch(endpoint, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const d = await res.json() as { success: boolean; message?: string };
+      if (!res.ok || !d.success) {
+        msg.textContent = d.message || 'Failed to save product';
+        msg.className = 'text-xs font-bold text-brand-red';
+        return;
+      }
+      const wasEdit = Boolean(editingProdId);
+      resetProductFormMode();
+      msg.textContent = wasEdit ? '✓ প্রোডাক্ট আপডেট করা হয়েছে!' : '✓ প্রোডাক্ট সফলভাবে যুক্ত হয়েছে!';
+      msg.className = 'text-xs font-bold text-green-700';
+      loadAdminCatalog();
+    });
+
+    document.getElementById('admin-products-list')?.addEventListener('click', async (e) => {
+      const editBtn = (e.target as HTMLElement).closest<HTMLElement>('[data-edit-prod]');
+      if (editBtn) {
+        const p = admProducts.find((x) => x.id === editBtn.dataset.editProd);
+        if (!p) return;
+        editingProdId = String(p.id);
+        document.getElementById('prod-form-heading')!.textContent = `✏️ এডিট: ${p.name_bn}`;
+        document.getElementById('prod-submit-btn')!.textContent = 'আপডেট সেভ করুন';
+        document.getElementById('prod-cancel-edit')!.classList.remove('hidden');
+
+        (document.getElementById('prod-cat') as HTMLSelectElement).value = String(p.category_id || 1);
+        syncSubCategoryDropdown();
+        (document.getElementById('prod-subcat') as HTMLSelectElement).value = p.subcategory_id ? String(p.subcategory_id) : '';
+        (document.getElementById('prod-name') as HTMLInputElement).value = String(p.name_bn || '');
+        (document.getElementById('prod-slug') as HTMLInputElement).value = String(p.slug || p.id || '');
+        (document.getElementById('prod-style') as HTMLInputElement).value = String(p.style_no || '');
+        (document.getElementById('prod-color') as HTMLInputElement).value = String(p.color || '');
+        (document.getElementById('prod-fabric') as HTMLInputElement).value = String(p.fabric || '');
+        (document.getElementById('prod-reg') as HTMLInputElement).value = String(p.regular_price || '');
+        (document.getElementById('prod-offer') as HTMLInputElement).value = String(p.offer_price || '');
+        (document.getElementById('prod-stock') as HTMLInputElement).value = String(p.stock_qty ?? 100);
+        (document.getElementById('prod-short') as HTMLInputElement).value = String(p.short_desc || '');
+        (document.getElementById('prod-desc') as HTMLTextAreaElement).value = String(p.description || '');
+
+        uploadedUrls = [];
+        try {
+          const imgs = JSON.parse(String(p.images || '{}'));
+          const seen = new Set<string>();
+          const pushUrl = (u: unknown) => {
+            if (typeof u === 'string' && u && !seen.has(u)) {
+              seen.add(u);
+              uploadedUrls.push(u);
+            }
+          };
+          pushUrl(imgs.front);
+          if (Array.isArray(imgs.gallery)) imgs.gallery.forEach(pushUrl);
+          ['back', 'collar', 'cuff', 'fabric'].forEach((k) => pushUrl(imgs[k]));
+        } catch {}
+        renderImagePreviews();
+        document.getElementById('prod-form-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      const tog = (e.target as HTMLElement).closest<HTMLElement>('[data-toggle-prod]');
+      if (tog) {
+        const [id, activeStr] = tog.dataset.toggleProd!.split(':');
+        await fetch(`/api/admin/products/${encodeURIComponent(id)}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ isActive: activeStr === '1' }),
+        });
+        loadAdminCatalog();
+        return;
+      }
+      const del = (e.target as HTMLElement).closest<HTMLElement>('[data-del-prod]');
+      if (del && confirm('Delete this product?')) {
+        await fetch(`/api/admin/products/${encodeURIComponent(del.dataset.delProd!)}`, { method: 'DELETE' });
+        loadAdminCatalog();
+      }
+    });
+
+    // Boot
+    loadStats().then((ok) => {
+      if (ok) loadOrders();
+    });
+  </script>
+</BaseLayout>
+

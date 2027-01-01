@@ -1,0 +1,1027 @@
+---
+import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config';
+---
+
+<!-- 13. Single-Step Order Form (#order) -->
+<section id="order" class="py-10 sm:py-16 px-4 bg-grey-bg">
+  <div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-md border border-gray-200 p-5 sm:p-8">
+    <div class="text-center mb-6">
+      <span class="inline-block bg-brand-red/10 text-brand-red text-xs font-bold px-3 py-1 rounded-full mb-2">
+        ১ মিনিটে সহজ অর্ডার
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-navy">অর্ডার করতে নিচের ফর্মটি পূরণ করুন</h2>
+      <p class="text-xs sm:text-sm text-muted mt-1">কোনো অগ্রিম টাকা লাগবে না — পণ্য হাতে পেয়ে টাকা দিন</p>
+    </div>
+
+    <form id="bp-order-form" novalidate class="space-y-6">
+      <!-- A. Line-Item Builder -->
+      <div class="bg-grey-bg rounded-2xl p-4 sm:p-5 border border-gray-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="font-bold text-navy text-base">আপনার পছন্দের পোলো সিলেক্ট করুন</h3>
+        </div>
+
+        <!-- Quick Bundle & Bulk Wholesale Chips -->
+        <div class="grid grid-cols-3 gap-2 mb-2">
+          <button
+            type="button"
+            data-bundle-qty="1"
+            class="bundle-chip py-2.5 px-2 rounded-xl border-2 border-navy bg-navy text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors min-h-[46px]"
+          >
+            ১টি পোলো
+          </button>
+          <button
+            type="button"
+            data-bundle-qty="2"
+            class="bundle-chip relative py-2.5 px-2 rounded-xl border-2 border-gray-200 bg-white text-navy text-xs sm:text-sm font-bold cursor-pointer transition-colors min-h-[46px]"
+          >
+            <span class="block leading-tight">২টি — ৳৬৬০</span>
+            <span class="block text-[10px] text-brand-red font-bold">সবচেয়ে জনপ্রিয় • ফ্রি ডেলিভারি</span>
+          </button>
+          <button
+            type="button"
+            data-bundle-qty="3"
+            class="bundle-chip relative py-2.5 px-2 rounded-xl border-2 border-gray-200 bg-white text-navy text-xs sm:text-sm font-bold cursor-pointer transition-colors min-h-[46px]"
+          >
+            <span class="block leading-tight">৩টি — ৳৯৫০</span>
+            <span class="block text-[10px] text-green-700 font-bold">সেরা সাশ্রয় • ফ্রি ডেলিভারি</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 mb-4">
+          <button
+            type="button"
+            data-bundle-qty="10"
+            class="bundle-chip py-2 px-2 rounded-xl border-2 border-gray-200 bg-white text-navy text-[11px] sm:text-xs font-bold cursor-pointer transition-colors"
+          >
+            ১০+ পিস <span class="block text-brand-red">৳২৯০/পিস</span>
+          </button>
+          <button
+            type="button"
+            data-bundle-qty="50"
+            class="bundle-chip py-2 px-2 rounded-xl border-2 border-gray-200 bg-white text-navy text-[11px] sm:text-xs font-bold cursor-pointer transition-colors"
+          >
+            ৫০+ বাল্ক <span class="block text-brand-red">৳২৫০/পিস</span>
+          </button>
+          <button
+            type="button"
+            data-bundle-qty="300"
+            class="bundle-chip py-2 px-2 rounded-xl border-2 border-gray-200 bg-white text-navy text-[11px] sm:text-xs font-bold cursor-pointer transition-colors"
+          >
+            ৩০০+ (৫০০) <span class="block text-brand-red">৳২২০/পিস</span>
+          </button>
+        </div>
+
+        <p id="bulk-tier-badge" class="hidden mb-2 text-xs font-bold text-green-800 bg-green-100 px-3 py-2 rounded-xl text-center"></p>
+        <p id="custom-logo-notice" class="hidden mb-3 text-xs font-bold text-navy bg-amber-50 border border-amber-300 px-3 py-2.5 rounded-xl text-center">
+          🎨 ৫০+ পিস অর্ডারে আপনার নিজস্ব কাস্টম লোগো (Embroidery / Printing) নিতে পারবেন! (নিচের নোট বক্সে লিখুন অথবা অর্ডারের পর WhatsApp-এ লোগো পাঠান)
+        </p>
+
+        <!-- Dynamic Lines Container -->
+        <div id="order-lines" class="space-y-3"></div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <button
+            id="add-line-btn"
+            type="button"
+            class="text-xs sm:text-sm font-bold text-navy hover:text-brand-red border border-navy/30 bg-white px-3.5 py-2 rounded-xl cursor-pointer transition-colors min-h-[40px]"
+          >
+            + আরেকটি কালার/সাইজ যোগ করুন
+          </button>
+          <p id="free-delivery-nudge" class="text-xs sm:text-sm font-bold text-brand-red">
+            আর ১টি যোগ করলেই (অথবা বিকাশে পেমেন্ট করলে) ডেলিভারি চার্জ ফ্রি! 🚚
+          </p>
+          <p class="text-[11px] sm:text-xs text-ink bg-grey-bg border border-gray-200 rounded-xl px-3 py-2 leading-relaxed">
+            📏 <strong>ওজন অনুযায়ী সাইজ গাইড:</strong> ৪৮–৫৫ কেজি: <strong>S</strong> • ৫৬–৬৫ কেজি: <strong>M</strong> • ৬৬–৭৫ কেজি: <strong>L</strong> • ৭৬–৮৫ কেজি: <strong>XL</strong> • ৮৬–৯৫ কেজি: <strong>XXL</strong> • ৯৬+ কেজি: <strong>3XL</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- B. Customer Information -->
+      <div class="space-y-4">
+        <h3 class="font-bold text-navy text-base border-b border-gray-100 pb-2">ডেলিভারির ঠিকানা</h3>
+
+        <div>
+          <label for="ord-name" class="block text-sm font-bold text-ink mb-1">আপনার নাম *</label>
+          <input
+            id="ord-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+            maxlength="50"
+            placeholder="যেমন: রহিম আহমেদ"
+            class="w-full h-12 rounded-xl border border-gray-300 px-3.5 text-sm sm:text-base focus:border-navy focus:outline-none"
+          />
+          <p id="err-name" class="text-xs text-brand-red font-semibold mt-1 hidden"></p>
+        </div>
+
+        <div>
+          <label for="ord-phone" class="block text-sm font-bold text-ink mb-1">মোবাইল নাম্বার *</label>
+          <input
+            id="ord-phone"
+            name="phone"
+            type="tel"
+            inputmode="numeric"
+            autocomplete="tel"
+            required
+            placeholder="017XXXXXXXX"
+            class="w-full h-12 rounded-xl border border-gray-300 px-3.5 text-sm sm:text-base focus:border-navy focus:outline-none"
+          />
+          <p id="err-phone" class="text-xs text-brand-red font-semibold mt-1 hidden"></p>
+        </div>
+
+        <div>
+          <label for="ord-address" class="block text-sm font-bold text-ink mb-1">সম্পূর্ণ ঠিকানা *</label>
+          <textarea
+            id="ord-address"
+            name="address"
+            rows="2"
+            autocomplete="street-address"
+            required
+            placeholder="বাসা/রোড, এলাকা, থানা, জেলা"
+            class="w-full rounded-xl border border-gray-300 p-3 text-sm sm:text-base focus:border-navy focus:outline-none"
+          ></textarea>
+          <p id="err-address" class="text-xs text-brand-red font-semibold mt-1 hidden"></p>
+        </div>
+
+        <!-- Delivery Area -->
+        <div>
+          <span class="block text-sm font-bold text-ink mb-1.5">ডেলিভারি এরিয়া *</span>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex items-center justify-between gap-2 p-3 rounded-xl border-2 border-navy bg-navy/5 cursor-pointer min-h-[52px]" data-area-card="inside_dhaka">
+              <span class="flex items-center gap-2">
+                <input type="radio" name="area" value="inside_dhaka" checked class="accent-navy w-4 h-4" />
+                <span class="text-xs sm:text-sm font-bold text-navy">ঢাকার ভিতরে</span>
+              </span>
+              <span data-area-price="inside" class="text-xs sm:text-sm font-bold text-navy">৳৬০</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-2 p-3 rounded-xl border-2 border-gray-200 bg-white cursor-pointer min-h-[52px]" data-area-card="outside_dhaka">
+              <span class="flex items-center gap-2">
+                <input type="radio" name="area" value="outside_dhaka" class="accent-navy w-4 h-4" />
+                <span class="text-xs sm:text-sm font-bold text-navy">ঢাকার বাইরে</span>
+              </span>
+              <span data-area-price="outside" class="text-xs sm:text-sm font-bold text-navy">৳১২০</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label for="ord-note" class="block text-sm font-semibold text-muted mb-1">অতিরিক্ত নোট (ঐচ্ছিক)</label>
+          <input
+            id="ord-note"
+            name="note"
+            type="text"
+            placeholder="ডেলিভারি সংক্রান্ত কোনো নির্দেশনা থাকলে লিখুন"
+            class="w-full h-11 rounded-xl border border-gray-300 px-3.5 text-sm focus:border-navy focus:outline-none"
+          />
+        </div>
+
+        <!-- Hidden Honeypot -->
+        <input type="text" name="website" id="ord-website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field" />
+      </div>
+
+      <!-- C. In-Checkout Order Bump -->
+      <div class="border-2 border-dashed border-brand-red bg-red-50/70 rounded-2xl p-4">
+        <label class="flex items-start gap-3 cursor-pointer">
+          <input
+            id="ord-bump"
+            type="checkbox"
+            class="mt-0.5 w-5 h-5 accent-brand-red shrink-0 cursor-pointer"
+          />
+          <span class="text-sm font-bold text-navy leading-snug">
+            ✅ {SITE_CONFIG.orderBump.titleBn}
+          </span>
+        </label>
+
+        <div id="bump-selector" class="hidden mt-3 pt-3 border-t border-brand-red/20 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-muted">বাম্প পোলোর কালার ও সাইজ:</span>
+          <select id="bump-product" class="h-9 rounded-lg border border-gray-300 bg-white px-2 text-xs font-bold">
+            {PRODUCTS.map((p) => (
+              <option value={p.id}>{p.shortNameBn}</option>
+            ))}
+          </select>
+          <select id="bump-size" class="h-9 rounded-lg border border-gray-300 bg-white px-2 text-xs font-bold">
+            {SIZES.map((sz) => (
+              <option value={sz}>{sz}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <!-- D. Live Order Summary -->
+      <div class="bg-grey-bg rounded-2xl p-4 sm:p-5 border border-gray-200 space-y-2 text-sm" aria-live="polite">
+        <h3 class="font-bold text-navy text-base mb-2">আপনার অর্ডার সামারি</h3>
+        <div id="summary-lines" class="space-y-1.5 text-xs sm:text-sm text-ink pb-2 border-b border-gray-200"></div>
+
+        <div class="flex justify-between">
+          <span class="text-muted">সাবটোটাল</span>
+          <span id="summary-subtotal" class="font-bold text-navy">৳৩৫০</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-muted">ডেলিভারি চার্জ</span>
+          <span id="summary-delivery" class="font-bold text-navy">৳৬০</span>
+        </div>
+        <div id="summary-savings-row" class="flex justify-between text-green-700 font-bold">
+          <span>আপনি সাশ্রয় করছেন</span>
+          <span id="summary-savings">৳৩৬০</span>
+        </div>
+        <div class="flex justify-between pt-2 border-t border-gray-300 text-base sm:text-lg font-bold text-navy">
+          <span>মোট (Total)</span>
+          <span id="summary-total">৳৯৫০</span>
+        </div>
+      </div>
+
+      <!-- D2. Payment Method Selector -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-gray-200 space-y-3">
+        <span class="block text-xs font-bold text-ink">পেমেন্ট মেথড বেছে নিন</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <label class="flex items-center gap-2.5 p-3 rounded-xl border-2 border-navy bg-grey-bg cursor-pointer payment-opt">
+            <input type="radio" name="payment_method" value="cod" checked class="accent-navy w-4 h-4" />
+            <div>
+              <span class="block text-sm font-bold text-navy">💵 ক্যাশ অন ডেলিভারি</span>
+              <span class="block text-[11px] text-muted">পণ্য হাতে পেয়ে টাকা দিবেন</span>
+            </div>
+          </label>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl border-2 border-gray-200 bg-white cursor-pointer payment-opt">
+            <input type="radio" name="payment_method" value="bkash" class="accent-pink-600 w-4 h-4" />
+            <div>
+              <span class="block text-sm font-bold text-pink-700">📱 বিকাশ (bKash)</span>
+              <span class="block text-[11px] font-semibold text-green-700">১ পিসেও ডেলিভারি চার্জ ফ্রি 🚚</span>
+            </div>
+          </label>
+        </div>
+
+        <div id="ord-bkash-box" class="hidden rounded-xl bg-pink-50 border border-pink-200 p-3.5 space-y-3">
+          <div class="text-xs text-pink-950 space-y-1">
+            <p class="font-bold">বিকাশ পেমেন্টের নিয়ম:</p>
+            <p>
+              ১) বিকাশ অ্যাপ থেকে <strong>Send Money</strong> অপশনে যান এবং এই পার্সোনাল নম্বরে মোট টাকা পাঠান:
+            </p>
+            <div class="flex items-center justify-between gap-2 bg-white border border-pink-200 rounded-lg px-3 py-2 my-1">
+              <span class="font-extrabold text-sm text-pink-700 tracking-wide">{SITE_CONFIG.bkashNumber}</span>
+              <button
+                id="copy-bkash-btn"
+                type="button"
+                data-copy={SITE_CONFIG.bkashNumber}
+                class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-pink-600 text-white hover:bg-pink-700 cursor-pointer"
+              >
+                কপি করুন
+              </button>
+            </div>
+            <p>২) টাকা পাঠানোর পর নিচে আপনার বিকাশ নম্বর ও <strong>Transaction ID (TrxID)</strong> লিখে অর্ডার কনফার্ম করুন।</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="ord-bkashNumber" class="block text-xs font-bold text-ink mb-1">
+                আপনার বিকাশ নম্বর <span class="text-brand-red">*</span>
+              </label>
+              <input
+                id="ord-bkashNumber"
+                type="tel"
+                inputmode="tel"
+                placeholder="01XXXXXXXXX"
+                class="w-full h-11 rounded-xl border border-pink-300 bg-white px-3 text-sm focus:border-pink-600 focus:outline-none"
+              />
+              <p id="err-bkashNumber" class="hidden text-xs font-semibold text-brand-red mt-1"></p>
+            </div>
+            <div>
+              <label for="ord-bkashTrxId" class="block text-xs font-bold text-ink mb-1">
+                Transaction ID (TrxID) <span class="text-brand-red">*</span>
+              </label>
+              <input
+                id="ord-bkashTrxId"
+                type="text"
+                placeholder="যেমন: 9K3A7B2C1D"
+                class="w-full h-11 rounded-xl border border-pink-300 bg-white px-3 text-sm uppercase focus:border-pink-600 focus:outline-none"
+              />
+              <p id="err-bkashTrxId" class="hidden text-xs font-semibold text-brand-red mt-1"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p id="form-global-error" class="hidden text-sm font-bold text-brand-red bg-red-50 p-3 rounded-xl text-center"></p>
+
+      <!-- E. Submit Button -->
+      <div>
+        <button
+          id="ord-submit-btn"
+          type="submit"
+          class="w-full h-14 bg-navy hover:bg-brand-red text-white text-base sm:text-lg font-bold rounded-2xl shadow-md transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+        >
+          <span id="ord-submit-text">অর্ডার কনফার্ম করুন — ৳৯৫০</span>
+        </button>
+        <p class="text-center text-xs text-muted mt-2.5 font-medium">
+          🔒 আপনার তথ্য সম্পূর্ণ সুরক্ষিত
+        </p>
+      </div>
+    </form>
+  </div>
+
+  <!-- Duplicate Order Restriction Modal -->
+  <div
+    id="dup-modal"
+    class="fixed inset-0 z-50 hidden bg-black/65 items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
+      <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 mx-auto flex items-center justify-center text-2xl font-bold mb-3">
+        !
+      </div>
+      <h3 class="text-lg font-bold text-navy">অর্ডার করা যাচ্ছে না</h3>
+      <p id="dup-modal-msg" class="mt-2 text-sm text-ink leading-relaxed">
+        আপনি আজ ইতিমধ্যে একটি অর্ডার করেছেন। পরিবর্তন বা নতুন অর্ডারের জন্য হটলাইনে কল করুন।
+      </p>
+      <div class="mt-5 space-y-2.5">
+        <a
+          href={`tel:${SITE_CONFIG.hotline}`}
+          class="w-full h-11 rounded-xl bg-navy text-white font-bold text-sm flex items-center justify-center"
+        >
+          📞 হটলাইনে কল করুন ({SITE_CONFIG.hotlineDisplay})
+        </a>
+        <a
+          href={`https://wa.me/${SITE_CONFIG.whatsappNumber}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full h-11 rounded-xl bg-green-600 text-white font-bold text-sm flex items-center justify-center"
+        >
+          WhatsApp-এ মেসেজ দিন
+        </a>
+        <button
+          id="dup-modal-close"
+          type="button"
+          class="w-full py-2 text-xs font-semibold text-muted cursor-pointer"
+        >
+          বন্ধ করুন
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import {
+    PRODUCTS,
+    SIZES,
+    calculateOrderPricing,
+    createOrderSchema,
+    formatBdt,
+    phoneSchema,
+    type OrderLineInput,
+  } from '../../packages/shared/index';
+
+  interface LineState {
+    productId: 'ps-006-black' | 'ps-006-navy' | 'ps-001-grey';
+    size: 'S' | 'M' | 'L' | 'XL' | 'XXL' | '3XL';
+    qty: number;
+  }
+
+  const STORAGE_KEY = 'bp_checkout_draft';
+  const linesContainer = document.getElementById('order-lines')!;
+  const addLineBtn = document.getElementById('add-line-btn') as HTMLButtonElement;
+  const nudgeEl = document.getElementById('free-delivery-nudge')!;
+  const bundleChips = document.querySelectorAll<HTMLButtonElement>('[data-bundle-qty]');
+
+  const form = document.getElementById('bp-order-form') as HTMLFormElement;
+  const nameInput = document.getElementById('ord-name') as HTMLInputElement;
+  const phoneInput = document.getElementById('ord-phone') as HTMLInputElement;
+  const addressInput = document.getElementById('ord-address') as HTMLTextAreaElement;
+  const noteInput = document.getElementById('ord-note') as HTMLInputElement;
+  const websiteInput = document.getElementById('ord-website') as HTMLInputElement;
+  const bumpCheckbox = document.getElementById('ord-bump') as HTMLInputElement;
+  const bumpSelector = document.getElementById('bump-selector')!;
+  const bumpProductSel = document.getElementById('bump-product') as HTMLSelectElement;
+  const bumpSizeSel = document.getElementById('bump-size') as HTMLSelectElement;
+
+  const summaryLinesEl = document.getElementById('summary-lines')!;
+  const summarySubEl = document.getElementById('summary-subtotal')!;
+  const summaryDelEl = document.getElementById('summary-delivery')!;
+  const summarySavEl = document.getElementById('summary-savings')!;
+  const summarySavRow = document.getElementById('summary-savings-row')!;
+  const summaryTotEl = document.getElementById('summary-total')!;
+  const submitBtn = document.getElementById('ord-submit-btn') as HTMLButtonElement;
+  const submitText = document.getElementById('ord-submit-text')!;
+  const globalErrEl = document.getElementById('form-global-error')!;
+
+  const dupModal = document.getElementById('dup-modal')!;
+  const dupModalMsg = document.getElementById('dup-modal-msg')!;
+  const dupModalClose = document.getElementById('dup-modal-close')!;
+
+  let lines: LineState[] = [{ productId: 'ps-006-black', size: 'L', qty: 1 }];
+  let selectedArea: 'inside_dhaka' | 'outside_dhaka' = 'inside_dhaka';
+  let checkoutInitiated = false;
+  let addToCartFired = false;
+  let leadAbort: AbortController | null = null;
+  let leadTimer: number | null = null;
+
+  function fireFbq(event: string, params: Record<string, unknown>) {
+    try {
+      const w = window as unknown as { fbq?: (...a: unknown[]) => void };
+      if (typeof w.fbq === 'function') w.fbq('track', event, params);
+    } catch {}
+  }
+
+  function getUtm() {
+    try {
+      const raw = localStorage.getItem('bp_utm');
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      if (parsed.expiresAt && Date.now() > parsed.expiresAt) return {};
+      return {
+        utm_source: parsed.utm_source || '',
+        utm_medium: parsed.utm_medium || '',
+        utm_campaign: parsed.utm_campaign || '',
+        fbclid: parsed.fbclid || '',
+        landing_url: parsed.landing_url || window.location.href.slice(0, 1024),
+      };
+    } catch {
+      return {};
+    }
+  }
+
+  function getCookie(name: string): string {
+    const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+
+  function saveDraft() {
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          name: nameInput.value,
+          phone: phoneInput.value,
+          address: addressInput.value,
+          area: selectedArea,
+        })
+      );
+    } catch {}
+  }
+
+  function restoreDraft() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      if (d.name) nameInput.value = d.name;
+      if (d.phone) phoneInput.value = d.phone;
+      if (d.address) addressInput.value = d.address;
+      if (d.area === 'outside_dhaka' || d.area === 'inside_dhaka') {
+        selectedArea = d.area;
+        const radio = document.querySelector<HTMLInputElement>(`input[name="area"][value="${d.area}"]`);
+        if (radio) radio.checked = true;
+      }
+    } catch {}
+  }
+
+  function renderLines() {
+    linesContainer.innerHTML = lines
+      .map((line, idx) => {
+        const swatches = PRODUCTS.map(
+          (p) => `
+          <button
+            type="button"
+            data-line-color="${idx}:${p.id}"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer min-h-[36px] ${
+              line.productId === p.id
+                ? 'border-navy bg-navy text-white'
+                : 'border-gray-200 bg-white text-ink'
+            }"
+          >
+            <span class="w-3 h-3 rounded-full border border-white/40" style="background:${p.colorHex}"></span>
+            <span>${p.shortNameBn}</span>
+          </button>`
+        ).join('');
+
+        const sizePills = SIZES.map(
+          (sz) => `
+          <button
+            type="button"
+            data-line-size="${idx}:${sz}"
+            class="min-w-[44px] h-9 px-2 rounded-lg border text-xs font-bold cursor-pointer ${
+              line.size === sz
+                ? 'border-navy bg-navy text-white'
+                : 'border-gray-200 bg-white text-ink'
+            }"
+          >${sz}</button>`
+        ).join('');
+
+        return `
+          <div class="bg-white rounded-xl p-3.5 border border-gray-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-muted">আইটেম #${idx + 1}</span>
+              <div class="flex items-center gap-2">
+                <div class="inline-flex items-center border border-gray-300 rounded-lg overflow-hidden bg-white">
+                  <button type="button" data-qty-dec="${idx}" class="w-8 h-8 font-bold text-navy hover:bg-gray-100 cursor-pointer">−</button>
+                  <input
+                    type="number"
+                    min="1"
+                    max="10000"
+                    inputmode="numeric"
+                    data-qty-input="${idx}"
+                    value="${line.qty}"
+                    aria-label="পরিমাণ"
+                    class="w-14 h-8 text-center text-sm font-bold border-x border-gray-200 focus:outline-none"
+                  />
+                  <button type="button" data-qty-inc="${idx}" class="w-8 h-8 font-bold text-navy hover:bg-gray-100 cursor-pointer">+</button>
+                </div>
+                ${
+                  lines.length > 1
+                    ? `<button type="button" data-remove-line="${idx}" class="text-xs font-bold text-brand-red px-2 py-1 cursor-pointer">✕</button>`
+                    : ''
+                }
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">${swatches}</div>
+            <div class="flex flex-wrap gap-1.5">${sizePills}</div>
+          </div>
+        `;
+      })
+      .join('');
+
+    addLineBtn.classList.toggle('hidden', lines.length >= 10);
+    updateSummary();
+  }
+
+  function getPaymentMethod(): 'cod' | 'bkash' {
+    const checked = document.querySelector<HTMLInputElement>('input[name="payment_method"]:checked');
+    return checked?.value === 'bkash' ? 'bkash' : 'cod';
+  }
+
+  function updateSummary() {
+    const bumpChecked = bumpCheckbox.checked;
+    bumpSelector.classList.toggle('hidden', !bumpChecked);
+
+    const pricing = calculateOrderPricing({
+      lines: lines as OrderLineInput[],
+      area: selectedArea,
+      orderBump: bumpChecked,
+      paymentMethod: getPaymentMethod(),
+      bumpLine: bumpChecked
+        ? {
+            productId: bumpProductSel.value as LineState['productId'],
+            size: bumpSizeSel.value as LineState['size'],
+            qty: 1,
+          }
+        : undefined,
+    });
+
+    // Update bundle chips highlight
+    const mainQty = pricing.mainQty;
+    bundleChips.forEach((chip) => {
+      const targetQty = Number(chip.dataset.bundleQty);
+      const active = targetQty === mainQty;
+      chip.classList.toggle('border-navy', active);
+      chip.classList.toggle('bg-navy', active);
+      chip.classList.toggle('text-white', active);
+      chip.classList.toggle('border-gray-200', !active);
+      chip.classList.toggle('bg-white', !active);
+      chip.classList.toggle('text-navy', !active);
+    });
+
+    const bulkBadge = document.getElementById('bulk-tier-badge');
+    const customLogoNotice = document.getElementById('custom-logo-notice');
+    if (bulkBadge) {
+      if (pricing.appliedBulkLabel) {
+        bulkBadge.textContent = `🎉 পাইকারি অফার চালু: ${pricing.appliedBulkLabel} + ফ্রি ডেলিভারি!`;
+        bulkBadge.classList.remove('hidden');
+      } else {
+        bulkBadge.classList.add('hidden');
+      }
+    }
+    if (customLogoNotice) {
+      customLogoNotice.classList.toggle('hidden', pricing.mainQty < 50);
+    }
+
+    nudgeEl.classList.toggle('hidden', pricing.isFreeDelivery);
+
+    // Update area radio cards styling & strike-through on free delivery
+    document.querySelectorAll<HTMLLabelElement>('[data-area-card]').forEach((card) => {
+      const active = card.dataset.areaCard === selectedArea;
+      card.classList.toggle('border-navy', active);
+      card.classList.toggle('bg-navy/5', active);
+      card.classList.toggle('border-gray-200', !active);
+      card.classList.toggle('bg-white', !active);
+    });
+
+    const inPriceEl = document.querySelector('[data-area-price="inside"]');
+    const outPriceEl = document.querySelector('[data-area-price="outside"]');
+    if (inPriceEl) {
+      inPriceEl.innerHTML = pricing.isFreeDelivery
+        ? '<span class="line-through text-muted mr-1">৳৬০</span><span class="text-green-700">ফ্রি</span>'
+        : '৳৬০';
+    }
+    if (outPriceEl) {
+      outPriceEl.innerHTML = pricing.isFreeDelivery
+        ? '<span class="line-through text-muted mr-1">৳১২০</span><span class="text-green-700">ফ্রি</span>'
+        : '৳১২০';
+    }
+
+    summaryLinesEl.innerHTML = pricing.pricedLines
+      .map(
+        (pl) => `
+        <div class="flex justify-between gap-2">
+          <span>${pl.nameBn} (${pl.size}) × ${pl.qty}</span>
+          <span class="font-semibold shrink-0">${formatBdt(pl.lineTotal)}</span>
+        </div>`
+      )
+      .join('');
+
+    summarySubEl.textContent = formatBdt(pricing.subtotal);
+    summaryDelEl.textContent = pricing.isFreeDelivery ? 'ফ্রি 🚚' : formatBdt(pricing.deliveryFee);
+    summarySavEl.textContent = formatBdt(pricing.totalSavings);
+    summarySavRow.classList.toggle('hidden', pricing.totalSavings <= 0);
+    summaryTotEl.textContent = formatBdt(pricing.total);
+    submitText.textContent = `অর্ডার কনফার্ম করুন — ${formatBdt(pricing.total)}`;
+  }
+
+  // Event delegation on dynamic lines
+  linesContainer.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const colorBtn = target.closest<HTMLElement>('[data-line-color]');
+    if (colorBtn) {
+      const [idxStr, pid] = colorBtn.dataset.lineColor!.split(':');
+      lines[Number(idxStr)].productId = pid as LineState['productId'];
+      if (!addToCartFired) {
+        addToCartFired = true;
+        fireFbq('AddToCart', { content_ids: [pid], currency: 'BDT', value: 350 });
+      }
+      renderLines();
+      return;
+    }
+
+    const sizeBtn = target.closest<HTMLElement>('[data-line-size]');
+    if (sizeBtn) {
+      const [idxStr, sz] = sizeBtn.dataset.lineSize!.split(':');
+      lines[Number(idxStr)].size = sz as LineState['size'];
+      renderLines();
+      return;
+    }
+
+    const incBtn = target.closest<HTMLElement>('[data-qty-inc]');
+    if (incBtn) {
+      const idx = Number(incBtn.dataset.qtyInc);
+      if (lines[idx].qty < 10000) lines[idx].qty += 1;
+      renderLines();
+      return;
+    }
+
+    const decBtn = target.closest<HTMLElement>('[data-qty-dec]');
+    if (decBtn) {
+      const idx = Number(decBtn.dataset.qtyDec);
+      if (lines[idx].qty > 1) lines[idx].qty -= 1;
+      renderLines();
+      return;
+    }
+
+    const remBtn = target.closest<HTMLElement>('[data-remove-line]');
+    if (remBtn) {
+      const idx = Number(remBtn.dataset.removeLine);
+      if (lines.length > 1) {
+        lines.splice(idx, 1);
+        renderLines();
+      }
+    }
+  });
+
+  linesContainer.addEventListener('input', (e) => {
+    const inp = (e.target as HTMLElement).closest<HTMLInputElement>('[data-qty-input]');
+    if (!inp) return;
+    const idx = Number(inp.dataset.qtyInput);
+    const val = Math.max(1, Math.min(10000, Math.floor(Number(inp.value) || 1)));
+    lines[idx].qty = val;
+    updateSummary();
+  });
+
+  addLineBtn.addEventListener('click', () => {
+    if (lines.length >= 10) return;
+    const nextColor = lines[0]?.productId === 'ps-006-black' ? 'ps-006-navy' : 'ps-006-black';
+    lines.push({ productId: nextColor, size: lines[0]?.size || 'L', qty: 1 });
+    renderLines();
+  });
+
+  bundleChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const qty = Number(chip.dataset.bundleQty);
+      const baseColor = lines[0]?.productId || 'ps-006-black';
+      const baseSize = lines[0]?.size || 'L';
+      if (qty === 1) {
+        lines = [{ productId: baseColor, size: baseSize, qty: 1 }];
+      } else if (qty === 2) {
+        const secondColor = baseColor === 'ps-006-black' ? 'ps-006-navy' : 'ps-006-black';
+        lines = [
+          { productId: baseColor, size: baseSize, qty: 1 },
+          { productId: secondColor, size: baseSize, qty: 1 },
+        ];
+      } else if (qty === 3) {
+        lines = [
+          { productId: 'ps-006-black', size: baseSize, qty: 1 },
+          { productId: 'ps-006-navy', size: baseSize, qty: 1 },
+          { productId: 'ps-001-grey', size: baseSize, qty: 1 },
+        ];
+      } else {
+        lines = [{ productId: baseColor, size: baseSize, qty }];
+      }
+      renderLines();
+    });
+  });
+
+  // Listen to external color/size pick events
+  window.addEventListener('bp:select-color', (e: Event) => {
+    const pid = (e as CustomEvent).detail?.productId;
+    if (pid) {
+      lines[0].productId = pid;
+      renderLines();
+    }
+  });
+
+  window.addEventListener('bp:select-size', (e: Event) => {
+    const sz = (e as CustomEvent).detail?.size;
+    if (sz) {
+      lines[0].size = sz;
+      renderLines();
+    }
+  });
+
+  // Delivery area radios
+  document.querySelectorAll<HTMLInputElement>('input[name="area"]').forEach((r) => {
+    r.addEventListener('change', () => {
+      selectedArea = r.value as 'inside_dhaka' | 'outside_dhaka';
+      saveDraft();
+      updateSummary();
+    });
+  });
+
+  // Order bump controls
+  bumpCheckbox.addEventListener('change', () => {
+    if (bumpCheckbox.checked) {
+      const diffColor = lines[0]?.productId === 'ps-006-black' ? 'ps-006-navy' : 'ps-006-black';
+      bumpProductSel.value = diffColor;
+      bumpSizeSel.value = lines[0]?.size || 'L';
+    }
+    updateSummary();
+  });
+  bumpProductSel.addEventListener('change', updateSummary);
+  bumpSizeSel.addEventListener('change', updateSummary);
+
+  // Track InitiateCheckout + draft persistence + 800ms debounced lead capture
+  [nameInput, phoneInput, addressInput].forEach((el) => {
+    el.addEventListener('focus', () => {
+      if (!checkoutInitiated) {
+        checkoutInitiated = true;
+        fireFbq('InitiateCheckout', { currency: 'BDT', value: 350 });
+      }
+    });
+    el.addEventListener('input', () => {
+      saveDraft();
+      scheduleLeadCapture();
+    });
+  });
+
+  function scheduleLeadCapture() {
+    if (leadTimer) clearTimeout(leadTimer);
+    const phoneRes = phoneSchema.safeParse(phoneInput.value);
+    if (!phoneRes.success) return;
+
+    leadTimer = window.setTimeout(async () => {
+      if (leadAbort) leadAbort.abort();
+      leadAbort = new AbortController();
+      try {
+        await fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: leadAbort.signal,
+          body: JSON.stringify({
+            name: nameInput.value.trim(),
+            phone: phoneRes.data,
+            address: addressInput.value.trim(),
+            area: selectedArea,
+            lines,
+            utm: getUtm(),
+          }),
+        });
+      } catch {}
+    }, 800);
+  }
+
+  function showFieldError(field: string, msg?: string) {
+    const el = document.getElementById(`err-${field}`);
+    if (!el) return;
+    if (msg) {
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    } else {
+      el.classList.add('hidden');
+    }
+  }
+
+  const bkashBoxEl = document.getElementById('ord-bkash-box') as HTMLDivElement;
+  const bkashNumberInput = document.getElementById('ord-bkashNumber') as HTMLInputElement;
+  const bkashTrxInput = document.getElementById('ord-bkashTrxId') as HTMLInputElement;
+  const copyBkashBtn = document.getElementById('copy-bkash-btn') as HTMLButtonElement | null;
+  let selectedPayment: 'cod' | 'bkash' = 'cod';
+
+  document.querySelectorAll<HTMLInputElement>('input[name="payment_method"]').forEach((radio) => {
+    radio.addEventListener('change', () => {
+      selectedPayment = radio.value === 'bkash' ? 'bkash' : 'cod';
+      bkashBoxEl.classList.toggle('hidden', selectedPayment !== 'bkash');
+      document.querySelectorAll('.payment-opt').forEach((lbl) => {
+        const inp = lbl.querySelector('input');
+        const active = inp?.checked;
+        lbl.classList.toggle('border-navy', Boolean(active && selectedPayment === 'cod'));
+        lbl.classList.toggle('border-pink-600', Boolean(active && selectedPayment === 'bkash'));
+        lbl.classList.toggle('bg-grey-bg', Boolean(active && selectedPayment === 'cod'));
+        lbl.classList.toggle('bg-pink-50/40', Boolean(active && selectedPayment === 'bkash'));
+        lbl.classList.toggle('border-gray-200', !active);
+      });
+      updateSummary();
+    });
+  });
+
+  copyBkashBtn?.addEventListener('click', async () => {
+    const num = copyBkashBtn.dataset.copy || '';
+    try {
+      await navigator.clipboard.writeText(num);
+      copyBkashBtn.textContent = 'কপি হয়েছে ✓';
+      setTimeout(() => {
+        copyBkashBtn.textContent = 'কপি করুন';
+      }, 2000);
+    } catch {
+      // Fallback ignored if clipboard blocked
+    }
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    globalErrEl.classList.add('hidden');
+    ['name', 'phone', 'address', 'bkashNumber', 'bkashTrxId'].forEach((f) => showFieldError(f));
+
+    const pricing = calculateOrderPricing({
+      lines: lines as OrderLineInput[],
+      area: selectedArea,
+      orderBump: bumpCheckbox.checked,
+      paymentMethod: selectedPayment,
+      bumpLine: bumpCheckbox.checked
+        ? {
+            productId: bumpProductSel.value as LineState['productId'],
+            size: bumpSizeSel.value as LineState['size'],
+            qty: 1,
+          }
+        : undefined,
+    });
+
+    const payload = {
+      name: nameInput.value,
+      phone: phoneInput.value,
+      address: addressInput.value,
+      area: selectedArea,
+      paymentMethod: selectedPayment,
+      bkashNumber: selectedPayment === 'bkash' ? bkashNumberInput.value : '',
+      bkashTrxId: selectedPayment === 'bkash' ? bkashTrxInput.value : '',
+      note: noteInput.value,
+      lines,
+      orderBump: bumpCheckbox.checked,
+      bumpLine: bumpCheckbox.checked
+        ? {
+            productId: bumpProductSel.value,
+            size: bumpSizeSel.value,
+            qty: 1,
+          }
+        : undefined,
+      website: websiteInput.value,
+      clientTotal: pricing.total,
+      tracking: {
+        fbp: getCookie('_fbp'),
+        fbc: getCookie('_fbc'),
+        landing_slug: window.location.pathname || '/',
+        landing_url: window.location.href.slice(0, 1024),
+        ...getUtm(),
+      },
+    };
+
+    const parsed = createOrderSchema.safeParse(payload);
+    if (!parsed.success) {
+      const errs = parsed.error.flatten().fieldErrors;
+      let firstInvalid: HTMLElement | null = null;
+      for (const field of ['name', 'phone', 'address', 'bkashNumber', 'bkashTrxId'] as const) {
+        const msg = errs[field]?.[0];
+        if (msg) {
+          showFieldError(field, msg);
+          if (!firstInvalid) firstInvalid = document.getElementById(`ord-${field}`);
+        }
+      }
+      if (firstInvalid) {
+        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstInvalid.focus();
+      }
+      return;
+    }
+
+    submitBtn.disabled = true;
+    const prevText = submitText.textContent;
+    submitText.textContent = 'অর্ডার প্রক্রিয়াধীন…';
+
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(parsed.data),
+      });
+      const data = (await res.json()) as {
+        success: boolean;
+        orderNo?: string;
+        total?: number;
+        subtotal?: number;
+        deliveryFee?: number;
+        eventId?: string;
+        order_restriction?: boolean;
+        message?: string;
+        errors?: Record<string, string>;
+      };
+
+      if (res.status === 409 && data.order_restriction) {
+        dupModalMsg.textContent = data.message || dupModalMsg.textContent;
+        dupModal.classList.remove('hidden');
+        dupModal.classList.add('flex');
+        return;
+      }
+
+      if (!res.ok || !data.success) {
+        if (data.errors) {
+          for (const [k, v] of Object.entries(data.errors)) showFieldError(k, v);
+        } else {
+          globalErrEl.textContent = data.message || 'অর্ডার করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।';
+          globalErrEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      // Clear draft & save order summary for thank-you page
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        sessionStorage.setItem(
+          'bp_last_order',
+          JSON.stringify({
+            orderNo: data.orderNo,
+            total: data.total,
+            subtotal: data.subtotal,
+            deliveryFee: data.deliveryFee,
+            eventId: data.eventId,
+            items: pricing.pricedLines,
+          })
+        );
+      } catch {}
+
+      // Fire Purchase event with same eventId for CAPI deduplication + GTM dataLayer
+      try {
+        const w = window as unknown as { fbq?: (...a: unknown[]) => void; dataLayer?: Record<string, unknown>[] };
+        if (typeof w.fbq === 'function' && data.eventId) {
+          w.fbq(
+            'track',
+            'Purchase',
+            { currency: 'BDT', value: data.total, content_type: 'product' },
+            { eventID: data.eventId }
+          );
+        }
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({
+          event: 'purchase',
+          event_id: data.eventId,
+          ecommerce: {
+            transaction_id: data.orderNo,
+            value: data.total,
+            currency: 'BDT',
+            shipping: data.deliveryFee,
+            items: pricing.pricedLines.map((l) => ({
+              item_id: l.productId,
+              item_name: l.nameBn,
+              item_variant: l.size,
+              price: l.unitOfferPrice,
+              quantity: l.qty,
+            })),
+          },
+        });
+      } catch {}
+
+      window.location.href = `/thank-you?order=${encodeURIComponent(data.orderNo || '')}`;
+    } catch {
+      globalErrEl.textContent = 'নেটওয়ার্ক সমস্যা হয়েছে, অনুগ্রহ করে পুনরায় চেষ্টা করুন।';
+      globalErrEl.classList.remove('hidden');
+    } finally {
+      submitBtn.disabled = false;
+      submitText.textContent = prevText;
+    }
+  });
+
+  dupModalClose.addEventListener('click', () => {
+    dupModal.classList.add('hidden');
+    dupModal.classList.remove('flex');
+  });
+
+  restoreDraft();
+  renderLines();
+</script>
+

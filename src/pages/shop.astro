@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeaderBar from '../components/HeaderBar.astro';
+import FaqAndFooter from '../components/FaqAndFooter.astro';
+---
+
+<BaseLayout
+  title="সব পণ্য (Shop) | Bini Polo"
+  description="বিনি পোলোর সকল প্রিমিয়াম পোলো শার্ট ও কালেকশন দেখুন। ক্যাটাগরি অনুযায়ী পছন্দ করুন এবং ক্যাশ অন ডেলিভারিতে অর্ডার করুন।"
+  canonicalPath="/shop"
+>
+  <HeaderBar />
+  <main class="min-h-[75vh] bg-grey-bg py-8 sm:py-12 px-4">
+    <div class="max-w-5xl mx-auto space-y-6">
+      <!-- Shop Header & Search -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-navy">সকল প্রোডাক্ট কালেকশন</h1>
+          <p class="text-xs sm:text-sm text-muted mt-1">ক্যাটাগরি বা সাব-ক্যাটাগরি অনুযায়ী বেছে নিন</p>
+        </div>
+        <input
+          id="shop-search"
+          type="search"
+          placeholder="প্রোডাক্ট খুঁজুন..."
+          class="h-11 w-full sm:w-64 rounded-xl border border-gray-300 bg-white px-4 text-sm focus:border-navy focus:outline-none"
+        />
+      </div>
+
+      <!-- Category & Sub-Category Filters -->
+      <div class="space-y-2.5">
+        <div id="cat-pills" class="flex flex-wrap gap-2"></div>
+        <div id="subcat-pills" class="hidden flex-wrap gap-2 pl-1"></div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <p class="col-span-full text-center text-sm text-muted py-12">প্রোডাক্ট লোড হচ্ছে...</p>
+      </div>
+    </div>
+  </main>
+  <FaqAndFooter />
+
+  <script>
+    import { addToCart } from '../lib/cart';
+    import { formatBdt, toBnDigits } from '../../packages/shared/pricing';
+
+    interface Category {
+      id: number;
+      name_bn: string;
+      slug: string;
+      parent_id: number | null;
+    }
+
+    interface Product {
+      id: string;
+      slug: string;
+      style_no: string;
+      name_bn: string;
+      short_desc: string;
+      regular_price: number;
+      offer_price: number;
+      category_name?: string;
+      category_slug?: string;
+      subcategory_name?: string;
+      subcategory_slug?: string;
+      sizes: string[];
+      images: { front?: string; gallery?: string[] };
+    }
+
+    const catPillsEl = document.getElementById('cat-pills')!;
+    const subcatPillsEl = document.getElementById('subcat-pills')!;
+    const gridEl = document.getElementById('shop-grid')!;
+    const searchInp = document.getElementById('shop-search') as HTMLInputElement;
+
+    let allCategories: Category[] = [];
+    let selectedCatSlug = '';
+    let selectedSubSlug = '';
+    let searchQuery = '';
+
+    function esc(v: unknown): string {
+      return String(v ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderCategoryPills() {
+      const mainCats = allCategories.filter((c) => c.parent_id === null);
+      catPillsEl.innerHTML = [
+        `<button type="button" data-cat="" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer border-2 ${
+          selectedCatSlug === '' ? 'bg-navy text-white border-navy' : 'bg-white text-navy border-gray-200'
+        }">সব পণ্য</button>`,
+        ...mainCats.map(
+          (c) => `<button type="button" data-cat="${esc(c.slug)}" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer border-2 ${
+            selectedCatSlug === c.slug ? 'bg-navy text-white border-navy' : 'bg-white text-navy border-gray-200'
+          }">${esc(c.name_bn)}</button>`
+        ),
+      ].join('');
+
+      const activeMain = mainCats.find((c) => c.slug === selectedCatSlug);
+      const subs = activeMain ? allCategories.filter((c) => c.parent_id === activeMain.id) : [];
+
+      if (subs.length > 0) {
+        subcatPillsEl.classList.remove('hidden');
+        subcatPillsEl.classList.add('flex');
+        subcatPillsEl.innerHTML = [
+          `<button type="button" data-sub="" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer border ${
+            selectedSubSlug === '' ? 'bg-brand-red text-white border-brand-red' : 'bg-white text-ink border-gray-300'
+          }">সকল ${esc(activeMain!.name_bn)}</button>`,
+          ...subs.map(
+            (sc) => `<button type="button" data-sub="${esc(sc.slug)}" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer border ${
+              selectedSubSlug === sc.slug ? 'bg-brand-red text-white border-brand-red' : 'bg-white text-ink border-gray-300'
+            }">${esc(sc.name_bn)}</button>`
+          ),
+        ].join('');
+      } else {
+        subcatPillsEl.classList.add('hidden');
+        subcatPillsEl.classList.remove('flex');
+      }
+    }
+
+    async function fetchAndRenderCatalog() {
+      const params = new URLSearchParams();
+      if (selectedCatSlug) params.set('category', selectedCatSlug);
+      if (selectedSubSlug) params.set('subcategory', selectedSubSlug);
+      if (searchQuery) params.set('q', searchQuery);
+
+      const res = await fetch(`/api/catalog?${params.toString()}`);
+      const data = (await res.json()) as {
+        success: boolean;
+        categories: Category[];
+        products: Product[];
+      };
+
+      if (!data.success) return;
+      allCategories = data.categories;
+      renderCategoryPills();
+
+      if (data.products.length === 0) {
+        gridEl.innerHTML = '<p class="col-span-full text-center text-sm text-muted py-12">এই ক্যাটাগরিতে কোনো প্রোডাক্ট পাওয়া যায়নি।</p>';
+        return;
+      }
+
+      gridEl.innerHTML = data.products
+        .map((p) => {
+          const img = p.images?.front || '/img/ps-006-black/front-480.webp';
+          const pct = Math.round(((p.regular_price - p.offer_price) / p.regular_price) * 100);
+          const detailUrl = `/product?slug=${encodeURIComponent(p.slug || p.id)}`;
+          return `
+            <article class="bg-white rounded-2xl p-4 shadow-xs border border-gray-100 flex flex-col justify-between">
+              <div>
+                <a href="${detailUrl}" class="block relative aspect-[286/330] w-full rounded-xl overflow-hidden bg-grey-bg/50">
+                  ${pct > 0 ? `<span class="absolute top-2.5 left-2.5 bg-brand-red text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">-${toBnDigits(pct)}%</span>` : ''}
+                  <img src="${esc(img)}" alt="${esc(p.name_bn)}" loading="lazy" class="w-full h-full object-contain hover:scale-105 transition-transform duration-300" />
+                </a>
+                <div class="mt-3">
+                  <div class="flex items-center gap-1.5 text-[11px] font-bold text-navy/80">
+                    ${p.category_name ? `<span class="bg-navy/10 px-2 py-0.5 rounded-md">${esc(p.category_name)}</span>` : ''}
+                    ${p.subcategory_name ? `<span class="bg-grey-bg px-2 py-0.5 rounded-md">${esc(p.subcategory_name)}</span>` : ''}
+                  </div>
+                  <a href="${detailUrl}" class="block mt-2 text-base font-bold text-navy hover:text-brand-red">${esc(p.name_bn)}</a>
+                  ${p.short_desc ? `<p class="text-xs text-muted mt-1 line-clamp-2">${esc(p.short_desc)}</p>` : ''}
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-gray-100">
+                <div class="flex items-baseline gap-2 mb-3">
+                  <span class="text-xl font-bold text-navy">${formatBdt(p.offer_price)}</span>
+                  ${p.regular_price > p.offer_price ? `<span class="text-xs text-muted line-through">${formatBdt(p.regular_price)}</span>` : ''}
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <a href="${detailUrl}" class="h-10 rounded-xl border border-navy text-navy font-bold text-xs flex items-center justify-center hover:bg-navy/5">বিস্তারিত</a>
+                  <button
+                    type="button"
+                    data-quick-add='${esc(JSON.stringify({ id: p.id, slug: p.slug || p.id, name: p.name_bn, offer: p.offer_price, reg: p.regular_price, img }))}'
+                    class="h-10 rounded-xl bg-navy hover:bg-brand-red text-white font-bold text-xs cursor-pointer transition-colors"
+                  >
+                    + কার্টে যোগ
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    catPillsEl.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-cat]');
+      if (!btn) return;
+      selectedCatSlug = btn.dataset.cat || '';
+      selectedSubSlug = '';
+      fetchAndRenderCatalog();
+    });
+
+    subcatPillsEl.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-sub]');
+      if (!btn) return;
+      selectedSubSlug = btn.dataset.sub || '';
+      fetchAndRenderCatalog();
+    });
+
+    let searchTimer: number | null = null;
+    searchInp.addEventListener('input', () => {
+      if (searchTimer) clearTimeout(searchTimer);
+      searchTimer = window.setTimeout(() => {
+        searchQuery = searchInp.value.trim();
+        fetchAndRenderCatalog();
+      }, 300);
+    });
+
+    gridEl.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-quick-add]');
+      if (!btn) return;
+      const p = JSON.parse(btn.dataset.quickAdd!);
+      addToCart({
+        productId: p.id,
+        slug: p.slug,
+        nameBn: p.name,
+        size: 'L',
+        qty: 1,
+        offerPrice: p.offer,
+        regularPrice: p.reg,
+        image: p.img,
+      });
+      window.dispatchEvent(new CustomEvent('bp:open-cart'));
+    });
+
+    fetchAndRenderCatalog();
+  </script>
+</BaseLayout>
+

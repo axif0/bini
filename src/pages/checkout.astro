@@ -1,0 +1,333 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeaderBar from '../components/HeaderBar.astro';
+import { SITE_CONFIG } from '../../packages/shared/site.config';
+---
+
+<BaseLayout
+  title="চেকআউট (Checkout) | Bini Polo"
+  description="আপনার কার্টের পণ্যগুলো ক্যাশ অন ডেলিভারিতে অর্ডার করুন।"
+  canonicalPath="/checkout"
+  noIndex={true}
+>
+  <HeaderBar />
+  <main class="min-h-[80vh] bg-grey-bg py-8 sm:py-12 px-4">
+    <div class="max-w-3xl mx-auto bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-gray-200">
+      <h1 class="text-2xl font-bold text-navy text-center mb-6">অর্ডার কনফার্ম করুন</h1>
+
+      <div id="co-empty" class="hidden text-center py-10 space-y-4">
+        <p class="text-muted text-sm">আপনার কার্টে কোনো পণ্য নেই।</p>
+        <a href="/shop" class="inline-block px-6 py-3 rounded-xl bg-navy text-white text-sm font-bold">সব পণ্য দেখুন</a>
+      </div>
+
+      <form id="co-form" class="hidden space-y-6" novalidate>
+        <!-- Cart Items -->
+        <div class="bg-grey-bg rounded-2xl p-4 border border-gray-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-bold text-navy text-sm">আপনার কার্টের পণ্যসমূহ</h2>
+            <a href="/shop" class="text-xs font-bold text-brand-red underline">+ আরও যোগ করুন</a>
+          </div>
+          <div id="co-items" class="space-y-2"></div>
+        </div>
+
+        <!-- Customer Info -->
+        <div class="space-y-4">
+          <div>
+            <label for="co-name" class="block text-sm font-bold text-ink mb-1">আপনার নাম *</label>
+            <input id="co-name" type="text" required placeholder="যেমন: রহিম আহমেদ" class="w-full h-12 rounded-xl border border-gray-300 px-3.5 text-sm" />
+            <p id="co-err-name" class="text-xs text-brand-red font-semibold mt-1 hidden"></p>
+          </div>
+
+          <div>
+            <label for="co-phone" class="block text-sm font-bold text-ink mb-1">মোবাইল নাম্বার *</label>
+            <input id="co-phone" type="tel" inputmode="numeric" required placeholder="017XXXXXXXX" class="w-full h-12 rounded-xl border border-gray-300 px-3.5 text-sm" />
+            <p id="co-err-phone" class="text-xs text-brand-red font-semibold mt-1 hidden"></p>
+          </div>
+
+          <div>
+            <label for="co-address" class="block text-sm font-bold text-ink mb-1">সম্পূর্ণ ঠিকানা *</label>
+            <textarea id="co-address" rows="2" required placeholder="বাসা/রোড, এলাকা, থানা, জেলা" class="w-full rounded-xl border border-gray-300 p-3 text-sm"></textarea>
+            <p id="co-err-address" class="text-xs text-brand-red font-semibold mt-1 hidden"></p>
+          </div>
+
+          <div>
+            <span class="block text-sm font-bold text-ink mb-1.5">ডেলিভারি এরিয়া *</span>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-between p-3 rounded-xl border-2 border-navy bg-navy/5 cursor-pointer">
+                <span class="flex items-center gap-2">
+                  <input type="radio" name="co_area" value="inside_dhaka" checked class="accent-navy" />
+                  <span class="text-xs sm:text-sm font-bold text-navy">ঢাকার ভিতরে</span>
+                </span>
+                <span id="co-in-fee" class="text-xs font-bold text-navy">৳৬০</span>
+              </label>
+              <label class="flex items-center justify-between p-3 rounded-xl border-2 border-gray-200 bg-white cursor-pointer">
+                <span class="flex items-center gap-2">
+                  <input type="radio" name="co_area" value="outside_dhaka" class="accent-navy" />
+                  <span class="text-xs sm:text-sm font-bold text-navy">ঢাকার বাইরে</span>
+                </span>
+                <span id="co-out-fee" class="text-xs font-bold text-navy">৳১২০</span>
+              </label>
+            </div>
+          </div>
+
+          <input id="co-note" type="text" placeholder="অতিরিক্ত নোট (ঐচ্ছিক)" class="w-full h-11 rounded-xl border border-gray-300 px-3.5 text-sm" />
+          <input id="co-website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field" />
+        </div>
+
+        <!-- Summary -->
+        <div class="bg-grey-bg rounded-2xl p-4 border border-gray-200 space-y-1.5 text-sm">
+          <div class="flex justify-between"><span class="text-muted">সাবটোটাল</span><span id="co-sub" class="font-bold text-navy">৳০</span></div>
+          <div class="flex justify-between"><span class="text-muted">ডেলিভারি চার্জ</span><span id="co-del" class="font-bold text-navy">৳৬০</span></div>
+          <div class="flex justify-between text-base font-bold text-navy pt-2 border-t border-gray-300">
+            <span>মোট (Total)</span><span id="co-tot">৳০</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-gray-200 space-y-3">
+          <span class="block text-xs font-bold text-ink">পেমেন্ট মেথড বেছে নিন</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="flex items-center gap-2.5 p-3 rounded-xl border-2 border-navy bg-grey-bg cursor-pointer co-pay-opt">
+              <input type="radio" name="co_payment" value="cod" checked class="accent-navy w-4 h-4" />
+              <div>
+                <span class="block text-sm font-bold text-navy">💵 ক্যাশ অন ডেলিভারি</span>
+                <span class="block text-[11px] text-muted">পণ্য হাতে পেয়ে টাকা দিবেন</span>
+              </div>
+            </label>
+            <label class="flex items-center gap-2.5 p-3 rounded-xl border-2 border-gray-200 bg-white cursor-pointer co-pay-opt">
+              <input type="radio" name="co_payment" value="bkash" class="accent-pink-600 w-4 h-4" />
+              <div>
+                <span class="block text-sm font-bold text-pink-700">📱 বিকাশ (bKash)</span>
+                <span class="block text-[11px] font-semibold text-green-700">১ পিসেও ডেলিভারি চার্জ ফ্রি 🚚</span>
+              </div>
+            </label>
+          </div>
+          <div id="co-bkash-box" class="hidden rounded-xl bg-pink-50 border border-pink-200 p-3.5 space-y-3">
+            <p class="text-xs text-pink-950">
+              বিকাশ অ্যাপ থেকে <strong>Send Money</strong> করে পার্সোনাল নম্বর <strong class="text-pink-700">{SITE_CONFIG.bkashNumber}</strong>-এ মোট টাকা পাঠান এবং নিচে আপনার বিকাশ নম্বর ও <strong>TrxID</strong> দিন।
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <input id="co-bkashNumber" type="tel" inputmode="tel" placeholder="আপনার বিকাশ নম্বর (01XXXXXXXXX)" class="w-full h-10 rounded-xl border border-pink-300 bg-white px-3 text-sm" />
+                <p id="co-err-bkashNumber" class="hidden text-xs font-semibold text-brand-red mt-1"></p>
+              </div>
+              <div>
+                <input id="co-bkashTrxId" type="text" placeholder="Transaction ID (TrxID)" class="w-full h-10 rounded-xl border border-pink-300 bg-white px-3 text-sm uppercase" />
+                <p id="co-err-bkashTrxId" class="hidden text-xs font-semibold text-brand-red mt-1"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p id="co-global-err" class="hidden text-sm font-bold text-brand-red bg-red-50 p-3 rounded-xl text-center"></p>
+
+        <button id="co-submit" type="submit" class="w-full h-14 rounded-2xl bg-navy hover:bg-brand-red text-white font-bold text-base sm:text-lg cursor-pointer transition-colors">
+          অর্ডার কনফার্ম করুন (ক্যাশ অন ডেলিভারি)
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    import { getCart, clearCart } from '../lib/cart';
+    import { calculateOrderPricing, createOrderSchema, formatBdt, phoneSchema } from '../../packages/shared/index';
+
+    const emptyEl = document.getElementById('co-empty')!;
+    const formEl = document.getElementById('co-form') as HTMLFormElement;
+    const itemsEl = document.getElementById('co-items')!;
+    const nameInp = document.getElementById('co-name') as HTMLInputElement;
+    const phoneInp = document.getElementById('co-phone') as HTMLInputElement;
+    const addrInp = document.getElementById('co-address') as HTMLTextAreaElement;
+    const noteInp = document.getElementById('co-note') as HTMLInputElement;
+    const webInp = document.getElementById('co-website') as HTMLInputElement;
+    const subEl = document.getElementById('co-sub')!;
+    const delEl = document.getElementById('co-del')!;
+    const totEl = document.getElementById('co-tot')!;
+    const submitBtn = document.getElementById('co-submit') as HTMLButtonElement;
+    const globalErr = document.getElementById('co-global-err')!;
+
+    let area: 'inside_dhaka' | 'outside_dhaka' = 'inside_dhaka';
+    let paymentMethod: 'cod' | 'bkash' = 'cod';
+    let leadTimer: number | null = null;
+
+    const bkashBox = document.getElementById('co-bkash-box')!;
+    const bkashNumInp = document.getElementById('co-bkashNumber') as HTMLInputElement;
+    const bkashTrxInp = document.getElementById('co-bkashTrxId') as HTMLInputElement;
+    document.querySelectorAll<HTMLInputElement>('input[name="co_payment"]').forEach((r) => {
+      r.addEventListener('change', () => {
+        paymentMethod = r.value === 'bkash' ? 'bkash' : 'cod';
+        bkashBox.classList.toggle('hidden', paymentMethod !== 'bkash');
+        render();
+      });
+    });
+
+    function buildCatalogMap(cart: ReturnType<typeof getCart>) {
+      const map: Record<string, { id: string; nameBn: string; regularPrice: number; offerPrice: number }> = {};
+      for (const c of cart) {
+        map[c.productId] = {
+          id: c.productId,
+          nameBn: c.nameBn,
+          regularPrice: c.regularPrice,
+          offerPrice: c.offerPrice,
+        };
+      }
+      return map;
+    }
+
+    function render() {
+      const cart = getCart();
+      if (cart.length === 0) {
+        emptyEl.classList.remove('hidden');
+        formEl.classList.add('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+      formEl.classList.remove('hidden');
+
+      itemsEl.innerHTML = cart
+        .map(
+          (c) => `<div class="flex justify-between text-xs sm:text-sm bg-white p-2.5 rounded-xl border border-gray-100">
+            <span><strong>${c.nameBn}</strong> (${c.size}) × ${c.qty}</span>
+            <span class="font-bold text-navy">${formatBdt(c.offerPrice * c.qty)}</span>
+          </div>`
+        )
+        .join('');
+
+      const pricing = calculateOrderPricing({
+        lines: cart.map((c) => ({ productId: c.productId, size: c.size, qty: c.qty })),
+        area,
+        paymentMethod,
+        catalogMap: buildCatalogMap(cart),
+      });
+
+      subEl.textContent = formatBdt(pricing.subtotal);
+      delEl.textContent = pricing.isFreeDelivery ? 'ফ্রি 🚚' : formatBdt(pricing.deliveryFee);
+      totEl.textContent = formatBdt(pricing.total);
+      submitBtn.textContent = `অর্ডার কনফার্ম করুন — ${formatBdt(pricing.total)}`;
+    }
+
+    document.querySelectorAll<HTMLInputElement>('input[name="co_area"]').forEach((r) => {
+      r.addEventListener('change', () => {
+        area = r.value as 'inside_dhaka' | 'outside_dhaka';
+        render();
+      });
+    });
+
+    phoneInp.addEventListener('input', () => {
+      if (leadTimer) clearTimeout(leadTimer);
+      const parsed = phoneSchema.safeParse(phoneInp.value);
+      if (!parsed.success) return;
+      leadTimer = window.setTimeout(() => {
+        const cart = getCart();
+        fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: nameInp.value.trim(),
+            phone: parsed.data,
+            address: addrInp.value.trim(),
+            area,
+            lines: cart.map((c) => ({ productId: c.productId, size: c.size, qty: c.qty })),
+          }),
+        }).catch(() => {});
+      }, 800);
+    });
+
+    formEl.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      globalErr.classList.add('hidden');
+      ['name', 'phone', 'address'].forEach((f) => document.getElementById(`co-err-${f}`)?.classList.add('hidden'));
+
+      const cart = getCart();
+      const getCookie = (n: string) => {
+        const m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)'));
+        return m ? decodeURIComponent(m[1]) : '';
+      };
+      let utm: Record<string, string> = {};
+      try {
+        const rawUtm = localStorage.getItem('bp_utm');
+        if (rawUtm) {
+          const u = JSON.parse(rawUtm);
+          if (!u.expiresAt || Date.now() <= u.expiresAt) utm = u;
+        }
+      } catch {}
+
+      const payload = {
+        name: nameInp.value,
+        phone: phoneInp.value,
+        address: addrInp.value,
+        area,
+        paymentMethod,
+        bkashNumber: paymentMethod === 'bkash' ? bkashNumInp.value : '',
+        bkashTrxId: paymentMethod === 'bkash' ? bkashTrxInp.value : '',
+        note: noteInp.value,
+        lines: cart.map((c) => ({ productId: c.productId, size: c.size, qty: c.qty })),
+        website: webInp.value,
+        tracking: {
+          fbp: getCookie('_fbp'),
+          fbc: getCookie('_fbc'),
+          fbclid: utm.fbclid || new URLSearchParams(window.location.search).get('fbclid') || '',
+          utm_source: utm.utm_source || '',
+          utm_medium: utm.utm_medium || '',
+          utm_campaign: utm.utm_campaign || '',
+          landing_slug: utm.landing_slug || window.location.pathname || '/checkout',
+          landing_url: utm.landing_url || window.location.href.slice(0, 1024),
+        },
+      };
+
+      ['name', 'phone', 'address', 'bkashNumber', 'bkashTrxId'].forEach((f) => {
+        document.getElementById(`co-err-${f}`)?.classList.add('hidden');
+      });
+
+      const parsed = createOrderSchema.safeParse(payload);
+      if (!parsed.success) {
+        const errs = parsed.error.flatten().fieldErrors;
+        for (const f of ['name', 'phone', 'address', 'bkashNumber', 'bkashTrxId'] as const) {
+          if (errs[f]?.[0]) {
+            const el = document.getElementById(`co-err-${f}`)!;
+            el.textContent = errs[f][0];
+            el.classList.remove('hidden');
+          }
+        }
+        return;
+      }
+
+      submitBtn.disabled = true;
+      try {
+        const res = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(parsed.data),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          globalErr.textContent = data.message || 'অর্ডার করতে সমস্যা হয়েছে।';
+          globalErr.classList.remove('hidden');
+          return;
+        }
+        clearCart();
+        sessionStorage.setItem('bp_last_order', JSON.stringify({ orderNo: data.orderNo, total: data.total }));
+        try {
+          const w = window as unknown as { fbq?: (...a: unknown[]) => void; dataLayer?: Record<string, unknown>[] };
+          if (typeof w.fbq === 'function' && data.eventId) {
+            w.fbq('track', 'Purchase', { currency: 'BDT', value: data.total, content_type: 'product' }, { eventID: data.eventId });
+          }
+          w.dataLayer = w.dataLayer || [];
+          w.dataLayer.push({
+            event: 'purchase',
+            event_id: data.eventId,
+            ecommerce: { transaction_id: data.orderNo, value: data.total, currency: 'BDT' },
+          });
+        } catch {}
+        window.location.href = `/thank-you?order=${encodeURIComponent(data.orderNo)}`;
+      } catch {
+        globalErr.textContent = 'নেটওয়ার্ক সমস্যা হয়েছে।';
+        globalErr.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    render();
+  </script>
+</BaseLayout>
+

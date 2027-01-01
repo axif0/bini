@@ -1,0 +1,66 @@
+---
+import { PRODUCTS, formatBdt } from '../../packages/shared/index';
+---
+
+<!-- 7. Color Selector Showcase -->
+<section class="py-10 sm:py-14 px-4 bg-grey-bg">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-8">
+      <h2 class="text-2xl sm:text-3xl font-bold text-navy">আপনার পছন্দের কালার বেছে নিন</h2>
+      <p class="text-sm sm:text-base text-muted mt-1">যেকোনো ২টি মিক্স করে নিলেই ৳৬৬০ + ফ্রি ডেলিভারি</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {PRODUCTS.map((p) => (
+        <article class="bg-white rounded-2xl p-5 shadow-xs border border-gray-100 flex flex-col justify-between">
+          <div>
+            <div class="aspect-[286/330] w-full max-w-[260px] mx-auto overflow-hidden rounded-xl bg-white">
+              <img
+                src={`/img/${p.id}/front-480.webp`}
+                alt={p.nameBn}
+                loading="lazy"
+                width="260"
+                height="300"
+                class="w-full h-full object-contain"
+              />
+            </div>
+
+            <div class="mt-4">
+              <span class="inline-block text-xs font-bold bg-navy/10 text-navy px-2.5 py-0.5 rounded-full">
+                {p.styleNo} • {p.tier}
+              </span>
+              <h3 class="mt-2 text-lg font-bold text-navy">{p.nameBn}</h3>
+              <p class="text-xs sm:text-sm text-muted mt-1">{p.fabricBn}</p>
+              <p class="text-xs text-muted mt-0.5">কলার: {p.collarCuffBn}</p>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-gray-100">
+            <div class="flex items-baseline gap-2.5 mb-3">
+              <span class="text-2xl font-bold text-navy">{formatBdt(p.offerPrice)}</span>
+              <span class="text-sm text-muted line-through">{formatBdt(p.regularPrice)}</span>
+            </div>
+            <button
+              type="button"
+              data-pick-color={p.id}
+              class="w-full bg-navy hover:bg-brand-red text-white font-bold h-12 rounded-xl transition-colors cursor-pointer"
+            >
+              এই কালার অর্ডার করুন
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-pick-color]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const productId = btn.dataset.pickColor;
+      window.dispatchEvent(new CustomEvent('bp:select-color', { detail: { productId } }));
+      document.getElementById('order')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+

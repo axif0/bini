@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeaderBar from '../components/HeaderBar.astro';
+import HeroSection from '../components/HeroSection.astro';
+import TrustAndBenefits from '../components/TrustAndBenefits.astro';
+import DesignGallery from '../components/DesignGallery.astro';
+import ColorShowcase from '../components/ColorShowcase.astro';
+import SizeGuide from '../components/SizeGuide.astro';
+import ComparisonAndReviews from '../components/ComparisonAndReviews.astro';
+import BulkOrderSection from '../components/BulkOrderSection.astro';
+import OrderFormSection from '../components/OrderFormSection.astro';
+import FaqAndFooter, { FAQ_ITEMS } from '../components/FaqAndFooter.astro';
+import { PRODUCTS, SITE_CONFIG } from '../../packages/shared/site.config';
+
+const baseUrl = `https://${SITE_CONFIG.domain}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_CONFIG.brandName,
+    url: baseUrl,
+    logo: `${baseUrl}/img/bini-polo-logo.png`,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: SITE_CONFIG.hotline,
+      contactType: 'customer service',
+      areaServed: 'BD',
+      availableLanguage: ['bn', 'en'],
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: 'Bini Polo — প্রিমিয়াম পিকে পোলো শার্ট (PS-006 & PS-001)',
+    image: PRODUCTS.map((p) => `${baseUrl}/img/${p.id}/front-800.webp`),
+    description:
+      '২০০–২২০ GSM পিকে ফেব্রিক, ফ্ল্যাট-নিট ডাবল টিপিং কলার ও কাফ, S থেকে 3XL সাইজ। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।',
+    brand: { '@type': 'Brand', name: SITE_CONFIG.brandName },
+    offers: PRODUCTS.map((p) => ({
+      '@type': 'Offer',
+      sku: p.id,
+      name: p.nameBn,
+      priceCurrency: 'BDT',
+      price: p.offerPrice,
+      availability: 'https://schema.org/InStock',
+      url: `${baseUrl}/#order`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'হোম', item: baseUrl },
+      { '@type': 'ListItem', position: 2, name: 'বিনি পোলো কালেকশন', item: `${baseUrl}/#order` },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="বিনি পোলো (Bini Polo) — প্রিমিয়াম কটন পিকে পোলো শার্ট | ক্যাশ অন ডেলিভারি"
+  description="২০০–২২০ GSM প্রিমিয়াম কটন পিকে পোলো শার্ট। ব্ল্যাক, নেভি ও গ্রে মেলাঞ্জ — ৬টি সাইজ (S–3XL)। যেকোনো ২টি নিলেই সারা বাংলাদেশে ফ্রি ডেলিভারি।"
+  preloadHero={true}
+  jsonLd={jsonLd}
+>
+  <HeaderBar />
+  <main>
+    <HeroSection />
+    <TrustAndBenefits />
+    <DesignGallery />
+    <ColorShowcase />
+    <SizeGuide />
+    <ComparisonAndReviews />
+    <BulkOrderSection />
+    <OrderFormSection />
+  </main>
+  <FaqAndFooter />
+</BaseLayout>
+

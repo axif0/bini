@@ -1,0 +1,204 @@
+---
+import { PRODUCTS, formatBdt, toBnDigits } from '../../packages/shared/index';
+
+const defaultProd = PRODUCTS[0];
+const discountPct = Math.round(
+  ((defaultProd.regularPrice - defaultProd.offerPrice) / defaultProd.regularPrice) * 100
+);
+---
+
+<!-- 3. Hero Section -->
+<section id="hero" class="bg-gradient-to-b from-grey-bg to-white pt-5 pb-10 sm:py-12 px-4">
+  <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 items-center">
+    <!-- Hero Product Visual -->
+    <div class="relative bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-gray-100">
+      <span
+        id="hero-discount-badge"
+        class="absolute top-3 left-3 z-10 bg-brand-red text-white text-xs sm:text-sm font-bold px-3 py-1 rounded-full shadow-xs"
+      >
+        -{toBnDigits(discountPct)}% ছাড়
+      </span>
+
+      <div class="h-[225px] sm:h-auto sm:aspect-[286/330] w-full max-w-[360px] mx-auto overflow-hidden rounded-xl bg-white flex items-center justify-center">
+        <img
+          id="hero-main-img"
+          src={`/img/${defaultProd.id}/front-800.webp`}
+          srcset={`/img/${defaultProd.id}/front-480.webp 480w, /img/${defaultProd.id}/front-800.webp 800w`}
+          sizes="(max-width: 640px) 340px, 360px"
+          alt={defaultProd.nameBn}
+          width="360"
+          height="415"
+          fetchpriority="high"
+          decoding="sync"
+          class="w-full h-full object-contain transition-opacity duration-200"
+        />
+      </div>
+
+      <!-- Sub-Image Thumbnails (Front, Back, Collar, Cuff, Fabric) -->
+      <div class="mt-3 flex items-center justify-center gap-2 overflow-x-auto pb-1">
+        {(['front', 'back', 'collar', 'cuff', 'fabric'] as const).map((view, vIdx) => (
+          <button
+            type="button"
+            data-hero-view={view}
+            aria-label={`${view} view`}
+            class={`w-13 h-13 sm:w-14 sm:h-14 rounded-xl border-2 overflow-hidden bg-white shrink-0 cursor-pointer transition-all ${
+              vIdx === 0 ? 'border-navy shadow-xs' : 'border-gray-200 hover:border-navy/40'
+            }`}
+          >
+            <img
+              data-hero-thumb-img={view}
+              src={`/img/${defaultProd.id}/${view}-480.webp`}
+              alt={`${defaultProd.shortNameBn} ${view}`}
+              width="56"
+              height="56"
+              class="w-full h-full object-cover"
+            />
+          </button>
+        ))}
+      </div>
+
+      <!-- Color Swatches -->
+      <div class="mt-4 flex items-center justify-center gap-2.5 flex-wrap">
+        {PRODUCTS.map((p, idx) => (
+          <button
+            type="button"
+            data-hero-swatch={p.id}
+            data-regular={p.regularPrice}
+            data-offer={p.offerPrice}
+            data-name={p.nameBn}
+            class={`inline-flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer min-h-[44px] ${
+              idx === 0
+                ? 'border-navy bg-navy/5 text-navy'
+                : 'border-gray-200 bg-white text-ink hover:border-navy/40'
+            }`}
+          >
+            <span
+              class="w-4 h-4 rounded-full border border-black/15 shrink-0"
+              style={`background-color: ${p.colorHex};`}
+            />
+            <span>{p.shortNameBn}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Hero Copy & CTA -->
+    <div class="text-center md:text-left">
+      <p class="inline-block bg-navy/10 text-navy text-xs sm:text-sm font-bold px-3 py-1 rounded-full mb-3">
+        “আপনার প্রতিটি টাকায় সেরা মানের নিশ্চয়তা।”
+      </p>
+
+      <h1 class="text-2xl sm:text-4xl font-bold text-navy leading-tight">
+        প্রিমিয়াম কটন পোলো — অফিস, আড্ডা, সবখানে স্মার্ট
+      </h1>
+
+      <p class="mt-3 text-sm sm:text-base text-muted font-medium">
+        ২০০ ± GSM পিকে • Silicon Enzyme Wash • Anti-Shrink Compacted • ৬টি সাইজ (S–3XL)
+      </p>
+
+      <!-- Price Block -->
+      <div class="mt-5 inline-flex md:flex items-baseline justify-center md:justify-start gap-3 bg-grey-bg px-4 py-3 rounded-2xl">
+        <span class="text-xs sm:text-sm text-muted font-semibold">অফার মূল্য:</span>
+        <span id="hero-offer-price" class="text-3xl sm:text-4xl font-bold text-navy">
+          {formatBdt(defaultProd.offerPrice)}
+        </span>
+        <span id="hero-regular-price" class="text-base sm:text-lg text-muted line-through">
+          {formatBdt(defaultProd.regularPrice)}
+        </span>
+      </div>
+
+      <!-- Primary Hero CTA -->
+      <div class="mt-5">
+        <a
+          href="#order"
+          class="cta-pulse w-full sm:w-auto sm:min-w-[300px] inline-flex items-center justify-center gap-2 bg-navy hover:bg-brand-red text-white text-lg font-bold px-8 h-[52px] rounded-2xl shadow-md transition-colors"
+        >
+          <span>এখনই অর্ডার করুন</span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Micro-Trust Chips -->
+      <div class="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-2 text-xs sm:text-sm font-semibold text-ink">
+        <span class="inline-flex items-center gap-1 bg-pink-50 text-pink-800 px-2.5 py-1 rounded-lg">
+          📱 বিকাশে ১ পিসেও ফ্রি ডেলিভারি
+        </span>
+        <span class="inline-flex items-center gap-1 bg-green-50 text-green-800 px-2.5 py-1 rounded-lg">
+          ✅ ক্যাশ অন ডেলিভারি
+        </span>
+        <span class="inline-flex items-center gap-1 bg-green-50 text-green-800 px-2.5 py-1 rounded-lg">
+          ✅ চেক করে নিন
+        </span>
+        <span class="inline-flex items-center gap-1 bg-green-50 text-green-800 px-2.5 py-1 rounded-lg">
+          ✅ সহজ এক্সচেঞ্জ
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { formatBdt, toBnDigits } from '../../packages/shared/pricing';
+
+  const heroImg = document.getElementById('hero-main-img') as HTMLImageElement | null;
+  const offerEl = document.getElementById('hero-offer-price');
+  const regEl = document.getElementById('hero-regular-price');
+  const badgeEl = document.getElementById('hero-discount-badge');
+  const swatches = document.querySelectorAll<HTMLButtonElement>('[data-hero-swatch]');
+  const viewBtns = document.querySelectorAll<HTMLButtonElement>('[data-hero-view]');
+  let currentHeroColor = 'ps-006-black';
+
+  function setHeroView(view: string) {
+    if (heroImg) {
+      heroImg.src = `/img/${currentHeroColor}/${view}-800.webp`;
+      heroImg.srcset = `/img/${currentHeroColor}/${view}-480.webp 480w, /img/${currentHeroColor}/${view}-800.webp 800w`;
+    }
+    viewBtns.forEach((vb) => {
+      const active = vb.dataset.heroView === view;
+      vb.classList.toggle('border-navy', active);
+      vb.classList.toggle('shadow-xs', active);
+      vb.classList.toggle('border-gray-200', !active);
+    });
+  }
+
+  viewBtns.forEach((vb) => {
+    vb.addEventListener('click', () => {
+      setHeroView(vb.dataset.heroView || 'front');
+    });
+  });
+
+  swatches.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.heroSwatch!;
+      currentHeroColor = id;
+      const reg = Number(btn.dataset.regular);
+      const offer = Number(btn.dataset.offer);
+      const pct = Math.round(((reg - offer) / reg) * 100);
+
+      if (heroImg) {
+        heroImg.alt = btn.dataset.name || 'Bini Polo';
+      }
+      setHeroView('front');
+      document.querySelectorAll<HTMLImageElement>('[data-hero-thumb-img]').forEach((imgEl) => {
+        const view = imgEl.dataset.heroThumbImg || 'front';
+        imgEl.src = `/img/${id}/${view}-480.webp`;
+      });
+
+      if (offerEl) offerEl.textContent = formatBdt(offer);
+      if (regEl) regEl.textContent = formatBdt(reg);
+      if (badgeEl) badgeEl.textContent = `-${toBnDigits(pct)}% ছাড়`;
+
+      swatches.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('border-navy', active);
+        b.classList.toggle('bg-navy/5', active);
+        b.classList.toggle('text-navy', active);
+        b.classList.toggle('border-gray-200', !active);
+        b.classList.toggle('bg-white', !active);
+      });
+    });
+  });
+</script>
+

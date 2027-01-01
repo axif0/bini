@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeaderBar from '../components/HeaderBar.astro';
+import { SITE_CONFIG } from '../../packages/shared/site.config';
+---
+
+<BaseLayout
+  title="প্রাইভেসি পলিসি | Bini Polo"
+  description="বিনি পোলো প্রাইভেসি পলিসি"
+  canonicalPath="/privacy-policy"
+>
+  <HeaderBar />
+  <main class="max-w-3xl mx-auto py-10 px-4 space-y-4 text-sm leading-relaxed text-ink">
+    <h1 class="text-2xl font-bold text-navy">প্রাইভেসি পলিসি (Privacy Policy)</h1>
+    <p>{SITE_CONFIG.brandName} গ্রাহকদের ব্যক্তিগত তথ্যের সর্বোচ্চ গোপনীয়তা রক্ষা করে।</p>
+    <p>অর্ডার প্রক্রিয়াকরণ ও হোম ডেলিভারি নিশ্চিত করার জন্য আপনার নাম, মোবাইল নাম্বার এবং ঠিকানা সংগ্রহ করা হয়।</p>
+    <p>আমরা আপনার ব্যক্তিগত তথ্য কোনো তৃতীয় পক্ষের কাছে বিক্রি বা শেয়ার করি না (ডেলিভারি কুরিয়ার পার্টনার ব্যতীত)।</p>
+    <p><a href="/" class="text-navy font-bold underline">← হোম পেজে ফিরে যান</a></p>
+  </main>
+</BaseLayout>
+

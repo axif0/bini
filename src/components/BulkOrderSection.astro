@@ -1,0 +1,178 @@
+---
+import { SITE_CONFIG } from '../../packages/shared/site.config';
+---
+
+<!-- 11. Corporate / Bulk Order Block -->
+<section id="bulk" class="py-12 sm:py-16 px-4 bg-navy text-white">
+  <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-6">
+      <span class="inline-block bg-brand-red text-white text-xs font-bold px-3 py-1 rounded-full mb-3">
+        কর্পোরেট ও হোলসেল
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-bold leading-tight">
+        অফিস, ইভেন্ট বা টিমের জন্য কাস্টম লোগো পোলো
+      </h2>
+      <p class="mt-3 text-white/80 text-sm sm:text-base">
+        নিজস্ব গার্মেন্ট প্রোডাকশন থেকে সরাসরি বাল্ক সাপ্লাই।
+      </p>
+
+      <ul class="mt-5 space-y-2.5 text-sm sm:text-base">
+        <li class="flex items-center gap-2.5">
+          <span class="text-green-400 font-bold">✓</span>
+          <span>প্রাথমিক কর্পোরেট অর্ডার: ৩০–২০০ পিস</span>
+        </li>
+        <li class="flex items-center gap-2.5">
+          <span class="text-green-400 font-bold">✓</span>
+          <span>৫০+ পিস অর্ডারে নিজস্ব কাস্টম লোগো এমব্রয়ডারি/প্রিন্টিং সুবিধা</span>
+        </li>
+        <li class="flex items-center gap-2.5">
+          <span class="text-green-400 font-bold">✓</span>
+          <span>১০০% কটন পিকে (২০০ ± GSM) + Silicon Enzyme & Anti-Shrink ফিনিশ</span>
+        </li>
+        <li class="flex items-center gap-2.5">
+          <span class="text-green-400 font-bold">✓</span>
+          <span>স্পেশাল হোলসেল প্রাইস — কোটেশনের জন্য যোগাযোগ করুন</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="lg:col-span-6 bg-white text-ink rounded-2xl p-5 sm:p-6 shadow-xl">
+      <h3 class="text-lg font-bold text-navy mb-4">কর্পোরেট কোটেশন রিকোয়েস্ট</h3>
+      <form id="bulk-form" class="space-y-3" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="bulk-company" class="sr-only">প্রতিষ্ঠানের নাম</label>
+            <input
+              id="bulk-company"
+              name="company"
+              type="text"
+              required
+              placeholder="কোম্পানি / প্রতিষ্ঠানের নাম *"
+              class="w-full h-11 rounded-xl border border-gray-300 px-3.5 text-sm focus:border-navy focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="bulk-contact" class="sr-only">আপনার নাম</label>
+            <input
+              id="bulk-contact"
+              name="contactName"
+              type="text"
+              required
+              placeholder="আপনার নাম *"
+              class="w-full h-11 rounded-xl border border-gray-300 px-3.5 text-sm focus:border-navy focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="bulk-phone" class="sr-only">মোবাইল নাম্বার</label>
+            <input
+              id="bulk-phone"
+              name="phone"
+              type="tel"
+              inputmode="numeric"
+              required
+              placeholder="মোবাইল নাম্বার *"
+              class="w-full h-11 rounded-xl border border-gray-300 px-3.5 text-sm focus:border-navy focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="bulk-qty" class="sr-only">পরিমাণ</label>
+            <select
+              id="bulk-qty"
+              name="qtyRange"
+              class="w-full h-11 rounded-xl border border-gray-300 bg-white px-3 text-sm font-semibold focus:border-navy focus:outline-none"
+            >
+              <option value="30-200">৩০ – ২০০ পিস</option>
+              <option value="200-500">২০০ – ৫০০ পিস</option>
+              <option value="500-1000">৫০০ – ১,০০০ পিস</option>
+              <option value="1000+">১,০০০+ পিস (কাস্টম লোগো)</option>
+            </select>
+          </div>
+        </div>
+
+        <input
+          name="colors"
+          type="text"
+          placeholder="পছন্দের কালার (যেমন: Black, Navy)"
+          class="w-full h-11 rounded-xl border border-gray-300 px-3.5 text-sm focus:border-navy focus:outline-none"
+        />
+
+        <textarea
+          name="message"
+          rows="2"
+          placeholder="বিস্তারিত বার্তা বা লোগো এমব্রয়ডারির তথ্য (ঐচ্ছিক)"
+          class="w-full rounded-xl border border-gray-300 p-3 text-sm focus:border-navy focus:outline-none"
+        ></textarea>
+
+        <p id="bulk-feedback" class="hidden text-sm font-semibold"></p>
+
+        <button
+          id="bulk-submit-btn"
+          type="submit"
+          class="w-full h-12 bg-brand-red hover:bg-navy text-white font-bold rounded-xl transition-colors cursor-pointer"
+        >
+          কোটেশন পাঠান
+        </button>
+
+        <a
+          href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent('আসসালামু আলাইকুম, আমি কর্পোরেট/বাল্ক পোলো অর্ডার সম্পর্কে জানতে চাই।')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full h-11 inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-bold rounded-xl transition-colors"
+        >
+          সরাসরি WhatsApp-এ কথা বলুন
+        </a>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const bulkForm = document.getElementById('bulk-form') as HTMLFormElement | null;
+  const bulkMsg = document.getElementById('bulk-feedback');
+  const bulkBtn = document.getElementById('bulk-submit-btn') as HTMLButtonElement | null;
+
+  bulkForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!bulkForm || !bulkMsg || !bulkBtn) return;
+
+    const fd = new FormData(bulkForm);
+    const payload = {
+      company: String(fd.get('company') || ''),
+      contactName: String(fd.get('contactName') || ''),
+      phone: String(fd.get('phone') || ''),
+      qtyRange: String(fd.get('qtyRange') || '50-100'),
+      colors: String(fd.get('colors') || ''),
+      message: String(fd.get('message') || ''),
+    };
+
+    bulkBtn.disabled = true;
+    bulkMsg.className = 'hidden';
+
+    try {
+      const res = await fetch('/api/bulk-inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = (await res.json()) as { success: boolean; message?: string; errors?: Record<string, string> };
+      if (res.ok && data.success) {
+        bulkMsg.textContent = data.message || 'ধন্যবাদ! আপনার ইনকোয়ারি গ্রহণ করা হয়েছে।';
+        bulkMsg.className = 'text-sm font-semibold text-green-700 bg-green-50 p-2.5 rounded-lg';
+        bulkForm.reset();
+      } else {
+        const firstErr = data.errors ? Object.values(data.errors)[0] : data.message;
+        bulkMsg.textContent = firstErr || 'সঠিক তথ্য দিয়ে পুনরায় চেষ্টা করুন।';
+        bulkMsg.className = 'text-sm font-semibold text-brand-red bg-red-50 p-2.5 rounded-lg';
+      }
+    } catch {
+      bulkMsg.textContent = 'নেটওয়ার্ক সমস্যা হয়েছে, অনুগ্রহ করে WhatsApp-এ যোগাযোগ করুন।';
+      bulkMsg.className = 'text-sm font-semibold text-brand-red bg-red-50 p-2.5 rounded-lg';
+    } finally {
+      bulkBtn.disabled = false;
+    }
+  });
+</script>
+

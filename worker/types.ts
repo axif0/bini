@@ -14,5 +14,7 @@ export interface Env {
   STEADFAST_WEBHOOK_SECRET?: string;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
+  SEND_EMAIL?: SendEmail;
+  ORDER_ALERT_EMAIL?: string;
 }
 

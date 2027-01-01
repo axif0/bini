@@ -10,6 +10,13 @@
   --color-grey-bg: #F4F6FA;
   --color-ink: #1F2937;
   --color-muted: #6B7280;
+  /* Shirt palette: Olive Brown + Charcoal polos, Off White cream, collar stripe */
+  --color-shirt-olive: #5b4a2f;
+  --color-shirt-olive-deep: #33291a;
+  --color-shirt-charcoal: #2b2b2e;
+  --color-shirt-charcoal-deep: #1d1d20;
+  --color-shirt-cream: #f7f1e3;
+  --color-shirt-stripe: #d8c49a;
   --font-sans: "Hind Siliguri", system-ui, -apple-system, sans-serif;
 }
 

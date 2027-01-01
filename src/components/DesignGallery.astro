@@ -13,7 +13,7 @@ const views = [
   <div class="max-w-5xl mx-auto">
     <div class="text-center mb-6">
       <h2 class="text-2xl sm:text-3xl font-bold text-navy">ডিজাইন ও ফেব্রিক ডিটেইলস</h2>
-      <p class="text-sm sm:text-base text-muted mt-1">ছবিতে ট্যাপ করে বড় করে দেখুন</p>
+      <p class="text-sm sm:text-base text-muted mt-1">কলার, লোগো ও ফেব্রিকের আসল ক্লোজআপ — ছবিতে ট্যাপ করে বড় করে, আবার ট্যাপে জুম করে দেখুন</p>
     </div>
 
     <!-- Color Tabs -->
@@ -39,7 +39,7 @@ const views = [
     {PRODUCTS.map((p, idx) => (
       <div
         data-gallery-panel={p.id}
-        class={`grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 ${idx === 0 ? '' : 'hidden'}`}
+        class={`grid grid-cols-3 gap-2 sm:gap-4 gap-3 sm:gap-4 ${idx === 0 ? '' : 'hidden'}`}
       >
         {views.map((v) => (
           <button
@@ -58,7 +58,7 @@ const views = [
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
             </div>
-            <p class="p-2.5 text-xs sm:text-sm font-semibold text-navy text-center">{v.label}</p>
+            <p class="p-2.5 text-xs sm:text-sm font-semibold text-navy text-center">{v.label}<span class="block text-[10px] font-medium text-muted">ট্যাপে বড় + জুম</span></p>
           </button>
         ))}
       </div>

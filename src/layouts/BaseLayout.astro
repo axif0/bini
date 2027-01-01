@@ -21,7 +21,7 @@ const {
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, `https://${SITE_CONFIG.domain}`).toString();
-const ogImageUrl = `https://${SITE_CONFIG.domain}/og-image.jpg`;
+const ogImageUrl = `https://${SITE_CONFIG.domain}/og-image.jpg?v=20270101b`;
 const metaPixelId = SITE_CONFIG.tracking.metaPixelId;
 const gtmId = SITE_CONFIG.tracking.gtmId;
 const ga4Id = SITE_CONFIG.tracking.ga4MeasurementId;
@@ -42,8 +42,8 @@ const ga4Id = SITE_CONFIG.tracking.ga4MeasurementId;
     <link rel="canonical" href={canonicalUrl} />
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.png?v=20270101b" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20270101b" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_CONFIG.brandName} />
@@ -64,8 +64,8 @@ const ga4Id = SITE_CONFIG.tracking.ga4MeasurementId;
       <link
         rel="preload"
         as="image"
-        href="/img/bini-polo-olive-brown/front-800.webp"
-        imagesrcset="/img/bini-polo-olive-brown/front-480.webp 480w, /img/bini-polo-olive-brown/front-800.webp 800w"
+        href="/img/bini-polo-olive-brown/front-800.webp?v=20270101b"
+        imagesrcset="/img/bini-polo-olive-brown/front-480.webp?v=20270101b 480w, /img/bini-polo-olive-brown/front-800.webp?v=20270101b 800w"
         imagesizes="(max-width: 640px) 340px, 360px"
         fetchpriority="high"
       />

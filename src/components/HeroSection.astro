@@ -22,8 +22,8 @@ const discountPct = Math.round(
       <div class="aspect-[4/5] w-full overflow-hidden rounded-xl bg-white">
         <img
           id="hero-main-img"
-          src={`/img/${defaultProd.id}/front-800.webp`}
-          srcset={`/img/${defaultProd.id}/front-480.webp 480w, /img/${defaultProd.id}/front-800.webp 800w`}
+          src={`/img/${defaultProd.id}/front-800.webp?v=20270101b`}
+          srcset={`/img/${defaultProd.id}/front-480.webp?v=20270101b 480w, /img/${defaultProd.id}/front-800.webp?v=20270101b 800w`}
           sizes="(max-width: 640px) 100vw, 480px"
           alt={defaultProd.nameBn}
           width="800"
@@ -34,13 +34,15 @@ const discountPct = Math.round(
         />
       </div>
 
-      <!-- Sub-Image Thumbnails (Front, Collar, Logo, Fabric — no back/cuff photo, do not fake) -->
+      <!-- Sub-Image Thumbnails (Front, Collar, Logo, Fabric, Back) -->
       <div class="mt-3 flex items-center justify-center gap-2 overflow-x-auto pb-1">
         {([
           { view: 'front', label: 'সামনে' },
           { view: 'collar', label: 'কলার' },
           { view: 'logo', label: 'লোগো' },
           { view: 'fabric', label: 'ফেব্রিক' },
+          { view: 'back', label: 'পেছনে' },
+          { view: 'cuff', label: 'কাফ' },
         ] as const).map(({ view, label }, vIdx) => (
           <button
             type="button"
@@ -52,7 +54,7 @@ const discountPct = Math.round(
           >
             <img
               data-hero-thumb-img={view}
-              src={`/img/${defaultProd.id}/${view}-480.webp`}
+              src={`/img/${defaultProd.id}/${view}-480.webp?v=20270101b`}
               alt={`${defaultProd.shortNameBn} ${view}`}
               width="96"
               height="96"
@@ -79,7 +81,7 @@ const discountPct = Math.round(
               idx === 0 ? 'border-navy shadow-xs' : 'border-gray-200 hover:border-navy/40'
             }`}
           >
-            <img src={`/img/${p.id}/front-480.webp`} alt={p.nameBn} width="160" height="200" loading="lazy" class="w-full aspect-[4/5] object-cover object-[center_20%]" />
+            <img src={`/img/${p.id}/front-480.webp?v=20270101b`} alt={p.nameBn} width="160" height="200" loading="lazy" class="w-full aspect-[4/5] object-cover object-[center_20%]" />
             <span class="flex items-center justify-center gap-1 px-1 py-1.5 text-[10px] sm:text-xs font-bold text-navy leading-tight">
               <span class="w-2.5 h-2.5 rounded-full border border-black/15 shrink-0" style={`background-color: ${p.colorHex};`} />
               {p.shortNameBn}
@@ -165,8 +167,8 @@ const discountPct = Math.round(
 
   function setHeroView(view: string) {
     if (heroImg) {
-      heroImg.src = `/img/${currentHeroColor}/${view}-800.webp`;
-      heroImg.srcset = `/img/${currentHeroColor}/${view}-480.webp 480w, /img/${currentHeroColor}/${view}-800.webp 800w`;
+      heroImg.src = `/img/${currentHeroColor}/${view}-800.webp?v=20270101b`;
+      heroImg.srcset = `/img/${currentHeroColor}/${view}-480.webp?v=20270101b 480w, /img/${currentHeroColor}/${view}-800.webp?v=20270101b 800w`;
     }
     viewBtns.forEach((vb) => {
       const active = vb.dataset.heroView === view;
@@ -196,7 +198,7 @@ const discountPct = Math.round(
       setHeroView('front');
       document.querySelectorAll<HTMLImageElement>('[data-hero-thumb-img]').forEach((imgEl) => {
         const view = imgEl.dataset.heroThumbImg || 'front';
-        imgEl.src = `/img/${id}/${view}-480.webp`;
+        imgEl.src = `/img/${id}/${view}-480.webp?v=20270101b`;
       });
 
       if (offerEl) offerEl.textContent = formatBdt(offer);

@@ -12,7 +12,7 @@ import { SITE_CONFIG } from '../../packages/shared/site.config';
   <div class="max-w-5xl mx-auto px-4 h-16 sm:h-[72px] flex items-center justify-between gap-2">
     <a href="/" class="flex items-center gap-2 focus:outline-none shrink-0" aria-label="Bini Polo Home">
       <img
-        src="/img/bini-polo-logo.webp"
+        src="/img/bini-polo-logo.webp?v=20270101b"
         alt="Bini Polo Logo"
         width="156"
         height="56"
@@ -145,7 +145,7 @@ import { SITE_CONFIG } from '../../packages/shared/site.config';
         sub += it.offerPrice * it.qty;
         return `
           <div class="flex gap-3 p-3 rounded-xl border border-gray-200 bg-white">
-            <img src="${esc(it.image)}" alt="${esc(it.nameBn)}" class="w-16 h-20 object-cover object-[center_20%] rounded-lg bg-white shrink-0" />
+            <img src="${esc(it.image && it.image.startsWith('/img/') && !it.image.includes('?') ? it.image + '?v=20270101b' : it.image)}" alt="${esc(it.nameBn)}" class="w-16 h-20 object-cover object-[center_20%] rounded-lg bg-white shrink-0" />
             <div class="flex-1 min-w-0">
               <p class="text-sm font-bold text-navy truncate">${esc(it.nameBn)}</p>
               <p class="text-xs text-muted">সাইজ: ${esc(it.size)} • ${formatBdt(it.offerPrice)}</p>

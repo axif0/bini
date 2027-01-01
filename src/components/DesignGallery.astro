@@ -82,8 +82,9 @@ const views = [
       >
         ✕
       </button>
-      <img id="bp-lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="w-full max-h-[75vh] object-contain bg-white" />
+      <div class="overflow-hidden bg-white"><img id="bp-lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="w-full max-h-[75vh] object-contain bg-white cursor-zoom-in transition-transform duration-200 touch-manipulation" /></div>
       <p id="bp-lightbox-caption" class="p-3 text-center text-sm font-semibold text-navy bg-grey-bg"></p>
+      <p class="pb-3 text-center text-[11px] text-muted bg-grey-bg">ফেব্রিক/লোগো দেখতে ছবিতে ট্যাপ করুন — জুম হবে, আবার ট্যাপে আগের মতো</p>
     </div>
   </div>
 </section>
@@ -123,13 +124,32 @@ const views = [
       lbImg.src = btn.dataset.lightboxSrc || '';
       lbImg.alt = btn.dataset.lightboxAlt || '';
       lbCap.textContent = btn.dataset.lightboxAlt || '';
+      lbImg.style.transform = 'scale(1)';
       lb.classList.remove('hidden');
       lb.classList.add('flex');
     });
   });
 
+  let zoomed = false;
+  lbImg?.addEventListener('click', (e) => {
+    if (!lbImg) return;
+    zoomed = !zoomed;
+    const r = lbImg.getBoundingClientRect();
+    lbImg.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+    lbImg.style.transform = zoomed ? 'scale(2.2)' : 'scale(1)';
+    lbImg.classList.toggle('cursor-zoom-out', zoomed);
+    lbImg.classList.toggle('cursor-zoom-in', !zoomed);
+  });
+  lbImg?.addEventListener('mousemove', (e) => {
+    if (!zoomed || !lbImg) return;
+    const r = lbImg.getBoundingClientRect();
+    lbImg.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+  });
+
   const closeLb = () => {
     if (!lb) return;
+    zoomed = false;
+    if (lbImg) lbImg.style.transform = 'scale(1)';
     lb.classList.add('hidden');
     lb.classList.remove('flex');
   };

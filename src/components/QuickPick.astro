@@ -1,0 +1,95 @@
+---
+import { PRODUCTS, SITE_CONFIG, SIZES } from '../../packages/shared/site.config';
+const first = PRODUCTS[0];
+---
+<section id="quick-pick" class="py-10 sm:py-14 px-4 bg-grey-bg" aria-labelledby="qp-title">
+  <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-6 items-center bg-white rounded-3xl border border-gray-200 shadow-sm p-5 sm:p-8">
+    <div class="relative rounded-2xl overflow-hidden bg-grey-bg">
+      <img id="qp-img" src={`/img/${first.id}/front-800.webp`} alt={`${first.nameBn} front view`} width="800" height="800" class="w-full aspect-square object-cover transition-opacity duration-200" />
+      <span id="qp-badge" class="absolute top-3 left-3 bg-navy text-white text-xs font-bold px-3 py-1.5 rounded-full">১০০% কটন পিকে • ২০০ GSM</span>
+    </div>
+    <div>
+      <p class="text-xs font-bold tracking-wide text-brand-red">৩০ সেকেন্ডে পছন্দ করুন</p>
+      <h2 id="qp-title" class="text-2xl sm:text-3xl font-bold text-navy mt-1">কালার + সাইজ বেছে দেখুন</h2>
+      <p class="text-sm text-muted mt-1">ছবি, দাম আর WhatsApp মেসেজ — সব লাইভ বদলে যাবে।</p>
+
+      <p class="font-bold text-navy mt-5 mb-2">কালার: <span id="qp-color-name">{first.shortNameBn}</span></p>
+      <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="কালার">
+        {PRODUCTS.map((p, i) => (
+          <button type="button" role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-qp-color={p.id} data-qp-name={p.shortNameBn}
+            class={`qp-color flex items-center gap-2 px-3 py-2.5 rounded-xl border-2 font-bold text-sm min-h-[44px] cursor-pointer ${i === 0 ? 'border-navy bg-navy text-white' : 'border-gray-200 bg-white text-navy'}`}>
+            <span class="w-5 h-5 rounded-full border border-black/20 shrink-0" style={`background:${p.colorHex}`}></span>{p.shortNameBn}
+          </button>
+        ))}
+      </div>
+
+      <p class="font-bold text-navy mt-5 mb-2">সাইজ</p>
+      <div class="flex gap-2" role="radiogroup" aria-label="সাইজ">
+        {SIZES.map((s) => (
+          <button type="button" role="radio" aria-checked={s === 'L' ? 'true' : 'false'} data-qp-size={s}
+            class={`qp-size flex-1 py-3 rounded-xl border-2 font-bold min-h-[48px] cursor-pointer ${s === 'L' ? 'border-navy bg-navy text-white' : 'border-gray-200 bg-white text-navy'}`}>{s}</button>
+        ))}
+      </div>
+      <a href="#size-guide" class="inline-block text-xs font-bold text-brand-red mt-2 underline">সাইজ বুঝতে পারছেন না? হাইট/ওজন দিয়ে দেখুন ↓</a>
+
+      <p class="font-bold text-navy mt-5 mb-2">পরিমাণ</p>
+      <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-label="পরিমাণ">
+        <button type="button" role="radio" aria-checked="true" data-qp-qty="1" class="qp-qty py-3 rounded-xl border-2 border-navy bg-navy text-white font-bold min-h-[52px] cursor-pointer">১টি — ৳৩৫০</button>
+        <button type="button" role="radio" aria-checked="false" data-qp-qty="2" class="qp-qty py-3 rounded-xl border-2 border-gray-200 bg-white text-navy font-bold min-h-[52px] cursor-pointer">২টি — ৳৬৬০<span class="block text-[11px] text-green-700">ফ্রি ডেলিভারি</span></button>
+      </div>
+
+      <div class="flex items-end justify-between mt-5 bg-grey-bg rounded-2xl px-4 py-3" aria-live="polite">
+        <div><p class="text-xs text-muted">মোট (ডেলিভারি ছাড়া, ১টিতে)</p><p id="qp-price" class="text-2xl font-black text-navy">৳৩৫০</p></div>
+        <p id="qp-note" class="text-xs font-bold text-muted text-right">COD / bKash<br/>৭ দিনের এক্সচেঞ্জ</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 mt-4">
+        <button id="qp-order" type="button" class="py-3.5 rounded-xl bg-brand-red text-white font-bold min-h-[52px] cursor-pointer">ফর্মে অর্ডার করুন</button>
+        <a id="qp-wa" href="#" target="_blank" rel="noopener" class="py-3.5 rounded-xl bg-green-600 text-white font-bold text-center min-h-[52px] flex items-center justify-center">WhatsApp-এ অর্ডার</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script define:vars={{ wa: SITE_CONFIG.whatsappNumber }}>
+  const state = { color: 'bini-polo-olive-brown', name: 'Olive Brown', size: 'L', qty: 1 };
+  const img = document.getElementById('qp-img');
+  const bn = (n) => '৳' + String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+  function paint(group, btn) {
+    document.querySelectorAll(group).forEach((b) => {
+      const on = b === btn;
+      b.setAttribute('aria-checked', String(on));
+      b.classList.toggle('bg-navy', on); b.classList.toggle('text-white', on);
+      b.classList.toggle('border-navy', on); b.classList.toggle('bg-white', !on);
+      b.classList.toggle('text-navy', !on); b.classList.toggle('border-gray-200', !on);
+    });
+  }
+  function sync() {
+    const price = state.qty === 2 ? 660 : 350;
+    document.getElementById('qp-price').textContent = bn(price);
+    document.getElementById('qp-note').innerHTML = state.qty === 2
+      ? 'ফ্রি ডেলিভারি<br/>COD / bKash • ৭ দিনের এক্সচেঞ্জ'
+      : 'COD / bKash<br/>৭ দিনের এক্সচেঞ্জ';
+    document.getElementById('qp-color-name').textContent = state.name;
+    const msg = `আসসালামু আলাইকুম! আমি Bini Polo অর্ডার করতে চাই।\nকালার: ${state.name}\nসাইজ: ${state.size}\nপরিমাণ: ${state.qty}টি\nদাম: ${price} টাকা${state.qty === 2 ? ' (ফ্রি ডেলিভারি)' : ''}`;
+    document.getElementById('qp-wa').href = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
+  }
+  document.querySelectorAll('.qp-color').forEach((b) => b.addEventListener('click', () => {
+    state.color = b.dataset.qpColor; state.name = b.dataset.qpName; paint('.qp-color', b);
+    if (img) { img.style.opacity = '0.4'; img.onload = () => (img.style.opacity = '1'); img.src = `/img/${state.color}/front-800.webp`; img.alt = `Bini Polo ${state.name} front view`; }
+    sync();
+  }));
+  document.querySelectorAll('.qp-size').forEach((b) => b.addEventListener('click', () => { state.size = b.dataset.qpSize; paint('.qp-size', b); sync(); }));
+  document.querySelectorAll('.qp-qty').forEach((b) => b.addEventListener('click', () => { state.qty = Number(b.dataset.qpQty); paint('.qp-qty', b); sync(); }));
+  document.getElementById('qp-order')?.addEventListener('click', () => {
+    window.dispatchEvent(new CustomEvent('bp:select-color', { detail: { productId: state.color } }));
+    window.dispatchEvent(new CustomEvent('bp:select-size', { detail: { size: state.size } }));
+    document.querySelector(`[data-bundle-qty="${state.qty}"]`)?.click();
+    window.dispatchEvent(new CustomEvent('bp:select-color', { detail: { productId: state.color } }));
+    document.getElementById('order')?.scrollIntoView({ behavior: 'smooth' });
+  });
+  window.addEventListener('bp:select-size', (e) => {
+    const sz = e.detail?.size; if (!sz) return; state.size = sz;
+    const btn = document.querySelector(`[data-qp-size="${sz}"]`); if (btn) paint('.qp-size', btn); sync();
+  });
+  sync();
+</script>
